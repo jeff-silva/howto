@@ -92,6 +92,11 @@
     <script type="module">
       import * as THREE from 'three';
       import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+      import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+      import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+      import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+      import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+      import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
       import { makeCharacter, applyFaceState } from './3d/characters/makeCharacter.js';
 
       // ==========================================
@@ -104,8 +109,7 @@
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
       renderer.setPixelRatio(1);
       renderer.setSize(W, H);
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.enabled = false;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
 
@@ -116,29 +120,47 @@
       const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
       const camTarget = new THREE.Vector3(0, 0.45, 0);
 
-      // Iluminação de estádio noturno
-      const hemiLight = new THREE.HemisphereLight('#c4e2ff', '#1f3d23', 0.85);
+      // Iluminação estilo desenho animado (sem sombras projetadas, luz frontal uniforme)
+      const hemiLight = new THREE.HemisphereLight('#ffffff', '#4a7c59', 1.65);
       scene.add(hemiLight);
 
-      const dirLight = new THREE.DirectionalLight('#ffffff', 2.8);
-      dirLight.position.set(4, 10, 6);
-      dirLight.castShadow = true;
-      dirLight.shadow.mapSize.width = 1024;
-      dirLight.shadow.mapSize.height = 1024;
+      const dirLight = new THREE.DirectionalLight('#fffbeb', 1.85);
+      dirLight.position.set(2, 6, 10);
+      dirLight.castShadow = false;
       scene.add(dirLight);
 
-      const backlight = new THREE.DirectionalLight('#38bdf8', 1.8);
+      const backlight = new THREE.DirectionalLight('#38bdf8', 0.35);
       backlight.position.set(-4, 5, -5);
       scene.add(backlight);
 
       // ==========================================
-      // 2. ELEMENTOS DO ESTÁDIO
+      // 2. ELEMENTOS DO ESTÁDIO (TEXTURA + REFLETORES + PARTÍCULAS)
       // ==========================================
+      const grassCanvas = document.createElement('canvas');
+      grassCanvas.width = 512;
+      grassCanvas.height = 512;
+      const gctx = grassCanvas.getContext('2d');
+      gctx.fillStyle = '#226327';
+      gctx.fillRect(0, 0, 512, 256);
+      gctx.fillStyle = '#29752f';
+      gctx.fillRect(0, 256, 512, 256);
+      // Grão orgânico determinístico no gramado
+      for (let i = 0; i < 6000; i++) {
+        const px = (i * 73) % 512;
+        const py = (i * 197 + Math.floor(i / 17) * 31) % 512;
+        gctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.045)' : 'rgba(0,0,0,0.075)';
+        gctx.fillRect(px, py, 2, 2);
+      }
+      const grassTex = new THREE.CanvasTexture(grassCanvas);
+      grassTex.wrapS = THREE.RepeatWrapping;
+      grassTex.wrapT = THREE.RepeatWrapping;
+      grassTex.repeat.set(18, 18);
+      grassTex.colorSpace = THREE.SRGBColorSpace;
+
       const gramaGeo = new THREE.PlaneGeometry(120, 120);
       const gramaMat = new THREE.MeshStandardMaterial({
-        color: '#246b29',
-        roughness: 0.9,
-        flatShading: true
+        map: grassTex,
+        roughness: 0.92
       });
       const grama = new THREE.Mesh(gramaGeo, gramaMat);
       grama.rotation.x = -Math.PI / 2;
@@ -146,7 +168,7 @@
       scene.add(grama);
 
       const linhaGeo = new THREE.PlaneGeometry(0.14, 30);
-      const linhaMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+      const linhaMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.85 });
       const linha = new THREE.Mesh(linhaGeo, linhaMat);
       linha.rotation.x = -Math.PI / 2;
       linha.position.set(0.6, 0.005, 0);
@@ -170,6 +192,88 @@
         arquibancada.add(degrau);
       }
       scene.add(arquibancada);
+
+      // Torres de refletores com brilho (Bloom) + feixes volumétricos
+      const towers = [];
+      for (const sx of [-1, 1]) {
+        const tower = new THREE.Group();
+        tower.position.set(sx * 9.5, 0, -16);
+        const pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.18, 0.25, 13, 10),
+          new THREE.MeshBasicMaterial({ color: '#1e293b' })
+        );
+        pole.position.y = 6.5;
+        const lightPanel = new THREE.Mesh(
+          new THREE.BoxGeometry(2.4, 1.1, 0.25),
+          new THREE.MeshBasicMaterial({ color: '#fef9c3' })
+        );
+        lightPanel.position.set(0, 13.0, 0.2);
+        lightPanel.lookAt(0, 0, 16);
+        const beam = new THREE.Mesh(
+          new THREE.ConeGeometry(4.2, 16, 20, 1, true),
+          new THREE.MeshBasicMaterial({
+            color: '#e0f2fe',
+            transparent: true,
+            opacity: 0.055,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        beam.position.set(-sx * 2.2, 7.2, 5.2);
+        beam.rotation.set(0.55, 0, sx * 0.28);
+        tower.add(pole, lightPanel, beam);
+        scene.add(tower);
+        towers.push(tower);
+      }
+
+      // ==========================================
+      // 2B. PÓS-PROCESSAMENTO CINEMATOGRÁFICO (Bloom sutil + OutputPass + Grain/CA)
+      // ==========================================
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.16, 0.45, 0.96);
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+
+      const CinemaFinishShader = {
+        uniforms: {
+          tDiffuse: { value: null },
+          uTime: { value: 0 }
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D tDiffuse;
+          uniform float uTime;
+          varying vec2 vUv;
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          }
+          void main() {
+            vec2 dir = vUv - 0.5;
+            float dist2 = dot(dir, dir);
+            vec2 ca = dir * dist2 * 0.0022;
+            float r = texture2D(tDiffuse, vUv + ca).r;
+            float g = texture2D(tDiffuse, vUv).g;
+            float b = texture2D(tDiffuse, vUv - ca).b;
+            vec3 col = vec3(r, g, b);
+            // Saturação viva + grão fino de papel sem escurecer áreas planas
+            float luma = dot(col, vec3(0.299, 0.587, 0.114));
+            col = mix(vec3(luma), col, 1.24);
+            vec2 px = vUv * vec2(1080.0, 1920.0);
+            col += (hash(px + fract(uTime * 17.3)) - 0.5) * 0.018;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      };
+      const cinemaPass = new ShaderPass(CinemaFinishShader);
+      composer.addPass(cinemaPass);
 
       // ==========================================
       // 3. PERSONAGENS (CENA 1 & 2): MULHERES & JUIZ
@@ -274,7 +378,116 @@
         hair: { style: 'bald' }
       });
 
-      // Relógio no pulso esquerdo do juiz
+      // Converte materiais dos personagens, bola e cenário para Cel-Shading (2 faixas nítidas) + Contorno BackSide limpo
+      const toonSteps = new Uint8Array([135, 255]);
+      const toonGrad = new THREE.DataTexture(toonSteps, 2, 1, THREE.RedFormat);
+      toonGrad.generateMipmaps = false;
+      toonGrad.minFilter = THREE.NearestFilter;
+      toonGrad.magFilter = THREE.NearestFilter;
+      toonGrad.needsUpdate = true;
+      const inkOutlineMat = new THREE.MeshBasicMaterial({
+        color: '#05080f',
+        side: THREE.BackSide
+      });
+      inkOutlineMat.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          'vec3 transformed = vec3( position ) + normalize( objectNormal ) * 0.011;'
+        );
+      };
+      const thinInkOutlineMat = new THREE.MeshBasicMaterial({
+        color: '#05080f',
+        side: THREE.BackSide
+      });
+      thinInkOutlineMat.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          'vec3 transformed = vec3( position ) + normalize( objectNormal ) * 0.0085;'
+        );
+      };
+      const faceSkip = new Set();
+      for (const ch of [vitima, atacante, juiz]) {
+        if (ch.faceRig) {
+          for (const e of ch.faceRig.eyes || []) faceSkip.add(e);
+          for (const b of ch.faceRig.brows || []) faceSkip.add(b);
+          if (ch.faceRig.mouthLine) faceSkip.add(ch.faceRig.mouthLine.parent);
+        }
+      }
+      function isInsideFaceDetail(node) {
+        let cur = node;
+        while (cur) {
+          if (faceSkip.has(cur)) return true;
+          cur = cur.parent;
+        }
+        return false;
+      }
+      const toBasic = (mat) =>
+        new THREE.MeshBasicMaterial({
+          color: mat.color ? mat.color.clone() : new THREE.Color('#ffffff'),
+          map: mat.map || null
+        });
+      for (const obj of [vitima.root, atacante.root, juiz.root, bola]) {
+        const toOutline = [];
+        const toThinOutline = [];
+        obj.traverse((node) => {
+          if (node.isMesh && !node.userData.isInk && node.material) {
+            node.receiveShadow = false;
+            node.castShadow = false;
+            if (Array.isArray(node.material)) {
+              node.material = node.material.map((m) => (m && m.isMeshStandardMaterial ? toBasic(m) : m));
+            } else if (node.material.isMeshStandardMaterial) {
+              node.material = toBasic(node.material);
+            }
+            if (!isInsideFaceDetail(node) && node.geometry) {
+              node.geometry.computeBoundingSphere();
+              const rad = node.geometry.boundingSphere ? node.geometry.boundingSphere.radius : 0;
+              if (rad > 0.055) {
+                toOutline.push(node);
+              } else if (rad > 0.030) {
+                if (rad <= 0.040) {
+                  node.position.z += 0.014;
+                }
+                toThinOutline.push(node);
+              }
+            }
+          }
+        });
+        for (const m of toOutline) {
+          if (m.isSkinnedMesh) {
+            const ink = new THREE.SkinnedMesh(m.geometry, inkOutlineMat);
+            ink.userData.isInk = true;
+            ink.frustumCulled = false;
+            ink.bind(m.skeleton, m.bindMatrix);
+            m.parent.add(ink);
+          } else {
+            const ink = new THREE.Mesh(m.geometry, inkOutlineMat);
+            ink.userData.isInk = true;
+            m.add(ink);
+          }
+        }
+        for (const m of toThinOutline) {
+          const ink = new THREE.Mesh(m.geometry, thinInkOutlineMat);
+          ink.userData.isInk = true;
+          m.add(ink);
+        }
+      }
+      const edgeLineMat = new THREE.LineBasicMaterial({ color: '#05080f' });
+      for (const envObj of [grama, linha, arquibancada, ...towers]) {
+        envObj.traverse((node) => {
+          if (node.isMesh && !node.userData.isInk && node.material && node.material.isMeshStandardMaterial) {
+            node.material = new THREE.MeshBasicMaterial({
+              color: node.material.color.clone(),
+              map: node.material.map || null
+            });
+          }
+          if (node.isMesh && node !== grama && !node.material.transparent) {
+            const edges = new THREE.EdgesGeometry(node.geometry, 18);
+            const line = new THREE.LineSegments(edges, edgeLineMat);
+            line.userData.isInk = true;
+            node.add(line);
+          }
+        });
+      }
       const relogioGroup = new THREE.Group();
       const pulseira = new THREE.Mesh(
         new THREE.CylinderGeometry(0.058, 0.058, 0.036, 12),
@@ -622,8 +835,10 @@
           juiz.joints.head.rotation.set(0.08, -0.55, 0);
           juiz.joints.neck.rotation.set(0, -0.15, 0);
         }
+        cinemaPass.uniforms.uTime.value = t;
+
         camera.lookAt(camTarget);
-        renderer.render(scene, camera);
+        composer.render();
         requestAnimationFrame(loop);
       }
       loop();

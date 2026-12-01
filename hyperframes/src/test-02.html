@@ -281,6 +281,39 @@
         const rightToe = wrapper.bones['mixamorigRightToeBase'];
         if (!leftFoot || !rightFoot) return;
 
+        // Remove/oculta os pés originais do modelo via peso dos ossos do pé/dedos no SkinnedMesh
+        wrapper.model.traverse((child) => {
+          if (child.isSkinnedMesh && child.skeleton && child.material && !child.userData.footHidden) {
+            const footNames = new Set(['mixamorigLeftFoot', 'mixamorigLeftToeBase', 'mixamorigRightFoot', 'mixamorigRightToeBase']);
+            const footIndices = [];
+            child.skeleton.bones.forEach((b, idx) => {
+              const clean = (b.name || '').replace(':', '');
+              if (footNames.has(clean)) footIndices.push(idx);
+            });
+            if (footIndices.length > 0) {
+              const idxChecks = footIndices.map((idx) => `bi == ${idx}`).join(' || ');
+              child.material.onBeforeCompile = (shader) => {
+                shader.vertexShader = 'varying float vHideFoot;\n' + shader.vertexShader.replace(
+                  '#include <begin_vertex>',
+                  `#include <begin_vertex>
+                  vHideFoot = 0.0;
+                  for (int k = 0; k < 4; k++) {
+                    int bi = int(skinIndex[k]);
+                    if (${idxChecks}) vHideFoot += skinWeight[k];
+                  }`
+                );
+                shader.fragmentShader = 'varying float vHideFoot;\n' + shader.fragmentShader.replace(
+                  'void main() {',
+                  'void main() {\n  if (vHideFoot > 0.35) discard;'
+                );
+              };
+              child.material.customProgramCacheKey = () => 'hide_foot_' + footIndices.join('_');
+              child.material.needsUpdate = true;
+              child.userData.footHidden = true;
+            }
+          }
+        });
+
         // Garante T-pose limpa antes de calcular o offset local de cada sapato no osso do pé
         wrapper.root.updateMatrixWorld(true);
         const savedRootPos = wrapper.root.position.clone();
@@ -314,8 +347,8 @@
 
           const inner = new THREE.Group();
           inner.add(upright);
-          // Escala compacta para encaixar no pé sem sobrar (~23cm comp x ~10cm larg x ~10cm alt)
-          inner.scale.set(0.10 / sz.x, 0.10 / sz.y, 0.23 / sz.z);
+          // Escala natural do sapato substituindo o pé (~25cm comp x ~11.5cm larg x ~10.5cm alt)
+          inner.scale.set(0.115 / sz.x, 0.105 / sz.y, 0.25 / sz.z);
 
           // Posiciona entre tornozelo e ponta dos dedos, alinhando o eixo +Z ao vetor do pé
           const footPos = footBone.getWorldPosition(new THREE.Vector3());
