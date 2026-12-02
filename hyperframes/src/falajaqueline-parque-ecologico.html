@@ -1,0 +1,241 @@
+<!--
+
+Todo mundo aqui sabe que existe um projeto para transformar uma área de mais de 200 mil metros quadrados em um parque ecológico no bairro Jaqueline, mas ainda tem gente espalhando por aí que a criação do parque pode atrair usuários de drogas e aumentar a criminalidade na região. Será que isso faz sentido?
+
+Estudos no Brasil e no mundo provam exatamente o contrário: drogas e crime ocupam lugares vazios e abandonados. Quando um terreno ganha estrutura, cercamento, iluminação e patrulhamento da Guarda Municipal — como acontece em TODOS os parques de Belo Horizonte —, as famílias ocupam o espaço e afastam o tráfico e o consumo de drogas.
+
+Além da melhora da segurança, existem vários outros motivos para acreditar que esse parque é uma conquista enorme da comunidade do Jaqueline e da região:
+
+- Mais saúde e bem-estar: Você sabia que morar perto de áreas verdes reduz em quase 50% o risco de ansiedade e estresse? O parque vai ser um espaço gratuito para caminhadas, exercícios e lazer.
+
+- Valorização e comércio: Bairros com parques bem cuidados valorizam os imóveis ao redor e trazem mais movimento positivo para o comércio local.
+
+- Cultura: Você sabia que cultura é um direito garantido pela constituição? Pois é. Hoje em dia os moradores do bairro Jaqueline não contam com nenhum espaço público para receber ações culturais.
+
+Com o parque ecológico teremos um espaço amplo e seguro para oficinas, apresentações artísticas, leitura e socialização da comunidade.
+
+O descarte irregular de lixo é uma reclamação comum de moradores do Zilah Spósito e do bairro Jaqueline. Terrenos abandonados costumam atrair esse tipo de prática ilegal. Já parques bem cuidados fazem exatamente o contrário. O problema nunca foi o parque, o problema é o terreno abandonado.
+
+Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação e segurança!
+
+-->
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Parque Ecológico do Jaqueline - HyperFrames 3D</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=JetBrains+Mono:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #060913;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+
+      #tela3d {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 1;
+      }
+
+      .vinheta {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(3, 5, 12, 0.78) 100%);
+      }
+
+      .flash-fx {
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .subtitle-wrap {
+        position: absolute;
+        bottom: 360px;
+        left: 60px;
+        right: 60px;
+        z-index: 25;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .subtitle-box {
+        background: rgba(6, 9, 19, 0.86);
+        border: 2px solid rgba(255, 255, 255, 0.14);
+        border-radius: 22px;
+        padding: 18px 30px;
+        font-size: 40px;
+        font-weight: 900;
+        line-height: 1.25;
+        color: #e2e8f0;
+        text-align: center;
+        max-width: 960px;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      }
+
+      .subtitle-box .w-active {
+        color: #facc15;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="10"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas id="tela3d" data-start="0" data-track-index="0"></canvas>
+      <div class="vinheta"></div>
+      <div class="flash-fx" data-start="0" data-track-index="1"></div>
+
+      <div class="subtitle-wrap">
+        <div id="subtitle-box" class="subtitle-box" style="display: none"></div>
+      </div>
+    </div>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+      import { makeCharacter, applyFaceState } from './3d/characters/makeCharacter.js';
+
+      // ==========================================
+      // 1. SETUP DO THREE.JS (1080x1920 - 9:16)
+      // ==========================================
+      const canvas = document.getElementById('tela3d');
+      const W = 1080;
+      const H = 1920;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color('#070b16');
+      scene.fog = new THREE.FogExp2('#070b16', 0.032);
+
+      const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
+      const camTarget = new THREE.Vector3(0, 1.05, 0);
+
+      // Iluminação de estúdio 3 pontos
+      scene.add(new THREE.HemisphereLight('#c4e2ff', '#0f172a', 0.9));
+
+      const keyLight = new THREE.DirectionalLight('#ffffff', 2.8);
+      keyLight.position.set(4.5, 11, 7);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight('#38bdf8', 1.9);
+      fillLight.position.set(-6, 5, -4);
+      scene.add(fillLight);
+
+      // ==========================================
+      // 2. PALCO + MASCOTE VAQUINHA 3D
+      // ==========================================
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(4.2, 48),
+        new THREE.MeshStandardMaterial({ color: '#14532d', roughness: 0.85 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const vaquinhaRoot = new THREE.Group();
+      scene.add(vaquinhaRoot);
+
+      new GLTFLoader().load('./assets/characters/jaqueline/jaqueline-full.glb', (gltf) => {
+        const model = gltf.scene;
+        model.traverse((c) => {
+          if (c.isMesh) {
+            c.castShadow = true;
+            c.receiveShadow = false;
+          }
+        });
+        model.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const s = 1.65 / Math.max(0.001, size.y);
+        model.scale.setScalar(s);
+        model.position.set(-center.x * s, -box.min.y * s, -center.z * s);
+        vaquinhaRoot.add(model);
+      });
+
+      // ==========================================
+      // 3. TIMELINE DETERMINÍSTICA
+      // ==========================================
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
+      tl.fromTo(state, { t: 0 }, { t: 10, duration: 10, ease: "none" }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      const _urlT = parseFloat(new URLSearchParams(window.location.search).get('t'));
+      tl.seek(Number.isFinite(_urlT) ? _urlT : 0);
+
+      function loop() {
+        const t = tl.time();
+        vaquinhaRoot.rotation.y = (t / 10) * Math.PI * 2;
+        camera.position.set(0, 1.15, 3.65);
+        camTarget.set(0, 0.85, 0);
+        camera.lookAt(camTarget);
+        renderer.render(scene, camera);
+        requestAnimationFrame(loop);
+      }
+      loop();
+    </script>
+  </body>
+</html>
