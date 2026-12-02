@@ -144,6 +144,7 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
     <script type="module">
       import * as THREE from 'three';
       import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+      import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
       import { makeCharacter, applyFaceState } from './3d/characters/makeCharacter.js';
 
       // ==========================================
@@ -185,9 +186,43 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       // ==========================================
       // 2. PALCO + MASCOTE VAQUINHA 3D
       // ==========================================
+      const floorCanvas = document.createElement('canvas');
+      floorCanvas.width = 512;
+      floorCanvas.height = 512;
+      const fctx = floorCanvas.getContext('2d');
+      fctx.fillStyle = '#14532d';
+      fctx.fillRect(0, 0, 512, 512);
+      // Grade sutil + padrão de grama/piso para perceber a rotação da câmera
+      fctx.fillStyle = '#166534';
+      const tile = 64;
+      for (let y = 0; y < 512; y += tile) {
+        for (let x = 0; x < 512; x += tile) {
+          if (((x / tile + y / tile) | 0) % 2 === 0) {
+            fctx.fillRect(x, y, tile, tile);
+          }
+        }
+      }
+      fctx.strokeStyle = 'rgba(134, 239, 172, 0.16)';
+      fctx.lineWidth = 2;
+      for (let i = 0; i <= 512; i += tile) {
+        fctx.beginPath();
+        fctx.moveTo(i, 0);
+        fctx.lineTo(i, 512);
+        fctx.stroke();
+        fctx.beginPath();
+        fctx.moveTo(0, i);
+        fctx.lineTo(512, i);
+        fctx.stroke();
+      }
+      const floorTex = new THREE.CanvasTexture(floorCanvas);
+      floorTex.wrapS = THREE.RepeatWrapping;
+      floorTex.wrapT = THREE.RepeatWrapping;
+      floorTex.repeat.set(6, 6);
+      floorTex.colorSpace = THREE.SRGBColorSpace;
+
       const floor = new THREE.Mesh(
         new THREE.CircleGeometry(4.2, 48),
-        new THREE.MeshStandardMaterial({ color: '#14532d', roughness: 0.85 })
+        new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.85 })
       );
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
@@ -196,7 +231,16 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       const vaquinhaRoot = new THREE.Group();
       scene.add(vaquinhaRoot);
 
-      new GLTFLoader().load('./assets/characters/jaqueline/jaqueline-02.glb?v=6', (gltf) => {
+      let mixer = null;
+      let animDuration = 1;
+
+      const gltfLoader = new GLTFLoader();
+      const fbxLoader = new FBXLoader();
+
+      Promise.all([
+        gltfLoader.loadAsync('./assets/characters/jaqueline/jaqueline-02.glb?v=10'),
+        fbxLoader.loadAsync('./assets/animations/capoeira.fbx'),
+      ]).then(([gltf, fbx]) => {
         const model = gltf.scene;
         model.traverse((c) => {
           if (c.isMesh) {
@@ -204,6 +248,7 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
             c.receiveShadow = false;
           }
         });
+
         model.updateMatrixWorld(true);
         const box = new THREE.Box3().setFromObject(model);
         const size = box.getSize(new THREE.Vector3());
@@ -212,6 +257,39 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
         model.scale.setScalar(s);
         model.position.set(-center.x * s, -box.min.y * s, -center.z * s);
         vaquinhaRoot.add(model);
+
+        if (fbx.animations && fbx.animations.length > 0) {
+          const hipsBone = model.getObjectByName('mixamorigHips');
+          const restHipPos = hipsBone ? hipsBone.position.clone() : new THREE.Vector3();
+
+          const srcClip = fbx.animations[0];
+          const tracks = [];
+          for (const track of srcClip.tracks) {
+            if (track.name.endsWith('.quaternion')) {
+              const boneName = track.name.slice(0, -'.quaternion'.length);
+              if (model.getObjectByName(boneName)) {
+                tracks.push(track.clone());
+              }
+            } else if (track.name === 'mixamorigHips.position' && hipsBone) {
+              const tClone = track.clone();
+              const vals = tClone.values;
+              const x0 = vals[0], y0 = vals[1], z0 = vals[2];
+              const hipScale = 0.08;
+              for (let i = 0; i < vals.length; i += 3) {
+                vals[i] = restHipPos.x + (vals[i] - x0) * hipScale;
+                vals[i + 1] = restHipPos.y + (vals[i + 1] - y0) * hipScale;
+                vals[i + 2] = restHipPos.z + (vals[i + 2] - z0) * hipScale;
+              }
+              tracks.push(tClone);
+            }
+          }
+
+          const clip = new THREE.AnimationClip(srcClip.name, srcClip.duration, tracks);
+          mixer = new THREE.AnimationMixer(model);
+          mixer.clipAction(clip).play();
+          animDuration = Math.max(0.001, clip.duration);
+          console.log('[Jaqueline] Capoeira direta:', tracks.length, 'tracks,', animDuration.toFixed(2) + 's');
+        }
       });
 
       // ==========================================
@@ -224,12 +302,19 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       const _urlT = parseFloat(new URLSearchParams(window.location.search).get('t'));
-      tl.seek(Number.isFinite(_urlT) ? _urlT : 0);
+      if (Number.isFinite(_urlT)) {
+        tl.seek(_urlT);
+      } else {
+        tl.repeat(-1).play();
+      }
 
       function loop() {
         const t = tl.time();
-        vaquinhaRoot.rotation.y = (t / 10) * Math.PI * 2;
-        camera.position.set(0, 1.15, 3.65);
+        if (mixer) {
+          mixer.setTime(t % animDuration);
+        }
+        const angle = (t / 10) * Math.PI * 2;
+        camera.position.set(Math.sin(angle) * 3.65, 1.15, Math.cos(angle) * 3.65);
         camTarget.set(0, 0.85, 0);
         camera.lookAt(camTarget);
         renderer.render(scene, camera);
