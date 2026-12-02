@@ -196,7 +196,7 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       const vaquinhaRoot = new THREE.Group();
       scene.add(vaquinhaRoot);
 
-      new GLTFLoader().load('./assets/characters/jaqueline/jaqueline-full.glb', (gltf) => {
+      new GLTFLoader().load('./assets/characters/jaqueline/jaqueline-02.glb?v=6', (gltf) => {
         const model = gltf.scene;
         model.traverse((c) => {
           if (c.isMesh) {
