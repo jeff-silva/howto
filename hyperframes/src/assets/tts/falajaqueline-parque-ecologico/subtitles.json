@@ -1,0 +1,1487 @@
+[
+  {
+    "word": "Todo",
+    "start": 0,
+    "end": 0.3
+  },
+  {
+    "word": "mundo",
+    "start": 0.3,
+    "end": 0.52
+  },
+  {
+    "word": "aqui",
+    "start": 0.52,
+    "end": 0.76
+  },
+  {
+    "word": "sabe",
+    "start": 0.76,
+    "end": 1.14
+  },
+  {
+    "word": "que",
+    "start": 1.14,
+    "end": 1.26
+  },
+  {
+    "word": "existe",
+    "start": 1.26,
+    "end": 1.52
+  },
+  {
+    "word": "um",
+    "start": 1.52,
+    "end": 1.64
+  },
+  {
+    "word": "projeto",
+    "start": 1.64,
+    "end": 1.98
+  },
+  {
+    "word": "para",
+    "start": 1.98,
+    "end": 2.24
+  },
+  {
+    "word": "transformar",
+    "start": 2.24,
+    "end": 2.82
+  },
+  {
+    "word": "uma",
+    "start": 2.82,
+    "end": 2.96
+  },
+  {
+    "word": "área",
+    "start": 2.96,
+    "end": 3.28
+  },
+  {
+    "word": "de",
+    "start": 3.28,
+    "end": 3.4
+  },
+  {
+    "word": "mais",
+    "start": 3.4,
+    "end": 3.66
+  },
+  {
+    "word": "de",
+    "start": 3.66,
+    "end": 3.8
+  },
+  {
+    "word": "200",
+    "start": 3.8,
+    "end": 4.16
+  },
+  {
+    "word": "mil",
+    "start": 4.16,
+    "end": 4.52
+  },
+  {
+    "word": "metros",
+    "start": 4.52,
+    "end": 4.9
+  },
+  {
+    "word": "quadrados",
+    "start": 4.9,
+    "end": 5.42
+  },
+  {
+    "word": "em",
+    "start": 5.02,
+    "end": 5.64
+  },
+  {
+    "word": "um",
+    "start": 5.64,
+    "end": 5.84
+  },
+  {
+    "word": "parque",
+    "start": 5.84,
+    "end": 6.04
+  },
+  {
+    "word": "ecológico",
+    "start": 6.04,
+    "end": 6.62
+  },
+  {
+    "word": "no",
+    "start": 6.62,
+    "end": 6.74
+  },
+  {
+    "word": "bairro",
+    "start": 6.74,
+    "end": 6.98
+  },
+  {
+    "word": "Jaqueline,",
+    "start": 6.98,
+    "end": 7.78
+  },
+  {
+    "word": "mas",
+    "start": 7.8,
+    "end": 7.9
+  },
+  {
+    "word": "ainda",
+    "start": 7.9,
+    "end": 8.2
+  },
+  {
+    "word": "tem",
+    "start": 8.2,
+    "end": 8.4
+  },
+  {
+    "word": "gente",
+    "start": 8.4,
+    "end": 8.66
+  },
+  {
+    "word": "espalhando",
+    "start": 8.66,
+    "end": 9.1
+  },
+  {
+    "word": "por",
+    "start": 9.1,
+    "end": 9.32
+  },
+  {
+    "word": "aí",
+    "start": 9.32,
+    "end": 9.48
+  },
+  {
+    "word": "que",
+    "start": 9.48,
+    "end": 9.66
+  },
+  {
+    "word": "a",
+    "start": 9.66,
+    "end": 9.72
+  },
+  {
+    "word": "criação",
+    "start": 9.72,
+    "end": 10.1
+  },
+  {
+    "word": "do",
+    "start": 10.1,
+    "end": 10.26
+  },
+  {
+    "word": "parque",
+    "start": 10.26,
+    "end": 10.6
+  },
+  {
+    "word": "pode",
+    "start": 10.6,
+    "end": 10.9
+  },
+  {
+    "word": "atrair",
+    "start": 10.9,
+    "end": 11.2
+  },
+  {
+    "word": "usuários",
+    "start": 11.2,
+    "end": 11.66
+  },
+  {
+    "word": "de",
+    "start": 11.66,
+    "end": 11.88
+  },
+  {
+    "word": "drogas",
+    "start": 11.88,
+    "end": 12.34
+  },
+  {
+    "word": "e",
+    "start": 11.9,
+    "end": 12.6
+  },
+  {
+    "word": "aumentar",
+    "start": 12.6,
+    "end": 12.96
+  },
+  {
+    "word": "a",
+    "start": 12.96,
+    "end": 13.1
+  },
+  {
+    "word": "criminalidade",
+    "start": 13.1,
+    "end": 13.82
+  },
+  {
+    "word": "na",
+    "start": 13.82,
+    "end": 13.94
+  },
+  {
+    "word": "região.",
+    "start": 13.94,
+    "end": 14.74
+  },
+  {
+    "word": "Será",
+    "start": 14.9,
+    "end": 15.06
+  },
+  {
+    "word": "que",
+    "start": 15.06,
+    "end": 15.26
+  },
+  {
+    "word": "isso",
+    "start": 15.26,
+    "end": 15.48
+  },
+  {
+    "word": "faz",
+    "start": 15.48,
+    "end": 15.64
+  },
+  {
+    "word": "sentido?",
+    "start": 15.64,
+    "end": 16.62
+  },
+  {
+    "word": "Estudos",
+    "start": 16.7,
+    "end": 17.06
+  },
+  {
+    "word": "no",
+    "start": 17.06,
+    "end": 17.22
+  },
+  {
+    "word": "Brasil",
+    "start": 17.22,
+    "end": 17.64
+  },
+  {
+    "word": "e",
+    "start": 17.64,
+    "end": 17.78
+  },
+  {
+    "word": "no",
+    "start": 17.78,
+    "end": 17.94
+  },
+  {
+    "word": "mundo",
+    "start": 17.94,
+    "end": 18.26
+  },
+  {
+    "word": "provam",
+    "start": 18.26,
+    "end": 18.66
+  },
+  {
+    "word": "exatamente",
+    "start": 18.66,
+    "end": 19.3
+  },
+  {
+    "word": "o",
+    "start": 19.3,
+    "end": 19.46
+  },
+  {
+    "word": "contrário.",
+    "start": 19.46,
+    "end": 20.32
+  },
+  {
+    "word": "Drogas",
+    "start": 20.32,
+    "end": 20.6
+  },
+  {
+    "word": "e",
+    "start": 20.6,
+    "end": 20.78
+  },
+  {
+    "word": "crime",
+    "start": 20.78,
+    "end": 21.04
+  },
+  {
+    "word": "ocupam",
+    "start": 21.04,
+    "end": 21.44
+  },
+  {
+    "word": "lugares",
+    "start": 21.44,
+    "end": 21.8
+  },
+  {
+    "word": "vazios",
+    "start": 21.8,
+    "end": 22.42
+  },
+  {
+    "word": "e",
+    "start": 22.42,
+    "end": 22.6
+  },
+  {
+    "word": "abandonados.",
+    "start": 22.6,
+    "end": 23.56
+  },
+  {
+    "word": "Quando",
+    "start": 23.84,
+    "end": 24
+  },
+  {
+    "word": "um",
+    "start": 24,
+    "end": 24.1
+  },
+  {
+    "word": "terreno",
+    "start": 24.1,
+    "end": 24.44
+  },
+  {
+    "word": "ganha",
+    "start": 24.44,
+    "end": 24.68
+  },
+  {
+    "word": "estrutura,",
+    "start": 24.68,
+    "end": 25.54
+  },
+  {
+    "word": "cercamento,",
+    "start": 25.54,
+    "end": 26.46
+  },
+  {
+    "word": "iluminação",
+    "start": 26.46,
+    "end": 26.94
+  },
+  {
+    "word": "e",
+    "start": 26.94,
+    "end": 27.38
+  },
+  {
+    "word": "patrulhamento",
+    "start": 27.38,
+    "end": 28
+  },
+  {
+    "word": "da",
+    "start": 28,
+    "end": 28.18
+  },
+  {
+    "word": "guarda",
+    "start": 28.18,
+    "end": 28.48
+  },
+  {
+    "word": "municipal,",
+    "start": 28.48,
+    "end": 29.4
+  },
+  {
+    "word": "Como",
+    "start": 28.92,
+    "end": 29.46
+  },
+  {
+    "word": "acontece",
+    "start": 29.46,
+    "end": 29.96
+  },
+  {
+    "word": "em",
+    "start": 29.96,
+    "end": 30.1
+  },
+  {
+    "word": "todos",
+    "start": 30.1,
+    "end": 30.4
+  },
+  {
+    "word": "os",
+    "start": 30.4,
+    "end": 30.58
+  },
+  {
+    "word": "parques",
+    "start": 30.58,
+    "end": 30.92
+  },
+  {
+    "word": "de",
+    "start": 30.92,
+    "end": 31.1
+  },
+  {
+    "word": "Belo",
+    "start": 31.1,
+    "end": 31.36
+  },
+  {
+    "word": "Horizonte,",
+    "start": 31.36,
+    "end": 32.14
+  },
+  {
+    "word": "as",
+    "start": 32.14,
+    "end": 32.26
+  },
+  {
+    "word": "famílias",
+    "start": 32.26,
+    "end": 32.72
+  },
+  {
+    "word": "ocupam",
+    "start": 32.72,
+    "end": 33.16
+  },
+  {
+    "word": "espaço",
+    "start": 33.16,
+    "end": 33.6
+  },
+  {
+    "word": "e",
+    "start": 33.6,
+    "end": 34.04
+  },
+  {
+    "word": "afastam",
+    "start": 34.04,
+    "end": 34.62
+  },
+  {
+    "word": "o",
+    "start": 34.62,
+    "end": 34.74
+  },
+  {
+    "word": "tráfico",
+    "start": 34.74,
+    "end": 35.18
+  },
+  {
+    "word": "e",
+    "start": 35.18,
+    "end": 35.38
+  },
+  {
+    "word": "o",
+    "start": 35.38,
+    "end": 35.46
+  },
+  {
+    "word": "consumo",
+    "start": 35.46,
+    "end": 35.84
+  },
+  {
+    "word": "de",
+    "start": 35.84,
+    "end": 36.02
+  },
+  {
+    "word": "drogas.",
+    "start": 36.02,
+    "end": 36.94
+  },
+  {
+    "word": "Além",
+    "start": 37,
+    "end": 37.12
+  },
+  {
+    "word": "da",
+    "start": 37.12,
+    "end": 37.34
+  },
+  {
+    "word": "melhora",
+    "start": 37.34,
+    "end": 37.68
+  },
+  {
+    "word": "da",
+    "start": 37.68,
+    "end": 37.84
+  },
+  {
+    "word": "segurança,",
+    "start": 37.84,
+    "end": 38.7
+  },
+  {
+    "word": "existem",
+    "start": 38.7,
+    "end": 38.92
+  },
+  {
+    "word": "vários",
+    "start": 38.92,
+    "end": 39.3
+  },
+  {
+    "word": "outros",
+    "start": 39.3,
+    "end": 39.64
+  },
+  {
+    "word": "motivos",
+    "start": 39.64,
+    "end": 40.18
+  },
+  {
+    "word": "para",
+    "start": 40.18,
+    "end": 40.38
+  },
+  {
+    "word": "acreditar",
+    "start": 40.38,
+    "end": 40.78
+  },
+  {
+    "word": "que",
+    "start": 40.32,
+    "end": 41
+  },
+  {
+    "word": "esse",
+    "start": 41,
+    "end": 41.12
+  },
+  {
+    "word": "parque",
+    "start": 41.12,
+    "end": 41.48
+  },
+  {
+    "word": "é",
+    "start": 41.48,
+    "end": 41.58
+  },
+  {
+    "word": "uma",
+    "start": 41.58,
+    "end": 41.66
+  },
+  {
+    "word": "conquista",
+    "start": 41.66,
+    "end": 42.1
+  },
+  {
+    "word": "enorme",
+    "start": 42.1,
+    "end": 42.6
+  },
+  {
+    "word": "da",
+    "start": 42.6,
+    "end": 42.78
+  },
+  {
+    "word": "comunidade",
+    "start": 42.78,
+    "end": 43.36
+  },
+  {
+    "word": "do",
+    "start": 43.36,
+    "end": 43.54
+  },
+  {
+    "word": "Jaqueline",
+    "start": 43.54,
+    "end": 43.98
+  },
+  {
+    "word": "e",
+    "start": 43.98,
+    "end": 44.36
+  },
+  {
+    "word": "da",
+    "start": 44.36,
+    "end": 44.5
+  },
+  {
+    "word": "região.",
+    "start": 44.5,
+    "end": 45.4
+  },
+  {
+    "word": "Mais",
+    "start": 45.38,
+    "end": 45.58
+  },
+  {
+    "word": "saúde",
+    "start": 45.58,
+    "end": 46.08
+  },
+  {
+    "word": "e",
+    "start": 46.08,
+    "end": 46.24
+  },
+  {
+    "word": "bem-estar.",
+    "start": 46.24,
+    "end": 47
+  },
+  {
+    "word": "Você",
+    "start": 47.08,
+    "end": 47.22
+  },
+  {
+    "word": "sabia",
+    "start": 47.22,
+    "end": 47.68
+  },
+  {
+    "word": "que",
+    "start": 47.68,
+    "end": 47.82
+  },
+  {
+    "word": "morar",
+    "start": 47.82,
+    "end": 48.08
+  },
+  {
+    "word": "perto",
+    "start": 48.08,
+    "end": 48.38
+  },
+  {
+    "word": "de",
+    "start": 48.38,
+    "end": 48.56
+  },
+  {
+    "word": "áreas",
+    "start": 48.56,
+    "end": 48.76
+  },
+  {
+    "word": "verdes",
+    "start": 48.76,
+    "end": 49.16
+  },
+  {
+    "word": "reduz",
+    "start": 49.16,
+    "end": 49.62
+  },
+  {
+    "word": "em",
+    "start": 49.62,
+    "end": 49.72
+  },
+  {
+    "word": "quase",
+    "start": 49.72,
+    "end": 50.1
+  },
+  {
+    "word": "50%",
+    "start": 50.1,
+    "end": 50.94
+  },
+  {
+    "word": "o",
+    "start": 50.94,
+    "end": 51.24
+  },
+  {
+    "word": "risco",
+    "start": 51.24,
+    "end": 51.5
+  },
+  {
+    "word": "de",
+    "start": 51.5,
+    "end": 51.7
+  },
+  {
+    "word": "ansiedade",
+    "start": 51.7,
+    "end": 52.16
+  },
+  {
+    "word": "e",
+    "start": 52.16,
+    "end": 52.36
+  },
+  {
+    "word": "estresse?",
+    "start": 52.36,
+    "end": 53.32
+  },
+  {
+    "word": "O",
+    "start": 52.74,
+    "end": 53.42
+  },
+  {
+    "word": "parque",
+    "start": 53.42,
+    "end": 53.84
+  },
+  {
+    "word": "vai",
+    "start": 53.84,
+    "end": 54.04
+  },
+  {
+    "word": "ser",
+    "start": 54.04,
+    "end": 54.18
+  },
+  {
+    "word": "um",
+    "start": 54.18,
+    "end": 54.28
+  },
+  {
+    "word": "espaço",
+    "start": 54.28,
+    "end": 54.68
+  },
+  {
+    "word": "gratuito",
+    "start": 54.68,
+    "end": 55.3
+  },
+  {
+    "word": "para",
+    "start": 55.3,
+    "end": 55.52
+  },
+  {
+    "word": "caminhadas,",
+    "start": 55.52,
+    "end": 56.78
+  },
+  {
+    "word": "exercícios",
+    "start": 56.78,
+    "end": 57.16
+  },
+  {
+    "word": "e",
+    "start": 57.16,
+    "end": 57.38
+  },
+  {
+    "word": "lazer.",
+    "start": 57.38,
+    "end": 58.22
+  },
+  {
+    "word": "Valorização",
+    "start": 57.74,
+    "end": 58.86
+  },
+  {
+    "word": "e",
+    "start": 58.86,
+    "end": 59.08
+  },
+  {
+    "word": "comércio",
+    "start": 59.08,
+    "end": 59.66
+  },
+  {
+    "word": "Bairros",
+    "start": 59.6,
+    "end": 60.3
+  },
+  {
+    "word": "com",
+    "start": 60.3,
+    "end": 60.5
+  },
+  {
+    "word": "parques",
+    "start": 60.5,
+    "end": 60.84
+  },
+  {
+    "word": "bem",
+    "start": 60.84,
+    "end": 61.16
+  },
+  {
+    "word": "cuidados",
+    "start": 61.16,
+    "end": 61.66
+  },
+  {
+    "word": "valorizam",
+    "start": 61.66,
+    "end": 62.32
+  },
+  {
+    "word": "os",
+    "start": 62.32,
+    "end": 62.44
+  },
+  {
+    "word": "imóveis",
+    "start": 62.44,
+    "end": 62.86
+  },
+  {
+    "word": "ao",
+    "start": 62.86,
+    "end": 63.04
+  },
+  {
+    "word": "redor",
+    "start": 63.04,
+    "end": 63.36
+  },
+  {
+    "word": "e",
+    "start": 62.92,
+    "end": 63.52
+  },
+  {
+    "word": "trazem",
+    "start": 63.52,
+    "end": 63.82
+  },
+  {
+    "word": "mais",
+    "start": 63.82,
+    "end": 64.14
+  },
+  {
+    "word": "movimento",
+    "start": 64.14,
+    "end": 64.58
+  },
+  {
+    "word": "positivo",
+    "start": 64.58,
+    "end": 65.08
+  },
+  {
+    "word": "para",
+    "start": 65.08,
+    "end": 65.46
+  },
+  {
+    "word": "o",
+    "start": 65.46,
+    "end": 65.6
+  },
+  {
+    "word": "comércio",
+    "start": 65.6,
+    "end": 65.86
+  },
+  {
+    "word": "local.",
+    "start": 65.86,
+    "end": 66.66
+  },
+  {
+    "word": "Cultura",
+    "start": 66.84,
+    "end": 67.16
+  },
+  {
+    "word": "Você",
+    "start": 66.66,
+    "end": 67.7
+  },
+  {
+    "word": "sabia",
+    "start": 67.7,
+    "end": 68.16
+  },
+  {
+    "word": "que",
+    "start": 68.16,
+    "end": 68.3
+  },
+  {
+    "word": "cultura",
+    "start": 68.3,
+    "end": 68.66
+  },
+  {
+    "word": "é",
+    "start": 68.66,
+    "end": 68.82
+  },
+  {
+    "word": "um",
+    "start": 68.82,
+    "end": 68.94
+  },
+  {
+    "word": "direito",
+    "start": 68.94,
+    "end": 69.2
+  },
+  {
+    "word": "garantido",
+    "start": 69.2,
+    "end": 69.86
+  },
+  {
+    "word": "pela",
+    "start": 69.86,
+    "end": 70.1
+  },
+  {
+    "word": "Constituição?",
+    "start": 70.1,
+    "end": 71.2
+  },
+  {
+    "word": "Pois",
+    "start": 71.26,
+    "end": 71.46
+  },
+  {
+    "word": "é!",
+    "start": 71.46,
+    "end": 72.04
+  },
+  {
+    "word": "Hoje",
+    "start": 72.16,
+    "end": 72.4
+  },
+  {
+    "word": "em",
+    "start": 72.4,
+    "end": 72.56
+  },
+  {
+    "word": "dia,",
+    "start": 72.56,
+    "end": 72.76
+  },
+  {
+    "word": "os",
+    "start": 72.76,
+    "end": 72.88
+  },
+  {
+    "word": "moradores",
+    "start": 72.88,
+    "end": 73.34
+  },
+  {
+    "word": "do",
+    "start": 73.34,
+    "end": 73.5
+  },
+  {
+    "word": "bairro",
+    "start": 73.5,
+    "end": 73.74
+  },
+  {
+    "word": "Jaqueline",
+    "start": 73.74,
+    "end": 74.2
+  },
+  {
+    "word": "não",
+    "start": 73.8,
+    "end": 74.56
+  },
+  {
+    "word": "contam",
+    "start": 74.56,
+    "end": 74.96
+  },
+  {
+    "word": "com",
+    "start": 74.96,
+    "end": 75.16
+  },
+  {
+    "word": "nenhum",
+    "start": 75.16,
+    "end": 75.5
+  },
+  {
+    "word": "espaço",
+    "start": 75.5,
+    "end": 75.9
+  },
+  {
+    "word": "público",
+    "start": 75.9,
+    "end": 76.3
+  },
+  {
+    "word": "para",
+    "start": 76.3,
+    "end": 76.58
+  },
+  {
+    "word": "receber",
+    "start": 76.58,
+    "end": 76.94
+  },
+  {
+    "word": "ações",
+    "start": 76.94,
+    "end": 77.26
+  },
+  {
+    "word": "culturais.",
+    "start": 77.26,
+    "end": 78.38
+  },
+  {
+    "word": "Com",
+    "start": 78.38,
+    "end": 78.48
+  },
+  {
+    "word": "parque",
+    "start": 78.48,
+    "end": 78.82
+  },
+  {
+    "word": "ecológico,",
+    "start": 78.82,
+    "end": 79.54
+  },
+  {
+    "word": "teremos",
+    "start": 79.54,
+    "end": 79.72
+  },
+  {
+    "word": "um",
+    "start": 79.72,
+    "end": 79.94
+  },
+  {
+    "word": "espaço",
+    "start": 79.94,
+    "end": 80.36
+  },
+  {
+    "word": "amplo",
+    "start": 80.36,
+    "end": 80.78
+  },
+  {
+    "word": "e",
+    "start": 80.78,
+    "end": 80.9
+  },
+  {
+    "word": "seguro",
+    "start": 80.9,
+    "end": 81.2
+  },
+  {
+    "word": "para",
+    "start": 81.2,
+    "end": 81.52
+  },
+  {
+    "word": "oficinas,",
+    "start": 81.52,
+    "end": 82.66
+  },
+  {
+    "word": "apresentações",
+    "start": 82.54,
+    "end": 83.1
+  },
+  {
+    "word": "artísticas,",
+    "start": 83.1,
+    "end": 84.1
+  },
+  {
+    "word": "leitura",
+    "start": 84.1,
+    "end": 84.66
+  },
+  {
+    "word": "e",
+    "start": 84.66,
+    "end": 84.88
+  },
+  {
+    "word": "socialização",
+    "start": 84.88,
+    "end": 85.62
+  },
+  {
+    "word": "da",
+    "start": 85.62,
+    "end": 85.82
+  },
+  {
+    "word": "comunidade.",
+    "start": 85.82,
+    "end": 86.9
+  },
+  {
+    "word": "O",
+    "start": 86.86,
+    "end": 86.92
+  },
+  {
+    "word": "descarte",
+    "start": 86.92,
+    "end": 87.42
+  },
+  {
+    "word": "irregular",
+    "start": 87.42,
+    "end": 87.8
+  },
+  {
+    "word": "de",
+    "start": 87.8,
+    "end": 88.06
+  },
+  {
+    "word": "lixo",
+    "start": 88.06,
+    "end": 88.42
+  },
+  {
+    "word": "é",
+    "start": 88.42,
+    "end": 88.62
+  },
+  {
+    "word": "uma",
+    "start": 88.62,
+    "end": 88.74
+  },
+  {
+    "word": "reclamação",
+    "start": 88.74,
+    "end": 89.34
+  },
+  {
+    "word": "comum",
+    "start": 89.34,
+    "end": 89.7
+  },
+  {
+    "word": "de",
+    "start": 89.7,
+    "end": 89.9
+  },
+  {
+    "word": "moradores",
+    "start": 89.9,
+    "end": 90.38
+  },
+  {
+    "word": "do",
+    "start": 90.38,
+    "end": 90.62
+  },
+  {
+    "word": "Zilás",
+    "start": 90.62,
+    "end": 90.96
+  },
+  {
+    "word": "Pósito",
+    "start": 90.96,
+    "end": 91.46
+  },
+  {
+    "word": "e",
+    "start": 91.46,
+    "end": 91.66
+  },
+  {
+    "word": "do",
+    "start": 91.66,
+    "end": 91.8
+  },
+  {
+    "word": "bairro",
+    "start": 91.7,
+    "end": 92.16
+  },
+  {
+    "word": "Jaqueline.",
+    "start": 92.16,
+    "end": 93.22
+  },
+  {
+    "word": "Terrenos",
+    "start": 93.32,
+    "end": 93.68
+  },
+  {
+    "word": "abandonados",
+    "start": 93.68,
+    "end": 94.4
+  },
+  {
+    "word": "costumam",
+    "start": 94.4,
+    "end": 95
+  },
+  {
+    "word": "atrair",
+    "start": 95,
+    "end": 95.44
+  },
+  {
+    "word": "esse",
+    "start": 95.44,
+    "end": 95.66
+  },
+  {
+    "word": "tipo",
+    "start": 95.66,
+    "end": 95.94
+  },
+  {
+    "word": "de",
+    "start": 95.94,
+    "end": 96.1
+  },
+  {
+    "word": "prática",
+    "start": 96.1,
+    "end": 96.5
+  },
+  {
+    "word": "ilegal.",
+    "start": 96.5,
+    "end": 96.98
+  },
+  {
+    "word": "Já",
+    "start": 97.42,
+    "end": 97.56
+  },
+  {
+    "word": "parques",
+    "start": 97.56,
+    "end": 97.94
+  },
+  {
+    "word": "bem",
+    "start": 97.94,
+    "end": 98.2
+  },
+  {
+    "word": "cuidados",
+    "start": 98.2,
+    "end": 98.72
+  },
+  {
+    "word": "fazem",
+    "start": 98.72,
+    "end": 99.06
+  },
+  {
+    "word": "exatamente",
+    "start": 99.06,
+    "end": 99.84
+  },
+  {
+    "word": "o",
+    "start": 99.84,
+    "end": 100
+  },
+  {
+    "word": "contrário.",
+    "start": 100,
+    "end": 100.94
+  },
+  {
+    "word": "O",
+    "start": 100.88,
+    "end": 100.92
+  },
+  {
+    "word": "problema",
+    "start": 100.92,
+    "end": 101.4
+  },
+  {
+    "word": "nunca",
+    "start": 101.4,
+    "end": 101.84
+  },
+  {
+    "word": "foi",
+    "start": 101.84,
+    "end": 102.06
+  },
+  {
+    "word": "o",
+    "start": 102.06,
+    "end": 102.18
+  },
+  {
+    "word": "parque.",
+    "start": 102.18,
+    "end": 102.5
+  },
+  {
+    "word": "O",
+    "start": 102.8,
+    "end": 102.82
+  },
+  {
+    "word": "problema",
+    "start": 102.82,
+    "end": 103.22
+  },
+  {
+    "word": "é",
+    "start": 103.22,
+    "end": 103.4
+  },
+  {
+    "word": "o",
+    "start": 103.4,
+    "end": 103.48
+  },
+  {
+    "word": "terreno",
+    "start": 103.48,
+    "end": 103.82
+  },
+  {
+    "word": "abandonado.",
+    "start": 103.82,
+    "end": 104.56
+  },
+  {
+    "word": "Apoie",
+    "start": 105.08,
+    "end": 105.28
+  },
+  {
+    "word": "o",
+    "start": 105.28,
+    "end": 105.42
+  },
+  {
+    "word": "Parque",
+    "start": 105.42,
+    "end": 105.68
+  },
+  {
+    "word": "Ecológico",
+    "start": 105.68,
+    "end": 106.22
+  },
+  {
+    "word": "do",
+    "start": 106.22,
+    "end": 106.36
+  },
+  {
+    "word": "Jaqueline",
+    "start": 106.36,
+    "end": 106.86
+  },
+  {
+    "word": "e",
+    "start": 106.86,
+    "end": 107.2
+  },
+  {
+    "word": "ajude",
+    "start": 107.2,
+    "end": 107.6
+  },
+  {
+    "word": "a",
+    "start": 107.6,
+    "end": 107.74
+  },
+  {
+    "word": "cobrar",
+    "start": 107.74,
+    "end": 107.96
+  },
+  {
+    "word": "estrutura,",
+    "start": 107.96,
+    "end": 108.94
+  },
+  {
+    "word": "iluminação",
+    "start": 108.94,
+    "end": 109.42
+  },
+  {
+    "word": "e",
+    "start": 109.42,
+    "end": 109.7
+  },
+  {
+    "word": "segurança.",
+    "start": 109.7,
+    "end": 110.08
+  }
+]
