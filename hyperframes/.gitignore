@@ -1,4 +1,5 @@
 .cache
 .hyperframes
 .thumbnails
+.transcode-cache
 tools

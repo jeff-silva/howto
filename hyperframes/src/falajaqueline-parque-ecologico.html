@@ -1,26 +1,42 @@
-<!--
+<!doctype html>
+<html lang="pt-BR">
+  <!--
 
-Todo mundo aqui sabe que existe um projeto para transformar uma área de mais de 200 mil metros quadrados em um parque ecológico no bairro Jaqueline, mas ainda tem gente espalhando por aí que a criação do parque pode atrair usuários de drogas e aumentar a criminalidade na região. Será que isso faz sentido?
+Cena 1: Visão aérea da área do parque + Jaqueline falando
+Todo mundo aqui sabe que existe um projeto para transformar uma área de mais de 200 mil metros quadrados em um parque ecológico no bairro Jaqueline
 
+Cena 2: Pessoas espalhando boatos enquanto vaquinha Jaqueline observa
+mas ainda tem gente espalhando por aí que a criação do parque pode atrair usuários de drogas e aumentar a criminalidade na região. Será que isso faz sentido?
+
+Cena 3:
 Estudos no Brasil e no mundo provam exatamente o contrário: drogas e crime ocupam lugares vazios e abandonados. Quando um terreno ganha estrutura, cercamento, iluminação e patrulhamento da Guarda Municipal — como acontece em TODOS os parques de Belo Horizonte —, as famílias ocupam o espaço e afastam o tráfico e o consumo de drogas.
 
 Além da melhora da segurança, existem vários outros motivos para acreditar que esse parque é uma conquista enorme da comunidade do Jaqueline e da região:
 
+Cena 4: A camera passeia pelo parque enquanto pessoas e crianças jogam futebol, volei, correm, andam de bicicleta, soltam pipa e tocam violão
+
 - Mais saúde e bem-estar: Você sabia que morar perto de áreas verdes reduz em quase 50% o risco de ansiedade e estresse? O parque vai ser um espaço gratuito para caminhadas, exercícios e lazer.
+
+Cena 5: Uma casa ao lado de uma lanchonete. Enquanto pessoas se sentam para comer, um ícone mostra que a casa está com o valor aumentando.
 
 - Valorização e comércio: Bairros com parques bem cuidados valorizam os imóveis ao redor e trazem mais movimento positivo para o comércio local.
 
+Cena 6: Artistas em preto e branco sem lugar pra se apresentar
+
 - Cultura: Você sabia que cultura é um direito garantido pela constituição? Pois é. Hoje em dia os moradores do bairro Jaqueline não contam com nenhum espaço público para receber ações culturais.
+
+Cena 7: Artistas chegando no anfiteatro
 
 Com o parque ecológico teremos um espaço amplo e seguro para oficinas, apresentações artísticas, leitura e socialização da comunidade.
 
-O descarte irregular de lixo é uma reclamação comum de moradores do Zilah Spósito e do bairro Jaqueline. Terrenos abandonados costumam atrair esse tipo de prática ilegal. Já parques bem cuidados fazem exatamente o contrário. O problema nunca foi o parque, o problema é o terreno abandonado.
+Cena 8:
+
+O descarte irregular de lixo é uma reclamação comum de moradores do Zilá Spósito e do bairro Jaqueline. Terrenos abandonados costumam atrair esse tipo de prática ilegal. Já parques bem cuidados fazem exatamente o contrário. O problema nunca foi o parque, o problema é o terreno abandonado.
+
+Cena 9: Todos comemorando em frente ao parque
 
 Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação e segurança!
-
 -->
-<!doctype html>
-<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
@@ -67,13 +83,23 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
         overflow: hidden;
       }
 
+      #aereo-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 0;
+      }
+
       #tela3d {
         position: absolute;
         top: 0;
         left: 0;
         width: 1080px;
         height: 1920px;
-        z-index: 1;
+        z-index: 2;
       }
 
       .vinheta {
@@ -81,7 +107,7 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
         inset: 0;
         z-index: 5;
         pointer-events: none;
-        background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(3, 5, 12, 0.78) 100%);
+        background: radial-gradient(circle at 50% 52%, transparent 52%, rgba(3, 5, 12, 0.8) 100%);
       }
 
       .flash-fx {
@@ -95,7 +121,7 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
 
       .subtitle-wrap {
         position: absolute;
-        bottom: 360px;
+        bottom: 240px;
         left: 60px;
         right: 60px;
         z-index: 25;
@@ -105,11 +131,11 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       }
 
       .subtitle-box {
-        background: rgba(6, 9, 19, 0.86);
-        border: 2px solid rgba(255, 255, 255, 0.14);
-        border-radius: 22px;
-        padding: 18px 30px;
-        font-size: 40px;
+        background: rgba(6, 9, 19, 0.88);
+        border: 2px solid rgba(255, 255, 255, 0.16);
+        border-radius: 24px;
+        padding: 20px 34px;
+        font-size: 42px;
         font-weight: 900;
         line-height: 1.25;
         color: #e2e8f0;
@@ -121,6 +147,20 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       .subtitle-box .w-active {
         color: #facc15;
       }
+
+      .question-fx {
+        position: absolute;
+        top: 500px;
+        right: 190px;
+        z-index: 22;
+        font-size: 180px;
+        font-weight: 900;
+        line-height: 1;
+        color: #facc15;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 28px rgba(250, 204, 21, 0.45);
+        pointer-events: none;
+        opacity: 0;
+      }
     </style>
   </head>
   <body>
@@ -128,24 +168,60 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
+      data-duration="112"
       data-width="1080"
       data-height="1920"
     >
-      <canvas id="tela3d" data-start="0" data-track-index="0"></canvas>
+      <audio
+        id="narration"
+        src="./assets/tts/falajaqueline-parque-ecologico/audio.mp3"
+        data-start="0"
+      ></audio>
+
+      <video
+        id="aereo-bg"
+        class="clip"
+        src="./assets/falajaqueline-parque-ecologico/parque-jaqueline-aereo.mp4"
+        data-start="0"
+        data-duration="7.8"
+        data-track-index="0"
+        muted
+        playsinline
+      ></video>
+      <canvas id="tela3d" class="clip" data-start="0" data-duration="112" data-track-index="1"></canvas>
       <div class="vinheta"></div>
-      <div class="flash-fx" data-start="0" data-track-index="1"></div>
+      <div id="flash-fx" class="flash-fx clip" data-start="0" data-duration="112" data-track-index="2"></div>
+      <div id="question-fx" class="question-fx">?</div>
 
       <div class="subtitle-wrap">
-        <div id="subtitle-box" class="subtitle-box" style="display: none"></div>
+        <div id="subtitle-box" class="subtitle-box"></div>
       </div>
+      <div
+        id="fade-out-fx"
+        class="clip"
+        data-start="0"
+        data-duration="112"
+        data-track-index="3"
+        style="position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 99;"
+      ></div>
     </div>
 
     <script type="module">
       import * as THREE from 'three';
       import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-      import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-      import { makeCharacter, applyFaceState } from './3d/characters/makeCharacter.js';
+      import {
+        makeCharacter,
+        makePreset,
+        playClip,
+        applyFaceState,
+        EXPRESSIONS,
+        makeScenery,
+      } from './3d/index.js';
+
+      function act(char, clip, t, face) {
+        playClip(char, clip, t, { blink: true });
+        if (face) applyFaceState(char, face);
+      }
 
       // ==========================================
       // 1. SETUP DO THREE.JS (1080x1920 - 9:16)
@@ -154,37 +230,40 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       const W = 1080;
       const H = 1920;
 
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(1);
       renderer.setSize(W, H);
+      renderer.setClearColor(0x000000, 0);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#070b16');
-      scene.fog = new THREE.FogExp2('#070b16', 0.032);
+      const bgColor = new THREE.Color('#070b16');
+      const sceneFog = new THREE.FogExp2('#070b16', 0.024);
+      scene.background = bgColor;
+      scene.fog = sceneFog;
 
-      const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
-      const camTarget = new THREE.Vector3(0, 1.05, 0);
+      const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 100);
+      const camTarget = new THREE.Vector3(0, 0.9, -0.35);
 
-      // Iluminação de estúdio 3 pontos
-      scene.add(new THREE.HemisphereLight('#c4e2ff', '#0f172a', 0.9));
+      const hemiLight = new THREE.HemisphereLight('#c4e2ff', '#0f172a', 1.0);
+      scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight('#ffffff', 2.8);
-      keyLight.position.set(4.5, 11, 7);
+      const keyLight = new THREE.DirectionalLight('#ffffff', 2.6);
+      keyLight.position.set(5, 12, 8);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 1024;
       keyLight.shadow.mapSize.height = 1024;
       scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight('#38bdf8', 1.9);
+      const fillLight = new THREE.DirectionalLight('#38bdf8', 1.5);
       fillLight.position.set(-6, 5, -4);
       scene.add(fillLight);
 
       // ==========================================
-      // 2. PALCO + MASCOTE VAQUINHA 3D
+      // 2. PALCO BASE + CENÁRIOS DO PARQUE
       // ==========================================
       const floorCanvas = document.createElement('canvas');
       floorCanvas.width = 512;
@@ -192,7 +271,6 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       const fctx = floorCanvas.getContext('2d');
       fctx.fillStyle = '#14532d';
       fctx.fillRect(0, 0, 512, 512);
-      // Grade sutil + padrão de grama/piso para perceber a rotação da câmera
       fctx.fillStyle = '#166534';
       const tile = 64;
       for (let y = 0; y < 512; y += tile) {
@@ -202,125 +280,2525 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
           }
         }
       }
-      fctx.strokeStyle = 'rgba(134, 239, 172, 0.16)';
-      fctx.lineWidth = 2;
-      for (let i = 0; i <= 512; i += tile) {
-        fctx.beginPath();
-        fctx.moveTo(i, 0);
-        fctx.lineTo(i, 512);
-        fctx.stroke();
-        fctx.beginPath();
-        fctx.moveTo(0, i);
-        fctx.lineTo(512, i);
-        fctx.stroke();
-      }
       const floorTex = new THREE.CanvasTexture(floorCanvas);
       floorTex.wrapS = THREE.RepeatWrapping;
       floorTex.wrapT = THREE.RepeatWrapping;
-      floorTex.repeat.set(6, 6);
+      floorTex.repeat.set(8, 8);
       floorTex.colorSpace = THREE.SRGBColorSpace;
 
-      const floor = new THREE.Mesh(
-        new THREE.CircleGeometry(4.2, 48),
-        new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.85 })
-      );
+      const floorMat = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.88 });
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(8.5, 64), floorMat);
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
       scene.add(floor);
 
-      const vaquinhaRoot = new THREE.Group();
-      scene.add(vaquinhaRoot);
+      const pathMat = new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.9 });
+      const parkPath = new THREE.Mesh(new THREE.RingGeometry(1.75, 2.35, 64), pathMat);
+      parkPath.rotation.x = -Math.PI / 2;
+      parkPath.position.y = 0.006;
+      parkPath.receiveShadow = true;
+      scene.add(parkPath);
 
-      let mixer = null;
-      let animDuration = 1;
+      // Grupos de cenário
+      const parkGroup = new THREE.Group();
+      const fenceGroup = new THREE.Group();
+      const lampGroup = new THREE.Group();
+      const urbanGroup = new THREE.Group();
+      const trashGroup = new THREE.Group();
+      scene.add(parkGroup, fenceGroup, lampGroup, urbanGroup, trashGroup);
 
-      const gltfLoader = new GLTFLoader();
-      const fbxLoader = new FBXLoader();
+      // Árvores e bancos do parque
+      const treeSpots = [
+        [-2.8, -2.5, 'arvore_redonda', 1.1],
+        [2.9, -2.3, 'arvore_frutifera', 1.05],
+        [-3.6, 0.4, 'arvore_pinheiro', 1.0],
+        [3.6, 0.6, 'arvore_redonda', 1.0],
+        [-2.2, -3.9, 'palmeira', 0.95],
+        [2.1, -3.8, 'arvore_frutifera', 1.15],
+        [0.1, -4.2, 'arvore_redonda', 1.2],
+      ];
+      for (const [x, z, id, sc] of treeSpots) {
+        const obj = makeScenery(id);
+        obj.position.set(x, 0, z);
+        obj.scale.setScalar(sc);
+        parkGroup.add(obj);
+      }
 
-      Promise.all([
-        gltfLoader.loadAsync('./assets/characters/jaqueline/jaqueline-02.glb?v=11'),
-        fbxLoader.loadAsync('./assets/animations/capoeira.fbx'),
-      ]).then(([gltf, fbx]) => {
-        const model = gltf.scene;
-        model.traverse((c) => {
+      const bench1 = makeScenery('banco');
+      bench1.position.set(-1.35, 0, -1.65);
+      bench1.rotation.y = 0.35;
+      parkGroup.add(bench1);
+
+      const bench2 = makeScenery('banco');
+      bench2.position.set(1.45, 0, -1.55);
+      bench2.rotation.y = -0.35;
+      parkGroup.add(bench2);
+
+      const lixeira = makeScenery('lixeira');
+      lixeira.position.set(2.15, 0, -0.8);
+      parkGroup.add(lixeira);
+
+      // Cercamento
+      for (let i = -3; i <= 3; i++) {
+        const c = makeScenery('cerca');
+        c.position.set(i * 1.15, 0, -3.4);
+        fenceGroup.add(c);
+      }
+
+      // Postes de iluminação
+      for (const [x, z] of [
+        [-2.1, -2.2],
+        [2.2, -2.1],
+        [-2.4, 0.5],
+        [2.4, 0.5],
+      ]) {
+        const lamp = makeScenery('poste_luz');
+        lamp.position.set(x, 0, z);
+        lampGroup.add(lamp);
+      }
+
+      // Casas e comércio ao redor (Cena 5: Valorização e Comércio)
+      const loja1 = makeScenery('loja');
+      loja1.position.set(2.8, 0, -2.7);
+      loja1.rotation.y = -0.45;
+      loja1.scale.setScalar(0.55);
+      urbanGroup.add(loja1);
+
+      const casa1 = makeScenery('casa_moderna');
+      casa1.position.set(-2.9, 0, -2.9);
+      casa1.rotation.y = 0.45;
+      casa1.scale.setScalar(0.5);
+      urbanGroup.add(casa1);
+
+      const predio1 = makeScenery('predio_apartamentos');
+      predio1.position.set(0.2, 0, -4.4);
+      predio1.scale.setScalar(0.45);
+      urbanGroup.add(predio1);
+
+      // Lixo irregular no terreno abandonado (Cena 7)
+      for (const [x, z, id, sc] of [
+        [0.4, -0.8, 'monte', 0.55],
+        [-0.7, -1.2, 'caixa_madeira', 0.7],
+        [1.1, -1.3, 'caixa_madeira', 0.6],
+        [-0.2, -1.8, 'saco_cimento', 0.85],
+        [0.8, -0.2, 'saco_cimento', 0.75],
+      ]) {
+        const tObj = makeScenery(id);
+        tObj.position.set(x, 0, z);
+        tObj.scale.setScalar(sc);
+        tObj.rotation.y = x * 1.3;
+        trashGroup.add(tObj);
+      }
+
+      // Cena 2: Fachada mineira branca com janela no 2º andar (namoradeira), vasos azuis e rua de bloquete
+      const windowGroup = new THREE.Group();
+      scene.add(windowGroup);
+
+      // Textura procedural de rua de paralelepípedo/bloquete
+      const cobbleCanvas = document.createElement('canvas');
+      cobbleCanvas.width = 512;
+      cobbleCanvas.height = 512;
+      const cctx = cobbleCanvas.getContext('2d');
+      cctx.fillStyle = '#9ca3af';
+      cctx.fillRect(0, 0, 512, 512);
+      const cw = 64, ch = 32;
+      for (let row = 0; row < 512 / ch; row++) {
+        const off = (row % 2) * (cw / 2);
+        for (let col = -1; col <= 512 / cw; col++) {
+          const shade = 155 + ((row * 17 + col * 31) % 28);
+          cctx.fillStyle = `rgb(${shade}, ${shade - 4}, ${shade - 10})`;
+          cctx.fillRect(col * cw + off + 2, row * ch + 2, cw - 4, ch - 4);
+        }
+      }
+      const cobbleTex = new THREE.CanvasTexture(cobbleCanvas);
+      cobbleTex.wrapS = THREE.RepeatWrapping;
+      cobbleTex.wrapT = THREE.RepeatWrapping;
+      cobbleTex.repeat.set(6, 6);
+      cobbleTex.colorSpace = THREE.SRGBColorSpace;
+
+      // Calçada elevada (onde ficam os vasos e as pessoas) + rua asfaltada na frente
+      const sidewalkMat = new THREE.MeshStandardMaterial({ map: cobbleTex, color: '#e7e5e4', roughness: 0.9 });
+      const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(10, 0.08, 2.0), sidewalkMat);
+      sidewalk.position.set(0, 0.04, -0.45);
+      sidewalk.receiveShadow = true;
+      windowGroup.add(sidewalk);
+
+      const curbMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.85 });
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(10, 0.09, 0.12), curbMat);
+      curb.position.set(0, 0.045, 0.56);
+      curb.receiveShadow = true;
+      windowGroup.add(curb);
+
+      const roadMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.95 });
+      const roadFloor = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), roadMat);
+      roadFloor.rotation.x = -Math.PI / 2;
+      roadFloor.position.set(0, 0.005, 3.55);
+      roadFloor.receiveShadow = true;
+      windowGroup.add(roadFloor);
+
+      // Fachada de 2 andares atrás dos moradores (z = -1.25)
+      const houseFacade = new THREE.Group();
+      houseFacade.position.set(0, 0.08, -1.25);
+      windowGroup.add(houseFacade);
+
+      const wallMat = new THREE.MeshStandardMaterial({ color: '#f5f2eb', roughness: 0.88 });
+      const blueMat = new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.65 });
+      const potMat = new THREE.MeshStandardMaterial({ color: '#0284c7', roughness: 0.55 });
+      const ironMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.6, roughness: 0.45 });
+      const plantMat = new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.8 });
+      const plantDarkMat = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.85 });
+      const flowerMat = new THREE.MeshStandardMaterial({ color: '#fb7185', roughness: 0.6 });
+      const roomMat = new THREE.MeshStandardMaterial({ color: '#1e1b2e', roughness: 0.95 });
+
+      // Janela do 2º andar mais alta e mais à esquerda (X = -0.58, Y = 1.95 .. 3.05)
+      const winX = -0.58;
+      const winW = 1.06;
+      const winBottomY = 1.95;
+      const winTopY = 3.05;
+
+      // Parede inferior inteira (térreo + base do 2º andar: y 0..1.95)
+      const wBottom = new THREE.Mesh(new THREE.BoxGeometry(5.6, winBottomY, 0.22), wallMat);
+      wBottom.position.set(0, winBottomY / 2, 0);
+      wBottom.receiveShadow = true;
+      wBottom.castShadow = true;
+      houseFacade.add(wBottom);
+
+      // Parede esquerda da janela
+      const leftW = 2.8 + (winX - winW / 2);
+      const wLeft = new THREE.Mesh(new THREE.BoxGeometry(leftW, 1.1, 0.22), wallMat);
+      wLeft.position.set(-2.8 + leftW / 2, (winBottomY + winTopY) / 2, 0);
+      wLeft.receiveShadow = true;
+      houseFacade.add(wLeft);
+
+      // Parede direita da janela
+      const rightStart = winX + winW / 2;
+      const rightW = 2.8 - rightStart;
+      const wRight = new THREE.Mesh(new THREE.BoxGeometry(rightW, 1.1, 0.22), wallMat);
+      wRight.position.set(rightStart + rightW / 2, (winBottomY + winTopY) / 2, 0);
+      wRight.receiveShadow = true;
+      houseFacade.add(wRight);
+
+      // Parede superior acima da janela (y 3.05..4.9)
+      const wTop = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.85, 0.22), wallMat);
+      wTop.position.set(0, winTopY + 0.925, 0);
+      wTop.receiveShadow = true;
+      houseFacade.add(wTop);
+
+      // Friso horizontal decorativo
+      const cornice = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.08, 0.28), wallMat);
+      cornice.position.set(0, 3.9, 0.03);
+      houseFacade.add(cornice);
+
+      // Moldura azul da janela (sem o cone/frontão em cima)
+      const frameL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.14, 0.26), blueMat);
+      frameL.position.set(winX - winW / 2 + 0.03, (winBottomY + winTopY) / 2, 0.02);
+      const frameR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.14, 0.26), blueMat);
+      frameR.position.set(winX + winW / 2 - 0.03, (winBottomY + winTopY) / 2, 0.02);
+      const frameT = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.06, 0.08, 0.26), blueMat);
+      frameT.position.set(winX, winTopY + 0.02, 0.02);
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.2, 0.09, 0.32), wallMat);
+      sill.position.set(winX, winBottomY - 0.02, 0.06);
+      houseFacade.add(frameL, frameR, frameT, sill);
+
+      // Grade baixa no peitoril (para não cobrir o rosto nem a boca da Jaqueline)
+      const railTop = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.14, 0.03, 0.03), ironMat);
+      railTop.position.set(winX, winBottomY + 0.09, 0.18);
+      houseFacade.add(railTop);
+      for (let bx = -0.45; bx <= 0.45; bx += 0.15) {
+        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 6), ironMat);
+        bar.position.set(winX + bx, winBottomY + 0.035, 0.18);
+        houseFacade.add(bar);
+      }
+
+      // Quarto interno atrás da janela + luz quente
+      const roomBack = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.0, 0.08), roomMat);
+      roomBack.position.set(winX, 2.1, -0.75);
+      houseFacade.add(roomBack);
+
+      const warmRoomLight = new THREE.PointLight('#fde68a', 2.0, 3.0);
+      warmRoomLight.position.set(winX, 2.55, -0.25);
+      houseFacade.add(warmRoomLight);
+
+      // Vasos azuis com plantas e flores na calçada e no peitoril
+      function addBluePot(px, py, pz, scale = 1, withFlowers = true) {
+        const g = new THREE.Group();
+        g.position.set(px, py, pz);
+        g.scale.setScalar(scale);
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.24, 12), potMat);
+        pot.position.y = 0.12;
+        pot.castShadow = true;
+        g.add(pot);
+        const bush1 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), plantMat);
+        bush1.position.set(0, 0.32, 0);
+        const bush2 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), plantDarkMat);
+        bush2.position.set(0.08, 0.44, 0.02);
+        g.add(bush1, bush2);
+        if (withFlowers) {
+          for (const [fx, fy, fz] of [
+            [-0.07, 0.4, 0.12],
+            [0.08, 0.36, 0.12],
+            [0.0, 0.48, 0.08],
+          ]) {
+            const fl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), flowerMat);
+            fl.position.set(fx, fy, fz);
+            g.add(fl);
+          }
+        }
+        houseFacade.add(g);
+      }
+
+      // Vasos na calçada (igual à foto de referência!)
+      addBluePot(-1.35, 0, 0.28, 1.05, true);
+      addBluePot(0.45, 0, 0.28, 1.35, false);
+      addBluePot(0.95, 0, 0.25, 0.85, false);
+      addBluePot(1.42, 0, 0.28, 1.25, false);
+      // Vasinhos pequenos no peitoril da janela
+      addBluePot(winX - 0.36, winBottomY + 0.02, 0.12, 0.42, true);
+      addBluePot(winX + 0.36, winBottomY + 0.02, 0.12, 0.42, true);
+
+      // Cena 3 (16.7s - 37.0s): Terreno abandonado à beira da rua com cerca velha e lixo -> vira parque
+      const lotGroup = new THREE.Group();
+      scene.add(lotGroup);
+
+      const lotRoad = new THREE.Mesh(new THREE.PlaneGeometry(10, 5), roadMat);
+      lotRoad.rotation.x = -Math.PI / 2;
+      lotRoad.position.set(0, 0.005, 3.65);
+      lotRoad.receiveShadow = true;
+      lotGroup.add(lotRoad);
+
+      // Calçada para pedestres entre a cerca/terreno (z=0.35) e a rua (z=1.15)
+      const lotSidewalk = new THREE.Mesh(new THREE.BoxGeometry(10, 0.1, 0.85), sidewalkMat);
+      lotSidewalk.position.set(0, 0.05, 0.75);
+      lotSidewalk.receiveShadow = true;
+      lotGroup.add(lotSidewalk);
+
+      const lotCurb = new THREE.Mesh(new THREE.BoxGeometry(10, 0.11, 0.14), curbMat);
+      lotCurb.position.set(0, 0.055, 1.18);
+      lotCurb.receiveShadow = true;
+      lotGroup.add(lotCurb);
+
+      const lotEarthMat = new THREE.MeshStandardMaterial({ color: '#6b5b45', roughness: 0.95 });
+      const lotEarth = new THREE.Mesh(new THREE.BoxGeometry(10, 0.18, 6.0), lotEarthMat);
+      lotEarth.position.set(0, 0.06, -2.6);
+      lotEarth.receiveShadow = true;
+      lotGroup.add(lotEarth);
+
+      // Vegetação densa ao fundo (igual à foto, com palmeira alta e arbustos)
+      const lotFoliage = new THREE.Group();
+      lotGroup.add(lotFoliage);
+      for (const [fx, fz, fid, fsc] of [
+        [-2.2, -2.4, 'arvore_redonda', 1.15],
+        [-0.9, -2.1, 'arbusto', 1.4],
+        [0.4, -2.6, 'palmeira', 1.25],
+        [1.4, -2.2, 'arvore_frutifera', 1.1],
+        [2.3, -1.9, 'arbusto', 1.3],
+        [-1.6, -1.3, 'arbusto', 1.05],
+        [0.9, -1.4, 'arbusto', 1.1],
+      ]) {
+        const fo = makeScenery(fid);
+        fo.position.set(fx, 0.14, fz);
+        fo.scale.setScalar(fsc);
+        lotFoliage.add(fo);
+      }
+
+      // Cerca velha torta de madeira + arame na beira da rua
+      const oldFenceGroup = new THREE.Group();
+      lotGroup.add(oldFenceGroup);
+      const oldWoodMat = new THREE.MeshStandardMaterial({ color: '#5c4033', roughness: 0.95 });
+      const wireMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.5, roughness: 0.6 });
+      const postXs = [-2.0, -1.2, -0.4, 0.4, 1.2, 2.0];
+      for (let i = 0; i < postXs.length; i++) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 0.78, 6), oldWoodMat);
+        post.position.set(postXs[i], 0.48, 0.18);
+        post.rotation.z = (i % 2 === 0 ? 1 : -1) * 0.14;
+        post.rotation.x = (i % 3 === 0 ? 1 : -1) * 0.08;
+        post.castShadow = true;
+        oldFenceGroup.add(post);
+      }
+      for (const wy of [0.42, 0.68]) {
+        const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 4.2, 5), wireMat);
+        wire.rotation.z = Math.PI / 2;
+        wire.position.set(0, wy, 0.18);
+        oldFenceGroup.add(wire);
+      }
+
+      // Lixo e entulho jogados perto da cerca velha e meio-fio
+      const lotTrashGroup = new THREE.Group();
+      lotGroup.add(lotTrashGroup);
+      const bagDarkMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.45 });
+      const bagBlueMat = new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.5 });
+      const bagWhiteMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.65 });
+
+      function addTrashBag(bx, by, bz, sc, matRef, tiltX = 0, tiltZ = 0) {
+        const g = new THREE.Group();
+        g.position.set(bx, by, bz);
+        g.scale.setScalar(sc);
+        g.rotation.set(tiltX, bx * 2.7 + bz * 1.9, tiltZ);
+        // Corpo mole/amassado para baixo (largo e achatado)
+        const body = new THREE.Mesh(new THREE.DodecahedronGeometry(0.13, 1), matRef);
+        body.scale.set(1.32, 0.68, 1.12);
+        body.position.y = 0.075;
+        body.castShadow = true;
+        g.add(body);
+        // Boca amarrada do saco caída/inclinada no topo
+        const knot = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.032, 0.025, 7), matRef);
+        knot.position.set(0.01, 0.155, 0);
+        knot.rotation.z = 0.18;
+        g.add(knot);
+        const flare = new THREE.Mesh(new THREE.ConeGeometry(0.052, 0.055, 7), matRef);
+        flare.position.set(0.015, 0.18, 0);
+        flare.rotation.set(Math.PI, 0, -0.18);
+        g.add(flare);
+        lotTrashGroup.add(g);
+      }
+
+      // Pequena montanha de sacos empilhados + sacos espalhados
+      for (const [bx, by, bz, sc, matRef, tx, tz] of [
+        // Montanha principal à direita
+        [0.58, 0.14, -0.08, 1.15, bagDarkMat, 0.05, -0.06],
+        [0.82, 0.14, -0.12, 1.1, bagBlueMat, -0.06, 0.08],
+        [0.7, 0.14, 0.08, 1.0, bagWhiteMat, 0.08, 0.04],
+        [0.98, 0.14, 0.02, 0.95, bagDarkMat, -0.04, -0.09],
+        [0.44, 0.14, 0.06, 0.88, bagDarkMat, 0.07, 0.05],
+        // 2ª camada empilhada em cima
+        [0.64, 0.27, -0.04, 0.92, bagWhiteMat, 0.12, -0.1],
+        [0.82, 0.26, -0.02, 0.95, bagDarkMat, -0.1, 0.12],
+        [0.72, 0.25, 0.05, 0.82, bagBlueMat, 0.08, 0.08],
+        // Topo da montanha
+        [0.73, 0.37, -0.02, 0.78, bagDarkMat, -0.14, -0.08],
+        // Pilha menor à esquerda perto da poltrona
+        [-0.58, 0.14, -0.06, 1.1, bagDarkMat, 0.06, 0.05],
+        [-0.4, 0.14, 0.06, 0.92, bagWhiteMat, -0.05, -0.07],
+        [-0.72, 0.14, 0.06, 0.9, bagBlueMat, 0.08, -0.05],
+        [-0.54, 0.26, -0.01, 0.85, bagWhiteMat, -0.1, 0.1],
+        [-0.64, 0.25, 0.03, 0.8, bagDarkMat, 0.1, -0.08],
+        // Espalhados no meio
+        [-0.18, 0.14, -0.14, 0.85, bagDarkMat, 0.05, 0.06],
+        [0.24, 0.14, -0.18, 0.88, bagBlueMat, -0.07, 0.05],
+        [1.18, 0.14, -0.16, 0.95, bagWhiteMat, 0.06, -0.08],
+        [1.28, 0.14, -0.02, 0.82, bagDarkMat, -0.08, 0.09],
+      ]) {
+        addTrashBag(bx, by, bz, sc, matRef, tx, tz);
+      }
+
+      // Poltrona velha quebrada jogada no terreno
+      const brokenChair = new THREE.Group();
+      brokenChair.position.set(-1.12, 0.16, -0.22);
+      brokenChair.rotation.set(0.12, 0.55, 0.38);
+      lotTrashGroup.add(brokenChair);
+      const fabricMat = new THREE.MeshStandardMaterial({ color: '#92400e', roughness: 0.92 });
+      const legWoodMat = new THREE.MeshStandardMaterial({ color: '#451a03', roughness: 0.9 });
+
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.12, 0.44), fabricMat);
+      seat.position.y = 0.16;
+      seat.castShadow = true;
+      brokenChair.add(seat);
+
+      const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.44, 0.11), fabricMat);
+      backrest.position.set(0, 0.38, -0.18);
+      backrest.rotation.x = -0.18;
+      backrest.castShadow = true;
+      brokenChair.add(backrest);
+
+      const armL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.2, 0.44), fabricMat);
+      armL.position.set(-0.22, 0.26, 0);
+      armL.castShadow = true;
+      brokenChair.add(armL);
+
+      // Braço direito solto/quebrado
+      const armR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.2, 0.42), fabricMat);
+      armR.position.set(0.26, 0.18, 0.08);
+      armR.rotation.set(0.25, 0.3, -0.65);
+      armR.castShadow = true;
+      brokenChair.add(armR);
+
+      for (const [lx, lz] of [
+        [-0.18, 0.16],
+        [0.18, 0.16],
+        [-0.18, -0.16],
+      ]) {
+        const cLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.018, 0.14, 6), legWoodMat);
+        cLeg.position.set(lx, 0.06, lz);
+        brokenChair.add(cLeg);
+      }
+      // Perna quebrada caída ao lado
+      const snappedLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.018, 0.16, 6), legWoodMat);
+      snappedLeg.position.set(-0.78, 0.16, 0.06);
+      snappedLeg.rotation.set(0.1, 0.4, Math.PI / 2);
+      lotTrashGroup.add(snappedLeg);
+
+      // Moscas (pontinhos pretos) sobrevoando o lixo
+      const flies = [];
+      const flyMat = new THREE.MeshBasicMaterial({ color: '#09090b' });
+      const flyCenters = [
+        [-0.65, 0.42, 0.0],
+        [0.72, 0.44, -0.05],
+        [0.05, 0.38, 0.06],
+      ];
+      for (let i = 0; i < 15; i++) {
+        const fc = flyCenters[i % flyCenters.length];
+        const fly = new THREE.Mesh(new THREE.SphereGeometry(0.016, 6, 6), flyMat);
+        fly.userData = {
+          cx: fc[0],
+          cy: fc[1],
+          cz: fc[2],
+          rx: 0.14 + (i % 4) * 0.05,
+          ry: 0.08 + (i % 3) * 0.04,
+          rz: 0.12 + ((i + 1) % 3) * 0.05,
+          spd: 4.5 + (i % 5) * 1.1,
+          ph: i * 1.7,
+        };
+        lotTrashGroup.add(fly);
+        flies.push(fly);
+      }
+
+      // Gatinho/cachorrinho deitado de lado perto do lixo com cruzinha (X) no olho
+      const deadPet = new THREE.Group();
+      deadPet.position.set(0.02, 0.19, 0.05);
+      deadPet.rotation.y = 0.2;
+      lotTrashGroup.add(deadPet);
+      const petFurMat = new THREE.MeshStandardMaterial({ color: '#d6a36e', roughness: 0.85 });
+      const petDarkMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.6 });
+      const petTongueMat = new THREE.MeshStandardMaterial({ color: '#fb7185', roughness: 0.6 });
+
+      const petBody = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), petFurMat);
+      petBody.scale.set(1.5, 0.65, 0.9);
+      petBody.castShadow = true;
+      deadPet.add(petBody);
+
+      const petHead = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), petFurMat);
+      petHead.position.set(-0.18, 0.02, 0.02);
+      petHead.scale.set(1.0, 0.8, 0.95);
+      petHead.castShadow = true;
+      deadPet.add(petHead);
+
+      for (const ez of [-0.05, 0.05]) {
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.06, 6), petFurMat);
+        ear.position.set(-0.21, 0.06, ez);
+        ear.rotation.z = 0.9;
+        deadPet.add(ear);
+      }
+      for (const [lx, lz] of [
+        [-0.08, 0.09],
+        [0.08, 0.09],
+        [-0.08, 0.03],
+        [0.08, 0.03],
+      ]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.018, 0.12, 6), petFurMat);
+        leg.position.set(lx, -0.02, lz + 0.04);
+        leg.rotation.x = Math.PI / 2;
+        deadPet.add(leg);
+      }
+      const petTail = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.01, 0.16, 6), petFurMat);
+      petTail.position.set(0.2, 0.0, -0.02);
+      petTail.rotation.z = -1.2;
+      deadPet.add(petTail);
+
+      // Cruzinha (X) no olho visível
+      for (const ang of [Math.PI / 4, -Math.PI / 4]) {
+        const xBar = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.009, 0.009), petDarkMat);
+        xBar.position.set(-0.19, 0.04, 0.1);
+        xBar.rotation.z = ang;
+        deadPet.add(xBar);
+      }
+      const petTongue = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), petTongueMat);
+      petTongue.position.set(-0.25, -0.01, 0.07);
+      petTongue.scale.set(1.2, 0.6, 0.7);
+      deadPet.add(petTongue);
+
+      // Melhorias do parque no mesmo terreno: guarita + portão + pilares (cercamento), poste (iluminação) e banco (estrutura)
+      const lotParkUpgrade = new THREE.Group();
+      lotGroup.add(lotParkUpgrade);
+
+      const lotBench = makeScenery('banco');
+      lotBench.position.set(0.95, 0.14, -0.85);
+      lotBench.rotation.y = -0.2;
+      lotParkUpgrade.add(lotBench);
+
+      // Guarita + entrada + pilares de concreto (igual ao print de referência)
+      const parkEntranceGroup = new THREE.Group();
+      lotParkUpgrade.add(parkEntranceGroup);
+
+      const guardhouseMat = new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.85 });
+      const gateGreenMat = new THREE.MeshStandardMaterial({ color: '#14532d', roughness: 0.55 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.4, roughness: 0.25 });
+      const concreteMat = new THREE.MeshStandardMaterial({ color: '#9ca3af', roughness: 0.9 });
+      const tileRoofMat = new THREE.MeshStandardMaterial({ color: '#9a3412', roughness: 0.82 });
+
+      // Guarita à esquerda (x = -1.32) — mais alta que os personagens (2.15m)
+      const gh = new THREE.Group();
+      gh.position.set(-1.32, 0.14, -0.05);
+      parkEntranceGroup.add(gh);
+      const ghBody = new THREE.Mesh(new THREE.BoxGeometry(1.12, 2.15, 0.95), guardhouseMat);
+      ghBody.position.y = 1.075;
+      ghBody.castShadow = true;
+      ghBody.receiveShadow = true;
+      gh.add(ghBody);
+      const ghWinFrame = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.44, 0.04), gateGreenMat);
+      ghWinFrame.position.set(0, 1.32, 0.48);
+      const ghWinGlass = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.36, 0.05), glassMat);
+      ghWinGlass.position.set(0, 1.32, 0.485);
+      gh.add(ghWinFrame, ghWinGlass);
+      const ghRoof = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.12, 1.22), tileRoofMat);
+      ghRoof.position.set(0, 2.22, 0.04);
+      ghRoof.rotation.x = 0.14;
+      ghRoof.castShadow = true;
+      gh.add(ghRoof);
+
+      // Portão verde de grade no centro (altura 1.95m) + placa em cima
+      const gateGroup = new THREE.Group();
+      gateGroup.position.set(0.32, 0.14, 0.16);
+      parkEntranceGroup.add(gateGroup);
+      for (const gx of [-0.66, 0.0, 0.66]) {
+        const gPost = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.95, 0.06), gateGreenMat);
+        gPost.position.set(gx, 0.975, 0);
+        gPost.castShadow = true;
+        gateGroup.add(gPost);
+      }
+      for (const gy of [0.16, 1.0, 1.92]) {
+        const gBar = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.06, 0.05), gateGreenMat);
+        gBar.position.set(0, gy, 0);
+        gateGroup.add(gBar);
+      }
+      for (let bx = -0.58; bx <= 0.58; bx += 0.12) {
+        const gRod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.78, 5), gateGreenMat);
+        gRod.position.set(bx, 1.04, 0);
+        gateGroup.add(gRod);
+      }
+
+      // Placa em cima do portão: "PARQUE ECOLÓGICO JAQUELINE"
+      const signCanvas = document.createElement('canvas');
+      signCanvas.width = 512;
+      signCanvas.height = 144;
+      const sctx = signCanvas.getContext('2d');
+      sctx.fillStyle = '#14532d';
+      sctx.fillRect(0, 0, 512, 144);
+      sctx.strokeStyle = '#fde047';
+      sctx.lineWidth = 8;
+      sctx.strokeRect(8, 8, 496, 128);
+      sctx.fillStyle = '#ffffff';
+      sctx.font = 'bold 34px Montserrat, sans-serif';
+      sctx.textAlign = 'center';
+      sctx.fillText('PARQUE ECOLÓGICO', 256, 60);
+      sctx.fillStyle = '#fde047';
+      sctx.font = 'bold 44px Montserrat, sans-serif';
+      sctx.fillText('JAQUELINE', 256, 114);
+      const signTex = new THREE.CanvasTexture(signCanvas);
+      signTex.colorSpace = THREE.SRGBColorSpace;
+      const signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.6 });
+      const signMesh = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.4, 0.07), [
+        gateGreenMat,
+        gateGreenMat,
+        gateGreenMat,
+        gateGreenMat,
+        signMat,
+        gateGreenMat,
+      ]);
+      signMesh.position.set(0, 2.16, 0.02);
+      signMesh.castShadow = true;
+      gateGroup.add(signMesh);
+
+      // Pilares de concreto mais altos (1.85m) dos dois lados (inclusive à esquerda da guarita e estendendo para a direita)
+      const pillarXs = [-0.72, -0.54, -0.38];
+      for (let px = -4.6; px <= -1.96; px += 0.2) pillarXs.push(px);
+      for (let px = 1.12; px <= 4.6; px += 0.2) pillarXs.push(px);
+      for (const px of pillarXs) {
+        const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.85, 0.1), concreteMat);
+        pillar.position.set(px, 1.065, 0.16);
+        pillar.castShadow = true;
+        parkEntranceGroup.add(pillar);
+      }
+
+      // Lot lamp
+      const lotLamp = makeScenery('poste_luz');
+      lotLamp.position.set(-0.32, 0.14, -0.15);
+      lotLamp.scale.setScalar(1.25);
+      lotParkUpgrade.add(lotLamp);
+
+      // ==========================================
+      // CENA 4 (45.38s - 57.74s): Parque comprido com 5 zonas de lazer e saúde
+      // ==========================================
+      const cena4Group = new THREE.Group();
+      scene.add(cena4Group);
+
+      // Gramado longo nos dois lados da pista (X = -3 .. +18, Z = -6 .. +8)
+      const c4Grass = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 14),
+        new THREE.MeshStandardMaterial({ map: floorTex, color: '#ffffff', roughness: 0.88 })
+      );
+      c4Grass.rotation.x = -Math.PI / 2;
+      c4Grass.position.set(7.2, 0.002, 1.0);
+      c4Grass.receiveShadow = true;
+      cena4Group.add(c4Grass);
+
+      const c4Path = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 1.25),
+        new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.9 })
+      );
+      c4Path.rotation.x = -Math.PI / 2;
+      c4Path.position.set(7.2, 0.008, 0.75);
+      c4Path.receiveShadow = true;
+      cena4Group.add(c4Path);
+
+      // Bancos, bebedouros e postes espaçados (sem colidir com o piquenique em X=0.35)
+      const fountainMetalMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.7, roughness: 0.3 });
+      const fountainStoneMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.85 });
+      const pathFurniture = [
+        [2.4, 'bebedouro'],
+        [4.0, 'banco'],
+        [5.6, 'poste'],
+        [7.2, 'banco'],
+        [8.8, 'bebedouro'],
+        [10.4, 'banco'],
+        [12.0, 'poste'],
+        [13.6, 'banco'],
+        [15.2, 'bebedouro'],
+      ];
+      for (const [fx, kind] of pathFurniture) {
+        if (kind === 'banco') {
+          const b = makeScenery('banco');
+          b.position.set(fx, 0, -0.08);
+          cena4Group.add(b);
+        } else if (kind === 'poste') {
+          const lp = makeScenery('poste_luz');
+          lp.position.set(fx, 0, 0.12);
+          cena4Group.add(lp);
+        } else {
+          const fountain = new THREE.Group();
+          fountain.position.set(fx, 0, 0.12);
+          const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.62, 10), fountainStoneMat);
+          ped.position.y = 0.31;
+          ped.castShadow = true;
+          const basin = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.12, 0.1, 12), fountainMetalMat);
+          basin.position.y = 0.65;
+          const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.08, 6), fountainMetalMat);
+          spout.position.set(0.07, 0.73, 0);
+          spout.rotation.z = 0.45;
+          fountain.add(ped, basin, spout);
+          cena4Group.add(fountain);
+        }
+      }
+
+      // Passarinhos voando no céu + borboletas coloridas perto da grama
+      const c4Birds = [];
+      const birdMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.6, side: THREE.DoubleSide });
+      for (let i = 0; i < 6; i++) {
+        const bird = new THREE.Group();
+        const wL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.015, 0.07), birdMat);
+        wL.position.x = -0.08;
+        const wR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.015, 0.07), birdMat);
+        wR.position.x = 0.08;
+        bird.add(wL, wR);
+        bird.userData = {
+          baseX: 1.0 + i * 2.4,
+          baseY: 2.65 + (i % 3) * 0.28,
+          baseZ: -1.4 - (i % 2) * 0.6,
+          spd: 0.7 + (i % 3) * 0.25,
+          ph: i * 1.4,
+          wL,
+          wR,
+        };
+        cena4Group.add(bird);
+        c4Birds.push(bird);
+      }
+
+      const c4Butterflies = [];
+      const bfColors = ['#facc15', '#f472b6', '#38bdf8', '#fb923c'];
+      for (let i = 0; i < 10; i++) {
+        const bf = new THREE.Group();
+        const bfMat = new THREE.MeshBasicMaterial({ color: bfColors[i % bfColors.length], side: THREE.DoubleSide });
+        const bwL = new THREE.Mesh(new THREE.PlaneGeometry(0.065, 0.05), bfMat);
+        bwL.position.x = -0.032;
+        const bwR = new THREE.Mesh(new THREE.PlaneGeometry(0.065, 0.05), bfMat);
+        bwR.position.x = 0.032;
+        bf.add(bwL, bwR);
+        bf.userData = {
+          cx: 0.8 + i * 1.35,
+          cy: 0.55 + (i % 3) * 0.22,
+          cz: -0.25 + (i % 2) * 0.3,
+          ph: i * 1.9,
+          bwL,
+          bwR,
+        };
+        cena4Group.add(bf);
+        c4Butterflies.push(bf);
+      }
+
+      // Árvores ao fundo ao longo de todo o percurso
+      for (let tx = -1.5; tx <= 16.5; tx += 2.2) {
+        const treeId = Math.round(tx) % 2 === 0 ? 'arvore_redonda' : 'arvore_frutifera';
+        const tr = makeScenery(treeId);
+        tr.position.set(tx, 0, -2.5 - (Math.abs(Math.sin(tx)) * 0.8));
+        tr.scale.setScalar(1.05);
+        cena4Group.add(tr);
+      }
+
+      // Zona 1 (X ~ 0.4): Piquenique de uma família na grama
+      const blanketCanvas = document.createElement('canvas');
+      blanketCanvas.width = 256;
+      blanketCanvas.height = 256;
+      const bctx = blanketCanvas.getContext('2d');
+      bctx.fillStyle = '#ffffff';
+      bctx.fillRect(0, 0, 256, 256);
+      bctx.fillStyle = '#ef4444';
+      for (let y = 0; y < 256; y += 32) {
+        for (let x = 0; x < 256; x += 32) {
+          if (((x / 32 + y / 32) | 0) % 2 === 0) bctx.fillRect(x, y, 32, 32);
+        }
+      }
+      const blanketTex = new THREE.CanvasTexture(blanketCanvas);
+      blanketTex.colorSpace = THREE.SRGBColorSpace;
+      const blanket = new THREE.Mesh(
+        new THREE.BoxGeometry(1.5, 0.02, 1.2),
+        new THREE.MeshStandardMaterial({ map: blanketTex, roughness: 0.9 })
+      );
+      blanket.position.set(0.35, 0.015, 2.05);
+      blanket.receiveShadow = true;
+      cena4Group.add(blanket);
+
+      // Cesta de piquenique no centro da toalha
+      const basket = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.16, 0.2),
+        new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.85 })
+      );
+      basket.position.set(0.35, 0.1, 2.05);
+      basket.castShadow = true;
+      cena4Group.add(basket);
+
+      const c4PicDad = makePreset('homem', { skin: '#c68642', top: { color: '#0ea5e9', sleeves: 'short' } });
+      c4PicDad.root.position.set(-0.22, 0.03, 2.05);
+      c4PicDad.root.rotation.y = 1.2;
+      cena4Group.add(c4PicDad.root);
+
+      const c4PicMom = makePreset('mulher', { skin: '#f3cfae', top: { color: '#ec4899', sleeves: 'short' } });
+      c4PicMom.root.position.set(0.92, 0.03, 2.05);
+      c4PicMom.root.rotation.y = -1.2;
+      cena4Group.add(c4PicMom.root);
+
+      const c4PicKid = makeCharacter({
+        skin: '#e0ac69',
+        height: 0.65,
+        headScale: 1.15,
+        top: { color: '#facc15', sleeves: 'short' },
+        bottom: { color: '#3b82f6', type: 'shorts' },
+      });
+      c4PicKid.root.position.set(0.35, 0.03, 1.58);
+      c4PicKid.root.rotation.y = 0.05;
+      cena4Group.add(c4PicKid.root);
+
+      // Zona 2 (X ~ 3.7, lado de lá Z=-1.0): Altinha (sem gol — um chuta e o outro devolve de cabeça)
+      const soccerBall = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 12, 12),
+        new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.4 })
+      );
+      soccerBall.castShadow = true;
+      cena4Group.add(soccerBall);
+
+      const c4Soc1 = makeCharacter({
+        skin: '#8d5524',
+        height: 0.88,
+        top: { color: '#ef4444', sleeves: 'short' },
+        bottom: { color: '#1e293b', type: 'shorts' },
+        shoes: '#ffffff',
+      });
+      c4Soc1.root.position.set(2.85, 0, -1.0);
+      c4Soc1.root.rotation.y = Math.PI / 2;
+      cena4Group.add(c4Soc1.root);
+
+      const c4Soc2 = makeCharacter({
+        skin: '#f3cfae',
+        height: 0.9,
+        top: { color: '#3b82f6', sleeves: 'short' },
+        bottom: { color: '#0f172a', type: 'shorts' },
+        shoes: '#111827',
+      });
+      c4Soc2.root.position.set(4.75, 0, -1.0);
+      c4Soc2.root.rotation.y = -Math.PI / 2;
+      cena4Group.add(c4Soc2.root);
+
+      // Zona 3 (X ~ 7.0, lado de cá Z=2.0): Peteca (sem rede!)
+      const petecaGroup = new THREE.Group();
+      const petecaBase = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 10, 10),
+        new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.7 })
+      );
+      const petecaFeathers = new THREE.Mesh(
+        new THREE.ConeGeometry(0.075, 0.16, 8),
+        new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.6 })
+      );
+      petecaFeathers.position.y = 0.09;
+      petecaFeathers.rotation.x = Math.PI;
+      petecaGroup.add(petecaBase, petecaFeathers);
+      cena4Group.add(petecaGroup);
+
+      const c4Vol1 = makePreset('mulher', { skin: '#5c3a21', top: { color: '#f97316', sleeves: 'short' }, bottom: { color: '#0f172a', type: 'shorts' } });
+      c4Vol1.root.position.set(5.95, 0, 2.0);
+      c4Vol1.root.rotation.y = Math.PI / 2;
+      cena4Group.add(c4Vol1.root);
+
+      const c4Vol2 = makePreset('homem', { skin: '#e0ac69', top: { color: '#14b8a6', sleeves: 'short' }, bottom: { color: '#1e293b', type: 'shorts' } });
+      c4Vol2.root.position.set(8.25, 0, 2.0);
+      c4Vol2.root.rotation.y = -Math.PI / 2;
+      cena4Group.add(c4Vol2.root);
+
+      // Zona 4 (X ~ 10.2): Corrida + Bicicleta completa na pista
+      const c4Runner = makeCharacter({
+        skin: '#c68642',
+        top: { color: '#22c55e', sleeves: 'short' },
+        bottom: { color: '#0f172a', type: 'shorts' },
+        shoes: '#f8fafc',
+        hair: { style: 'ponytail', color: '#1c1917' },
+      });
+      cena4Group.add(c4Runner.root);
+
+      const bikeGroup = new THREE.Group();
+      const bikeFrameMat = new THREE.MeshStandardMaterial({ color: '#ef4444', metalness: 0.6, roughness: 0.35 });
+      const tireMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.8 });
+      const rimMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.7, roughness: 0.3 });
+      const bikeWheels = [];
+
+      function addBikeTube(ax, ay, bx, by, r, matRef) {
+        const dx = bx - ax, dy = by - ay;
+        const len = Math.hypot(dx, dy);
+        const tube = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8), matRef);
+        tube.position.set((ax + bx) / 2, (ay + by) / 2, 0);
+        tube.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
+        tube.castShadow = true;
+        bikeGroup.add(tube);
+      }
+
+      for (const wx of [-0.38, 0.38]) {
+        const wg = new THREE.Group();
+        wg.position.set(wx, 0.24, 0);
+        const tire = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.035, 8, 20), tireMat);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.014, 6, 20), rimMat);
+        wg.add(tire, rim);
+        for (let s = 0; s < 4; s++) {
+          const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.4, 4), rimMat);
+          sp.rotation.z = (s * Math.PI) / 4;
+          wg.add(sp);
+        }
+        bikeGroup.add(wg);
+        bikeWheels.push(wg);
+      }
+      // Quadro diamante completo + garfo + guidão + selim + pedal
+      addBikeTube(-0.38, 0.24, -0.02, 0.28, 0.018, bikeFrameMat); // chainstay
+      addBikeTube(-0.38, 0.24, -0.14, 0.6, 0.018, bikeFrameMat);  // seatstay
+      addBikeTube(-0.02, 0.28, -0.16, 0.66, 0.022, bikeFrameMat); // seat tube
+      addBikeTube(-0.02, 0.28, 0.26, 0.58, 0.024, bikeFrameMat);  // down tube
+      addBikeTube(-0.14, 0.6, 0.26, 0.58, 0.022, bikeFrameMat);   // top tube
+      addBikeTube(0.38, 0.24, 0.24, 0.72, 0.02, ironMat);         // garfo + mesa
+      const handlebar = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.34, 6), ironMat);
+      handlebar.rotation.x = Math.PI / 2;
+      handlebar.position.set(0.24, 0.72, 0);
+      const bikeSeat = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.045, 0.11), tireMat);
+      bikeSeat.position.set(-0.17, 0.68, 0);
+      const crank = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 10), rimMat);
+      crank.rotation.x = Math.PI / 2;
+      crank.position.set(-0.02, 0.28, 0);
+      bikeGroup.add(handlebar, bikeSeat, crank);
+      cena4Group.add(bikeGroup);
+
+      const c4Cyclist = makePreset('homem', {
+        skin: '#f3cfae',
+        top: { color: '#eab308', sleeves: 'short' },
+        hat: { type: 'cap', color: '#2563eb' },
+      });
+      c4Cyclist.root.position.set(-0.16, 0.12, 0);
+      c4Cyclist.root.rotation.y = Math.PI / 2;
+      bikeGroup.add(c4Cyclist.root);
+
+      // Zona 5 (X ~ 13.5): Crianças soltando pipa
+      const c4KiteKid = makeCharacter({
+        skin: '#5c3a21',
+        height: 0.68,
+        headScale: 1.15,
+        top: { color: '#a855f7', sleeves: 'short' },
+        bottom: { color: '#3b82f6', type: 'shorts' },
+        shoes: '#facc15',
+      });
+      c4KiteKid.root.position.set(13.1, 0, 0.15);
+      c4KiteKid.root.rotation.y = 0.4;
+      cena4Group.add(c4KiteKid.root);
+
+      const c4KiteKid2 = makeCharacter({
+        skin: '#f3cfae',
+        height: 0.65,
+        headScale: 1.15,
+        top: { color: '#ec4899', sleeves: 'short' },
+        bottom: { color: '#0f172a', type: 'shorts' },
+        shoes: '#ffffff',
+      });
+      c4KiteKid2.root.position.set(13.85, 0, 0.35);
+      c4KiteKid2.root.rotation.y = -0.3;
+      cena4Group.add(c4KiteKid2.root);
+
+      // Pipa colorida voando no céu + linha
+      const kiteGroup = new THREE.Group();
+      const kiteDiamond = new THREE.Mesh(
+        new THREE.BoxGeometry(0.32, 0.32, 0.02),
+        new THREE.MeshStandardMaterial({ color: '#f43f5e', roughness: 0.5 })
+      );
+      kiteDiamond.rotation.z = Math.PI / 4;
+      const kiteTail = new THREE.Mesh(
+        new THREE.BoxGeometry(0.03, 0.45, 0.02),
+        new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.5 })
+      );
+      kiteTail.position.set(0, -0.38, 0);
+      kiteGroup.add(kiteDiamond, kiteTail);
+      cena4Group.add(kiteGroup);
+
+      const kiteStringMat = new THREE.LineBasicMaterial({ color: '#e2e8f0', transparent: true, opacity: 0.7 });
+      const kiteStringGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(13.25, 0.9, 0.25),
+        new THREE.Vector3(13.6, 2.75, -0.4),
+      ]);
+      const kiteString = new THREE.Line(kiteStringGeo, kiteStringMat);
+      cena4Group.add(kiteString);
+
+      // ==========================================
+      // CENA 5 (57.74s - 66.84s): Casa valorizando + Lanchonete com clientes sentando para comer
+      // ==========================================
+      const cena5Group = new THREE.Group();
+      scene.add(cena5Group);
+
+      const c5Sidewalk = new THREE.Mesh(new THREE.BoxGeometry(28, 0.08, 5.2), sidewalkMat);
+      c5Sidewalk.position.set(3.0, 0.04, 0.2);
+      c5Sidewalk.receiveShadow = true;
+      cena5Group.add(c5Sidewalk);
+
+      const c5Curb = new THREE.Mesh(new THREE.BoxGeometry(28, 0.1, 0.14), curbMat);
+      c5Curb.position.set(3.0, 0.05, 2.82);
+      c5Curb.receiveShadow = true;
+      cena5Group.add(c5Curb);
+
+      const c5Road = new THREE.Mesh(new THREE.PlaneGeometry(28, 6.5), roadMat);
+      c5Road.rotation.x = -Math.PI / 2;
+      c5Road.position.set(3.0, 0.005, 6.1);
+      c5Road.receiveShadow = true;
+      cena5Group.add(c5Road);
+
+      // Primeiro (X = 0.0): Lanchonete recuada (Z = -2.1) para sobrar calçada larga na frente
+      const c5Loja = makeScenery('loja');
+      c5Loja.position.set(0.0, 0.08, -2.1);
+      c5Loja.rotation.y = 0.0;
+      c5Loja.scale.setScalar(0.68);
+      cena5Group.add(c5Loja);
+      const lojaWallZ = -2.1 + 4 * 0.68;
+
+      const lanchCanvas = document.createElement('canvas');
+      lanchCanvas.width = 384;
+      lanchCanvas.height = 96;
+      const lctx = lanchCanvas.getContext('2d');
+      lctx.fillStyle = '#ea580c';
+      lctx.fillRect(0, 0, 384, 96);
+      lctx.strokeStyle = '#fef08a';
+      lctx.lineWidth = 6;
+      lctx.strokeRect(6, 6, 372, 84);
+      lctx.fillStyle = '#ffffff';
+      lctx.font = 'bold 42px Montserrat, sans-serif';
+      lctx.textAlign = 'center';
+      lctx.fillText('LANCHONETE', 192, 62);
+      const lanchTex = new THREE.CanvasTexture(lanchCanvas);
+      lanchTex.colorSpace = THREE.SRGBColorSpace;
+      const lanchSign = new THREE.Mesh(
+        new THREE.BoxGeometry(2.5, 0.62, 0.08),
+        new THREE.MeshStandardMaterial({ map: lanchTex, roughness: 0.5 })
+      );
+      lanchSign.position.set(0.0, 3.55, lojaWallZ + 0.08);
+      cena5Group.add(lanchSign);
+
+      // Vão escuro da porta real da loja (x = 2.6 * 0.68 = 1.77) + folha de vidro aberta para fora
+      const c5DoorVoid = new THREE.Mesh(
+        new THREE.BoxGeometry(0.88, 1.52, 0.05),
+        new THREE.MeshStandardMaterial({ color: '#090d16', roughness: 0.9 })
+      );
+      c5DoorVoid.position.set(1.77, 1.06, lojaWallZ + 0.05);
+      cena5Group.add(c5DoorVoid);
+
+      const c5DoorLeafPivot = new THREE.Group();
+      c5DoorLeafPivot.position.set(2.22, 1.06, lojaWallZ + 0.06);
+      c5DoorLeafPivot.rotation.y = 1.3;
+      const c5DoorLeaf = new THREE.Mesh(
+        new THREE.BoxGeometry(0.88, 1.50, 0.05),
+        new THREE.MeshStandardMaterial({ color: '#a8d4ec', roughness: 0.25, metalness: 0.1 })
+      );
+      c5DoorLeaf.position.set(-0.44, 0, 0);
+      c5DoorLeafPivot.add(c5DoorLeaf);
+      cena5Group.add(c5DoorLeafPivot);
+
+      // Depois (X = 5.6): Casa de 2 andares que pisca verde com setinha para cima
+      const c5Casa = new THREE.Group();
+      c5Casa.position.set(5.6, 0.08, -1.6);
+      cena5Group.add(c5Casa);
+
+      const c5WallMat = new THREE.MeshStandardMaterial({
+        color: '#f8fafc',
+        emissive: '#22c55e',
+        emissiveIntensity: 0,
+        roughness: 0.85,
+      });
+      const c5RoofMat = new THREE.MeshStandardMaterial({ color: '#9a3412', roughness: 0.8 });
+      const c5FrameMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.6 });
+      const c5GlassMat = new THREE.MeshStandardMaterial({ color: '#7dd3fc', metalness: 0.3, roughness: 0.25 });
+      const c5DoorMat = new THREE.MeshStandardMaterial({ color: '#78350f', roughness: 0.75 });
+
+      const c5Body = new THREE.Mesh(new THREE.BoxGeometry(3.1, 3.25, 2.2), c5WallMat);
+      c5Body.position.y = 1.625;
+      c5Body.castShadow = true;
+      c5Body.receiveShadow = true;
+      c5Casa.add(c5Body);
+
+      const c5Slab = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.12, 2.35), concreteMat);
+      c5Slab.position.y = 1.68;
+      c5Casa.add(c5Slab);
+
+      const c5Roof = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.22, 2.55), c5RoofMat);
+      c5Roof.position.set(0, 3.34, 0.04);
+      c5Roof.rotation.x = 0.08;
+      c5Roof.castShadow = true;
+      c5Casa.add(c5Roof);
+
+      const c5HouseDoor = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.32, 0.06), c5DoorMat);
+      c5HouseDoor.position.set(-0.72, 0.66, 1.11);
+      c5Casa.add(c5HouseDoor);
+
+      function addHouseWin(wx, wy, ww, wh) {
+        const wf = new THREE.Mesh(new THREE.BoxGeometry(ww + 0.12, wh + 0.12, 0.06), c5FrameMat);
+        wf.position.set(wx, wy, 1.11);
+        const wg = new THREE.Mesh(new THREE.BoxGeometry(ww, wh, 0.07), c5GlassMat);
+        wg.position.set(wx, wy, 1.115);
+        c5Casa.add(wf, wg);
+      }
+      addHouseWin(0.58, 0.92, 0.85, 0.62);
+      addHouseWin(-0.68, 2.48, 0.82, 0.64);
+      addHouseWin(0.62, 2.48, 0.82, 0.64);
+
+      // Placa verde horizontalmente espaçada com valor subindo e setinha menor à direita
+      const valCanvas = document.createElement('canvas');
+      valCanvas.width = 440;
+      valCanvas.height = 144;
+      const vctx = valCanvas.getContext('2d');
+      const valTex = new THREE.CanvasTexture(valCanvas);
+      valTex.colorSpace = THREE.SRGBColorSpace;
+      let lastValMil = -1;
+      function drawValueSign(valMil) {
+        if (valMil === lastValMil) return;
+        lastValMil = valMil;
+        vctx.clearRect(0, 0, 440, 144);
+        vctx.fillStyle = 'rgba(6, 78, 59, 0.96)';
+        vctx.beginPath();
+        vctx.roundRect(10, 10, 420, 124, 28);
+        vctx.fill();
+        vctx.strokeStyle = '#4ade80';
+        vctx.lineWidth = 7;
+        vctx.stroke();
+        // Valor subindo em R$ bem separado à esquerda
+        vctx.fillStyle = '#ffffff';
+        vctx.font = 'bold 52px Montserrat, sans-serif';
+        vctx.textAlign = 'left';
+        vctx.textBaseline = 'middle';
+        vctx.fillText(`R$ ${valMil}k`, 34, 74);
+        vctx.textBaseline = 'alphabetic';
+        // Setinha verde menor e bem espaçada à direita
+        vctx.fillStyle = '#4ade80';
+        vctx.beginPath();
+        vctx.moveTo(366, 36);
+        vctx.lineTo(388, 64);
+        vctx.lineTo(375, 64);
+        vctx.lineTo(375, 106);
+        vctx.lineTo(357, 106);
+        vctx.lineTo(357, 64);
+        vctx.lineTo(344, 64);
+        vctx.closePath();
+        vctx.fill();
+        valTex.needsUpdate = true;
+      }
+      drawValueSign(500);
+      const c5ValueIcon = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.65, 0.92),
+        new THREE.MeshBasicMaterial({ map: valTex, transparent: true, toneMapped: false })
+      );
+      c5ValueIcon.position.set(5.6, 4.35, 0.25);
+      cena5Group.add(c5ValueIcon);
+
+      // 4 clientes caminhando pela calçada e entrando pela portinha da lanchonete
+      const c5Customers = [
+        makePreset('homem', { skin: '#8d5524', top: { color: '#22c55e', sleeves: 'short' } }),
+        makePreset('mulher', { skin: '#e0ac69', top: { color: '#38bdf8', sleeves: 'short' } }),
+        makePreset('homem', { skin: '#f3cfae', top: { color: '#f97316', sleeves: 'short' } }),
+        makePreset('mulher', { skin: '#5c3a21', top: { color: '#eab308', sleeves: 'short' } }),
+      ];
+      for (const cu of c5Customers) cena5Group.add(cu.root);
+
+      // ==========================================
+      // CENA 6 (66.84s - 86.86s): Vaquinha em 1º plano -> abre revelando músicos e mímico em P&B tristes -> Parque cultural colorido
+      // ==========================================
+      const cena6Group = new THREE.Group();
+      scene.add(cena6Group);
+
+      const cena6BeforeGroup = new THREE.Group();
+      cena6Group.add(cena6BeforeGroup);
+
+      // Cenário extremamente em preto e branco atrás da vaquinha
+      const c6BwFloor = new THREE.Mesh(
+        new THREE.BoxGeometry(16, 0.08, 12),
+        new THREE.MeshStandardMaterial({ color: '#27272a', roughness: 0.95 })
+      );
+      c6BwFloor.position.set(0, 0.04, -1.5);
+      c6BwFloor.receiveShadow = true;
+      cena6BeforeGroup.add(c6BwFloor);
+
+      const c6BwWall = new THREE.Mesh(
+        new THREE.BoxGeometry(16, 5.5, 0.3),
+        new THREE.MeshStandardMaterial({ color: '#18181b', roughness: 0.95 })
+      );
+      c6BwWall.position.set(0, 2.75, -3.2);
+      c6BwWall.receiveShadow = true;
+      cena6BeforeGroup.add(c6BwWall);
+
+      // Músico 1 em P&B com violão cinza/preto
+      const c6Musician1 = makeCharacter({
+        skin: '#d4d4d8',
+        top: { color: '#3f3f46', sleeves: 'long' },
+        bottom: { color: '#18181b', type: 'pants' },
+        shoes: '#09090b',
+        hair: { style: 'short', color: '#18181b' },
+      });
+      const bwGuitar = new THREE.Group();
+      const bwGuitarMat = new THREE.MeshStandardMaterial({ color: '#71717a', roughness: 0.7 });
+      const bwGuitarDark = new THREE.MeshStandardMaterial({ color: '#18181b', roughness: 0.8 });
+      const gBody1 = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.08, 16), bwGuitarMat);
+      gBody1.rotation.x = Math.PI / 2;
+      const gHole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.085, 12), bwGuitarDark);
+      gHole.rotation.x = Math.PI / 2;
+      const gNeck = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.42, 0.04), bwGuitarDark);
+      gNeck.position.set(0, 0.32, 0);
+      bwGuitar.add(gBody1, gHole, gNeck);
+      bwGuitar.position.set(0.06, 0.05, 0.22);
+      bwGuitar.rotation.set(0.15, 0.1, -0.95);
+      c6Musician1.joints.spine.add(bwGuitar);
+      cena6BeforeGroup.add(c6Musician1.root);
+
+      // Músico 2 em P&B com pedestal e microfone
+      const c6Musician2 = makeCharacter({
+        skin: '#e4e4e7',
+        top: { color: '#52525b', sleeves: 'long' },
+        bottom: { color: '#18181b', type: 'pants' },
+        shoes: '#09090b',
+        hair: { style: 'bob', color: '#27272a' },
+      });
+      cena6BeforeGroup.add(c6Musician2.root);
+
+      function makeMicStand(grilleColor = '#9ca3af') {
+        const g = new THREE.Group();
+        const standDark = new THREE.MeshStandardMaterial({ color: '#18181b', roughness: 0.75 });
+        const standChrome = new THREE.MeshStandardMaterial({ color: '#d4d4d8', roughness: 0.3, metalness: 0.7 });
+        const grilleMat = new THREE.MeshStandardMaterial({ color: grilleColor, roughness: 0.4, metalness: 0.5 });
+
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.032, 18), standDark);
+        base.position.y = 0.016;
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.046, 0.055, 12), standDark);
+        collar.position.y = 0.045;
+        const lowerPole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.72, 12), standDark);
+        lowerPole.position.y = 0.39;
+        const clutch = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 12), standDark);
+        clutch.position.y = 0.75;
+        const upperPole = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.017, 0.56, 12), standChrome);
+        upperPole.position.y = 1.03;
+
+        // Cachimbo + corpo cônico + globo metálico estilo microfone de palco (SM58)
+        const micAsm = new THREE.Group();
+        micAsm.position.set(0, 1.31, 0);
+        micAsm.rotation.x = -0.78; // aponta o globo para trás (-Z, em direção ao cantor)
+
+        const clip = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.022, 0.055, 12), standDark);
+        clip.position.y = 0.02;
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.015, 0.155, 14), standDark);
+        handle.position.y = 0.075;
+        const grille = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), grilleMat);
+        grille.position.y = 0.17;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.006, 8, 18), standChrome);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 0.17;
+
+        micAsm.add(clip, handle, grille, ring);
+        g.add(base, collar, lowerPole, clutch, upperPole, micAsm);
+        return g;
+      }
+
+      const c6MicStand = makeMicStand('#a1a1aa');
+      c6MicStand.position.set(0.32, 0.08, -1.18);
+      cena6BeforeGroup.add(c6MicStand);
+
+      // Textura de camisa listrada de mímico (carregada de assets/falajaqueline-parque-ecologico/mime-stripes.png)
+      const mimeStripeTex = new THREE.TextureLoader().load('assets/falajaqueline-parque-ecologico/mime-stripes.png');
+      mimeStripeTex.colorSpace = THREE.SRGBColorSpace;
+      mimeStripeTex.wrapS = THREE.RepeatWrapping;
+      mimeStripeTex.wrapT = THREE.RepeatWrapping;
+      mimeStripeTex.repeat.set(1, 1.4);
+
+      function makeBeret(color = '#09090b') {
+        const g = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
+        const crown = new THREE.Mesh(new THREE.SphereGeometry(0.242, 20, 14), mat);
+        crown.scale.set(1.03, 0.44, 1.05);
+        crown.castShadow = true;
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.02, 10, 24), mat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = -0.04;
+        const nub = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.03, 8), mat);
+        nub.position.y = 0.11;
+        g.add(crown, rim, nub);
+        g.position.set(0.02, 0.41, -0.01);
+        g.rotation.set(0.06, 0, -0.18);
+        return g;
+      }
+
+      function drawMimeShirt(ctx, w, h, bowColor = '#111827') {
+        // Listras horizontais P&B em toda a camisa
+        const nStripes = 12;
+        const sh = h / nStripes;
+        for (let i = 0; i < nStripes; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#111827' : '#f8fafc';
+          ctx.fillRect(0, i * sh, w, sh + 1);
+        }
+        // Suspensórios pretos na frente e atrás + fivelas prateadas na barra
+        for (const sx of [w * 0.36, w * 0.60, w * 0.08, w * 0.88]) {
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(sx, 0, w * 0.044, h * 0.96);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fillRect(sx - w * 0.004, h * 0.88, w * 0.052, h * 0.055);
+        }
+        // Laço (gravata borboleta) no pescoço/gola frontal (x = 0.5 * w)
+        const cx = w * 0.5;
+        const cy = h * 0.11;
+        ctx.fillStyle = bowColor;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx - w * 0.075, cy - h * 0.05);
+        ctx.lineTo(cx - w * 0.075, cy + h * 0.05);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + w * 0.075, cy - h * 0.05);
+        ctx.lineTo(cx + w * 0.075, cy + h * 0.05);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, w * 0.022, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function dressMime(char) {
+        const sleeveMat = new THREE.MeshStandardMaterial({ map: mimeStripeTex, color: '#ffffff', roughness: 0.78 });
+        for (const side of ['L', 'R']) {
+          for (const armPart of char.joints['arm' + side].children) {
+            if (armPart.isMesh) armPart.material = sleeveMat;
+          }
+          for (const handPart of char.joints['hand' + side].children) {
+            if (handPart.isMesh) {
+              handPart.material = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.6 });
+            }
+          }
+        }
+        char.joints.head.add(makeBeret('#09090b'));
+      }
+
+      // Mímico em P&B (toda a camisa em textura: listras + suspensórios + laço no pescoço)
+      const c6Mime = makeCharacter({
+        skin: '#f8fafc',
+        top: { color: '#f8fafc', sleeves: 'short', draw: (ctx, w, h) => drawMimeShirt(ctx, w, h, '#111827') },
+        bottom: { color: '#09090b', type: 'pants' },
+        shoes: '#09090b',
+        hair: { style: 'short', color: '#18181b' },
+      });
+      dressMime(c6Mime);
+      cena6BeforeGroup.add(c6Mime.root);
+
+      // Segunda parte (78.38s+): Anfiteatro circular cheio de plateia + artistas coloridos chegando
+      const cena6AfterGroup = new THREE.Group();
+      cena6Group.add(cena6AfterGroup);
+
+      // Árvores do parque apenas ao fundo do anfiteatro (sem banco nem bebedouro no meio)
+      for (const [id, tx, tz, sc] of [
+        ['arvore_redonda', -3.6, -4.4, 1.35],
+        ['arvore_pinheiro', -1.8, -4.9, 1.25],
+        ['arvore_redonda', 1.9, -4.8, 1.3],
+        ['arvore_pinheiro', 3.7, -4.3, 1.25],
+      ]) {
+        const tr = makeScenery(id);
+        tr.position.set(tx, 0, tz);
+        tr.scale.setScalar(sc);
+        cena6AfterGroup.add(tr);
+      }
+
+      const stageCenter = new THREE.Vector3(0, 0, -0.35);
+      const stageStone = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.55, 1.72, 0.24, 32),
+        new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.85 })
+      );
+      stageStone.position.set(stageCenter.x, 0.12, stageCenter.z);
+      stageStone.receiveShadow = true;
+      cena6AfterGroup.add(stageStone);
+
+      const stageWood = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.42, 1.42, 0.04, 32),
+        new THREE.MeshStandardMaterial({ color: '#d97706', roughness: 0.7 })
+      );
+      stageWood.position.set(stageCenter.x, 0.26, stageCenter.z);
+      stageWood.receiveShadow = true;
+      cena6AfterGroup.add(stageWood);
+
+      // Microfone de palco no anfiteatro
+      const c6ColorMic = makeMicStand('#d4d4d8');
+      c6ColorMic.position.set(0.08, 0.28, -0.1);
+      cena6AfterGroup.add(c6ColorMic);
+
+      // Arquibancada semicircular em 2 degraus ao redor do palco
+      const tierSeatMat1 = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.85 });
+      const tierSeatMat2 = new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.7 });
+      const c6AudienceSpots = [];
+
+      function addAmphitheaterTier(radius, seatY, blockH, angles, seatMat) {
+        for (const ang of angles) {
+          const sx = stageCenter.x + Math.cos(ang) * radius;
+          const sz = stageCenter.z + Math.sin(ang) * radius;
+          const rotY = Math.atan2(stageCenter.x - sx, stageCenter.z - sz);
+          const block = new THREE.Mesh(new THREE.BoxGeometry(0.95, blockH, 0.62), seatMat);
+          block.position.set(sx, blockH / 2, sz);
+          block.rotation.y = rotY;
+          block.castShadow = true;
+          block.receiveShadow = true;
+          cena6AfterGroup.add(block);
+          c6AudienceSpots.push({ x: sx, y: seatY, z: sz, rotY });
+        }
+      }
+      addAmphitheaterTier(2.32, 0.26, 0.26, [-2.6, -2.18, -1.76, -1.34, -0.92, -0.52], tierSeatMat1);
+      addAmphitheaterTier(3.08, 0.54, 0.54, [-2.68, -2.31, -1.94, -1.57, -1.2, -0.83, -0.46], tierSeatMat2);
+
+      // Plateia cheia (9 espectadores coloridos sentados na arquibancada)
+      const audiencePalette = [
+        ['homem', '#8d5524', '#ef4444'],
+        ['mulher', '#f3cfae', '#3b82f6'],
+        ['homem', '#e0ac69', '#22c55e'],
+        ['mulher', '#5c3a21', '#eab308'],
+        ['homem', '#f3cfae', '#ec4899'],
+        ['mulher', '#8d5524', '#06b6d4'],
+        ['homem', '#5c3a21', '#f97316'],
+        ['mulher', '#e0ac69', '#a855f7'],
+        ['homem', '#f3cfae', '#10b981'],
+      ];
+      const c6Audience = audiencePalette.map(([preset, skin, topColor]) => {
+        const p = makePreset(preset, { skin, top: { color: topColor, sleeves: 'short' } });
+        cena6AfterGroup.add(p.root);
+        return p;
+      });
+
+      // Os 3 artistas agora em cores vibrantes chegando ao palco
+      const c6ColorMusician1 = makeCharacter({
+        skin: '#e0ac69',
+        top: { color: '#f97316', sleeves: 'short' },
+        bottom: { color: '#1d4ed8', type: 'pants' },
+        shoes: '#ffffff',
+        hair: { style: 'short', color: '#2b1d14' },
+      });
+      const colorGuitar = new THREE.Group();
+      const cgBody = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.08, 16), new THREE.MeshStandardMaterial({ color: '#d97706', roughness: 0.55 }));
+      cgBody.rotation.x = Math.PI / 2;
+      const cgHole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.085, 12), new THREE.MeshStandardMaterial({ color: '#451a03', roughness: 0.8 }));
+      cgHole.rotation.x = Math.PI / 2;
+      const cgNeck = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.42, 0.04), new THREE.MeshStandardMaterial({ color: '#78350f', roughness: 0.7 }));
+      cgNeck.position.set(0, 0.32, 0);
+      colorGuitar.add(cgBody, cgHole, cgNeck);
+      colorGuitar.position.set(0.06, 0.05, 0.22);
+      colorGuitar.rotation.set(0.15, 0.1, -0.95);
+      c6ColorMusician1.joints.spine.add(colorGuitar);
+      scene.add(c6ColorMusician1.root);
+
+      const c6ColorMusician2 = makeCharacter({
+        skin: '#8d5524',
+        top: { color: '#38bdf8', sleeves: 'short' },
+        bottom: { color: '#0f172a', type: 'pants' },
+        shoes: '#facc15',
+        hair: { style: 'bob', color: '#1e1b4b' },
+      });
+      scene.add(c6ColorMusician2.root);
+
+      const c6ColorMime = makeCharacter({
+        skin: '#f8fafc',
+        top: { color: '#f8fafc', sleeves: 'short', draw: (ctx, w, h) => drawMimeShirt(ctx, w, h, '#ef4444') },
+        bottom: { color: '#09090b', type: 'pants' },
+        shoes: '#09090b',
+        hair: { style: 'short', color: '#2b1d14' },
+      });
+      dressMime(c6ColorMime);
+      scene.add(c6ColorMime.root);
+
+      // ==========================================
+      // 3. PERSONAGENS (makeCharacter + makePreset)
+      // ==========================================
+      const cast = {};
+
+      // Engenheira / pesquisadora com prancheta
+      cast.engenheira = makePreset('engenheira');
+      cast.engenheira.root.position.set(0.65, 0, -0.7);
+      scene.add(cast.engenheira.root);
+
+      // Moradores fofocando sobre o boato (Cena 1)
+      cast.fofoqueiro = makePreset('homem');
+      cast.fofoqueiro.root.position.set(-0.55, 0, -0.9);
+      cast.fofoqueiro.root.rotation.y = 0.7;
+      scene.add(cast.fofoqueiro.root);
+
+      cast.fofoqueira = makePreset('mulher');
+      cast.fofoqueira.root.position.set(0.55, 0, -0.9);
+      cast.fofoqueira.root.rotation.y = -0.7;
+      scene.add(cast.fofoqueira.root);
+
+      // Velhinho curioso / descansando no banco
+      cast.velhinho = makePreset('velhinho');
+      scene.add(cast.velhinho.root);
+
+      // Bandido com faca na mão e olhinhos bravos (Cena 3)
+      cast.bandido = makeCharacter({
+        skin: '#f3cfae',
+        top: { color: '#111827', sleeves: 'long' },
+        bottom: { color: '#09090b', type: 'pants' },
+        shoes: '#09090b',
+        hair: { style: 'short', color: '#2b1d14' },
+        hat: { type: 'cap', color: '#111827' },
+      });
+      const knifeGroup = new THREE.Group();
+      const handleMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.016, 0.018, 0.11, 8),
+        new THREE.MeshStandardMaterial({ color: '#3f2e21', roughness: 0.8 })
+      );
+      handleMesh.position.set(0, -0.02, 0.03);
+      handleMesh.rotation.x = Math.PI / 2;
+      const guardMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.055, 0.014, 0.022),
+        new THREE.MeshStandardMaterial({ color: '#475569', metalness: 0.7, roughness: 0.35 })
+      );
+      guardMesh.position.set(0, -0.02, 0.09);
+      const bladeMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(0.024, 0.008, 0.19),
+        new THREE.MeshStandardMaterial({ color: '#e2e8f0', metalness: 0.88, roughness: 0.22 })
+      );
+      bladeMesh.position.set(0, -0.02, 0.19);
+      const tipMesh = new THREE.Mesh(
+        new THREE.ConeGeometry(0.014, 0.05, 4),
+        new THREE.MeshStandardMaterial({ color: '#e2e8f0', metalness: 0.88, roughness: 0.22 })
+      );
+      tipMesh.rotation.x = Math.PI / 2;
+      tipMesh.position.set(0, -0.02, 0.31);
+      knifeGroup.add(handleMesh, guardMesh, bladeMesh, tipMesh);
+      cast.bandido.joints.handR.add(knifeGroup);
+      scene.add(cast.bandido.root);
+
+      // Guarda Civil Municipal de BH (mulher branca, uniforme escuro manga longa, cinto, brasão, boina e cassetete)
+      cast.guarda = makeCharacter({
+        skin: '#f3cfae',
+        silhouette: 'female',
+        height: 0.96,
+        build: 0.94,
+        top: {
+          color: '#0f172a',
+          sleeves: 'long',
+          draw: (ctx, w, h) => {
+            // Cinto tático preto + fivela prateada na cintura
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, h * 0.84, w, h * 0.14);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(w * 0.44, h * 0.85, w * 0.12, h * 0.12);
+            // Brasão da Guarda Municipal no peito esquerdo + tarjeta no direito
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(w * 0.62, h * 0.34, w * 0.055, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(w * 0.62, h * 0.34, w * 0.032, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(w * 0.3, h * 0.32, w * 0.12, h * 0.04);
+          },
+        },
+        bottom: { color: '#0f172a', type: 'pants' },
+        shoes: '#09090b',
+        hair: { style: 'ponytail', color: '#2f2118' },
+      });
+      // Boina da Guarda Municipal inclinada no topo da cabeça sem atravessar
+      cast.guarda.joints.head.add(makeBeret('#090d16'));
+
+      const batonGroup = new THREE.Group();
+      const batonMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.55 });
+      const batonShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.34, 8), batonMat);
+      batonShaft.rotation.x = Math.PI / 2;
+      batonShaft.position.set(0, -0.02, 0.14);
+      const batonSide = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.09, 8), batonMat);
+      batonSide.position.set(0, 0.025, 0.06);
+      batonGroup.add(batonShaft, batonSide);
+      cast.guarda.joints.handR.add(batonGroup);
+      scene.add(cast.guarda.root);
+
+      // Família (pai, mãe e criança) com tom de pele mais escuro
+      cast.pai = makePreset('homem', {
+        skin: '#5c3a21',
+        hair: { style: 'short', color: '#16110d' },
+      });
+      scene.add(cast.pai.root);
+
+      cast.mae = makePreset('mulher', {
+        skin: '#6b4226',
+        hair: { style: 'ponytail', color: '#16110d' },
+      });
+      scene.add(cast.mae.root);
+
+      cast.crianca = makeCharacter({
+        skin: '#5c3a21',
+        height: 0.65,
+        build: 0.95,
+        headScale: 1.15,
+        top: { color: '#facc15', sleeves: 'short' },
+        bottom: { color: '#3b82f6', type: 'shorts' },
+        shoes: '#ef4444',
+        hair: { style: 'short', color: '#16110d' },
+      });
+      scene.add(cast.crianca.root);
+
+      // Corredor / esportista (Cena 4: Saúde)
+      cast.corredor = makeCharacter({
+        skin: '#c68642',
+        build: 0.92,
+        top: { color: '#22c55e', sleeves: 'short' },
+        bottom: { color: '#0f172a', type: 'shorts' },
+        shoes: '#f8fafc',
+        hair: { style: 'short', color: '#1c1917' },
+      });
+      scene.add(cast.corredor.root);
+
+      // Comerciante (Cena 5: Comércio)
+      cast.comerciante = makeCharacter({
+        skin: '#f3cfae',
+        build: 1.05,
+        top: { color: '#ea580c', stripe: '#ffffff', sleeves: 'short' },
+        bottom: { color: '#334155', type: 'pants' },
+        shoes: '#292524',
+        hair: { style: 'short', color: '#451a03' },
+        face: { mustache: true },
+      });
+      scene.add(cast.comerciante.root);
+
+      // Artista / leitora (Cena 6: Cultura)
+      cast.artista = makeCharacter({
+        skin: '#8d5524',
+        silhouette: 'female',
+        top: { color: '#a855f7', sleeves: 'short' },
+        bottom: { color: '#f43f5e', type: 'skirt' },
+        shoes: '#1e1b4b',
+        hair: { style: 'ponytail', color: '#18181b' },
+      });
+      scene.add(cast.artista.root);
+
+      // ==========================================
+      // 4. VAQUINHA JAQUELINE (NARRADORA)
+      // ==========================================
+      const jaquelineRoot = new THREE.Group();
+      scene.add(jaquelineRoot);
+      let jaqModel = null;
+      const jaqBones = {};
+
+      new GLTFLoader().load('./assets/characters/jaqueline/jaqueline-02.glb?v=11', (gltf) => {
+        jaqModel = gltf.scene;
+        jaqModel.traverse((c) => {
           if (c.isMesh) {
             c.castShadow = true;
             c.receiveShadow = false;
           }
         });
-
-        model.updateMatrixWorld(true);
-        const box = new THREE.Box3().setFromObject(model);
+        jaqModel.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(jaqModel);
         const size = box.getSize(new THREE.Vector3());
         const center = box.getCenter(new THREE.Vector3());
-        const s = 1.65 / Math.max(0.001, size.y);
-        model.scale.setScalar(s);
-        model.position.set(-center.x * s, -box.min.y * s, -center.z * s);
-        vaquinhaRoot.add(model);
+        const s = 1.38 / Math.max(0.001, size.y);
+        jaqModel.scale.setScalar(s);
+        jaqModel.position.set(-center.x * s, -box.min.y * s, -center.z * s);
+        jaquelineRoot.add(jaqModel);
 
-        if (fbx.animations && fbx.animations.length > 0) {
-          const hipsBone = model.getObjectByName('mixamorigHips');
-          const restHipPos = hipsBone ? hipsBone.position.clone() : new THREE.Vector3();
-
-          const srcClip = fbx.animations[0];
-          const tracks = [];
-          for (const track of srcClip.tracks) {
-            if (track.name.endsWith('.quaternion')) {
-              const boneName = track.name.slice(0, -'.quaternion'.length);
-              if (model.getObjectByName(boneName)) {
-                tracks.push(track.clone());
-              }
-            } else if (track.name === 'mixamorigHips.position' && hipsBone) {
-              const tClone = track.clone();
-              const vals = tClone.values;
-              const x0 = vals[0], y0 = vals[1], z0 = vals[2];
-              const hipScale = 0.08;
-              for (let i = 0; i < vals.length; i += 3) {
-                vals[i] = restHipPos.x + (vals[i] - x0) * hipScale;
-                vals[i + 1] = restHipPos.y + (vals[i + 1] - y0) * hipScale;
-                vals[i + 2] = restHipPos.z + (vals[i + 2] - z0) * hipScale;
-              }
-              tracks.push(tClone);
-            }
+        for (const bn of [
+          'mixamorigHips',
+          'mixamorigSpine',
+          'mixamorigHead',
+          'mixamorigLeftArm',
+          'mixamorigLeftForeArm',
+          'mixamorigRightArm',
+          'mixamorigRightForeArm',
+          'mixamorigLeftUpLeg',
+          'mixamorigRightUpLeg',
+        ]) {
+          const b = jaqModel.getObjectByName(bn);
+          if (b) {
+            jaqBones[bn] = { bone: b, rest: b.quaternion.clone() };
           }
-
-          const clip = new THREE.AnimationClip(srcClip.name, srcClip.duration, tracks);
-          mixer = new THREE.AnimationMixer(model);
-          mixer.clipAction(clip).play();
-          animDuration = Math.max(0.001, clip.duration);
-          console.log('[Jaqueline] Capoeira direta:', tracks.length, 'tracks,', animDuration.toFixed(2) + 's');
         }
+        applyDeterministicScene(tl.time());
+        renderer.render(scene, camera);
       });
 
+      const _euler = new THREE.Euler();
+      const _q = new THREE.Quaternion();
+      function poseJaqBone(name, rx, ry, rz) {
+        const entry = jaqBones[name];
+        if (!entry) return;
+        _euler.set(rx, ry, rz, 'XYZ');
+        _q.setFromEuler(_euler);
+        entry.bone.quaternion.copy(entry.rest).multiply(_q);
+      }
+
+      function animateJaquelineNarrator(t, mood, isNamoradeira = false, isWalking = false) {
+        if (!jaqModel) return;
+        const talkWave = Math.sin(t * 4.5);
+        const nod = Math.sin(t * 2.2) * 0.08;
+        if (isWalking) {
+          const wWave = Math.sin(t * 7.5);
+          poseJaqBone('mixamorigSpine', 0.04, wWave * 0.04, 0);
+          poseJaqBone('mixamorigHead', nod * 0.4, 0.04, 0);
+          poseJaqBone('mixamorigLeftUpLeg', wWave * 0.38, 0, 0);
+          poseJaqBone('mixamorigRightUpLeg', -wWave * 0.38, 0, 0);
+          // Eixo X local positivo (+1.15) baixa os braços ao longo do corpo; Z balança frente/trás
+          poseJaqBone('mixamorigLeftArm', 1.15, 0, -wWave * 0.14);
+          poseJaqBone('mixamorigLeftForeArm', 0, 0, 0);
+          poseJaqBone('mixamorigRightArm', 1.15, 0, -wWave * 0.14);
+          poseJaqBone('mixamorigRightForeArm', 0, 0, 0);
+          return;
+        }
+        poseJaqBone('mixamorigLeftUpLeg', 0, 0, 0);
+        poseJaqBone('mixamorigRightUpLeg', 0, 0, 0);
+        if (isNamoradeira) {
+          // Na janela: braços abaixados ao longo do corpo
+          poseJaqBone('mixamorigSpine', 0.06, 0.06, 0);
+          poseJaqBone('mixamorigHead', 0.16 + nod * 0.5, t < 14.8 ? 0.14 : 0.0, -0.06);
+          poseJaqBone('mixamorigRightArm', 1.15, 0, 0);
+          poseJaqBone('mixamorigRightForeArm', 0, 0, 0);
+          poseJaqBone('mixamorigLeftArm', 1.15, 0, 0);
+          poseJaqBone('mixamorigLeftForeArm', 0, 0, 0);
+          return;
+        }
+        poseJaqBone('mixamorigSpine', 0.04 + Math.sin(t * 2.0) * 0.03, Math.sin(t * 1.4) * 0.05, 0);
+        poseJaqBone('mixamorigHead', nod, Math.sin(t * 1.6) * 0.12, Math.cos(t * 1.3) * 0.05);
+
+        if (mood === 'warn' || mood === 'danger') {
+          poseJaqBone('mixamorigLeftArm', 1.05, 0, 0.18 + talkWave * 0.1);
+          poseJaqBone('mixamorigLeftForeArm', 0, 0, 0.25);
+          poseJaqBone('mixamorigRightArm', 1.12, 0, 0.05);
+          poseJaqBone('mixamorigRightForeArm', 0, 0, 0.1);
+        } else {
+          poseJaqBone('mixamorigLeftArm', 1.05, 0, 0.15 + talkWave * 0.12);
+          poseJaqBone('mixamorigLeftForeArm', 0, 0, 0.2 + Math.max(0, talkWave) * 0.15);
+          poseJaqBone('mixamorigRightArm', 1.05, 0, 0.15 - talkWave * 0.1);
+          poseJaqBone('mixamorigRightForeArm', 0, 0, 0.2);
+        }
+      }
+
       // ==========================================
-      // 3. TIMELINE DETERMINÍSTICA
+      // 5. LEGENDAS SINCRONIZADAS (subtitles.json)
       // ==========================================
-      const tl = gsap.timeline({ paused: true });
+      const SUBTITLES = [{"s":0,"e":1.52,"words":[{"t":"Todo","s":0,"e":0.3},{"t":"mundo","s":0.3,"e":0.52},{"t":"aqui","s":0.52,"e":0.76},{"t":"sabe","s":0.76,"e":1.14},{"t":"que","s":1.14,"e":1.26},{"t":"existe","s":1.26,"e":1.52}]},{"s":1.52,"e":3.28,"words":[{"t":"um","s":1.52,"e":1.64},{"t":"projeto","s":1.64,"e":1.98},{"t":"para","s":1.98,"e":2.24},{"t":"transformar","s":2.24,"e":2.82},{"t":"uma","s":2.82,"e":2.96},{"t":"área","s":2.96,"e":3.28}]},{"s":3.28,"e":4.9,"words":[{"t":"de","s":3.28,"e":3.4},{"t":"mais","s":3.4,"e":3.66},{"t":"de","s":3.66,"e":3.8},{"t":"200","s":3.8,"e":4.16},{"t":"mil","s":4.16,"e":4.52},{"t":"metros","s":4.52,"e":4.9}]},{"s":4.9,"e":6.74,"words":[{"t":"quadrados","s":4.9,"e":5.42},{"t":"em","s":5.02,"e":5.64},{"t":"um","s":5.64,"e":5.84},{"t":"parque","s":5.84,"e":6.04},{"t":"ecológico","s":6.04,"e":6.62},{"t":"no","s":6.62,"e":6.74}]},{"s":6.74,"e":8.66,"words":[{"t":"bairro","s":6.74,"e":6.98},{"t":"Jaqueline,","s":6.98,"e":7.78},{"t":"mas","s":7.8,"e":7.9},{"t":"ainda","s":7.9,"e":8.2},{"t":"tem","s":8.2,"e":8.4},{"t":"gente","s":8.4,"e":8.66}]},{"s":8.66,"e":10.1,"words":[{"t":"espalhando","s":8.66,"e":9.1},{"t":"por","s":9.1,"e":9.32},{"t":"aí","s":9.32,"e":9.48},{"t":"que","s":9.48,"e":9.66},{"t":"a","s":9.66,"e":9.72},{"t":"criação","s":9.72,"e":10.1}]},{"s":10.1,"e":11.88,"words":[{"t":"do","s":10.1,"e":10.26},{"t":"parque","s":10.26,"e":10.6},{"t":"pode","s":10.6,"e":10.9},{"t":"atrair","s":10.9,"e":11.2},{"t":"usuários","s":11.2,"e":11.66},{"t":"de","s":11.66,"e":11.88}]},{"s":11.88,"e":13.94,"words":[{"t":"drogas","s":11.88,"e":12.34},{"t":"e","s":11.9,"e":12.6},{"t":"aumentar","s":12.6,"e":12.96},{"t":"a","s":12.96,"e":13.1},{"t":"criminalidade","s":13.1,"e":13.82},{"t":"na","s":13.82,"e":13.94}]},{"s":13.94,"e":16.62,"words":[{"t":"região.","s":13.94,"e":14.74},{"t":"Será","s":14.9,"e":15.06},{"t":"que","s":15.06,"e":15.26},{"t":"isso","s":15.26,"e":15.48},{"t":"faz","s":15.48,"e":15.64},{"t":"sentido?","s":15.64,"e":16.62}]},{"s":16.7,"e":18.26,"words":[{"t":"Estudos","s":16.7,"e":17.06},{"t":"no","s":17.06,"e":17.22},{"t":"Brasil","s":17.22,"e":17.64},{"t":"e","s":17.64,"e":17.78},{"t":"no","s":17.78,"e":17.94},{"t":"mundo","s":17.94,"e":18.26}]},{"s":18.26,"e":20.32,"words":[{"t":"provam","s":18.26,"e":18.66},{"t":"exatamente","s":18.66,"e":19.3},{"t":"o","s":19.3,"e":19.46},{"t":"contrário.","s":19.46,"e":20.32}]},{"s":20.32,"e":22.42,"words":[{"t":"Drogas","s":20.32,"e":20.6},{"t":"e","s":20.6,"e":20.78},{"t":"crime","s":20.78,"e":21.04},{"t":"ocupam","s":21.04,"e":21.44},{"t":"lugares","s":21.44,"e":21.8},{"t":"vazios","s":21.8,"e":22.42}]},{"s":22.42,"e":24.68,"words":[{"t":"e","s":22.42,"e":22.6},{"t":"abandonados.","s":22.6,"e":23.56},{"t":"Quando","s":23.84,"e":24},{"t":"um","s":24,"e":24.1},{"t":"terreno","s":24.1,"e":24.44},{"t":"ganha","s":24.44,"e":24.68}]},{"s":24.68,"e":28.18,"words":[{"t":"estrutura,","s":24.68,"e":25.54},{"t":"cercamento,","s":25.54,"e":26.46},{"t":"iluminação","s":26.46,"e":26.94},{"t":"e","s":26.94,"e":27.38},{"t":"patrulhamento","s":27.38,"e":28},{"t":"da","s":28,"e":28.18}]},{"s":28.18,"e":30.4,"words":[{"t":"guarda","s":28.18,"e":28.48},{"t":"municipal,","s":28.48,"e":29.4},{"t":"Como","s":28.92,"e":29.46},{"t":"acontece","s":29.46,"e":29.96},{"t":"em","s":29.96,"e":30.1},{"t":"todos","s":30.1,"e":30.4}]},{"s":30.4,"e":32.14,"words":[{"t":"os","s":30.4,"e":30.58},{"t":"parques","s":30.58,"e":30.92},{"t":"de","s":30.92,"e":31.1},{"t":"Belo","s":31.1,"e":31.36},{"t":"Horizonte,","s":31.36,"e":32.14}]},{"s":32.14,"e":34.62,"words":[{"t":"as","s":32.14,"e":32.26},{"t":"famílias","s":32.14,"e":32.72},{"t":"ocupam","s":32.72,"e":33.16},{"t":"espaço","s":33.16,"e":33.6},{"t":"e","s":33.6,"e":34.04},{"t":"afastam","s":34.04,"e":34.62}]},{"s":34.62,"e":36.02,"words":[{"t":"o","s":34.62,"e":34.74},{"t":"tráfico","s":34.74,"e":35.18},{"t":"e","s":35.18,"e":35.38},{"t":"o","s":35.38,"e":35.46},{"t":"consumo","s":35.46,"e":35.84},{"t":"de","s":35.84,"e":36.02}]},{"s":36.02,"e":38.7,"words":[{"t":"drogas.","s":36.02,"e":36.94},{"t":"Além","s":37,"e":37.12},{"t":"da","s":37.12,"e":37.34},{"t":"melhora","s":37.34,"e":37.68},{"t":"da","s":37.68,"e":37.84},{"t":"segurança,","s":37.84,"e":38.7}]},{"s":38.7,"e":40.78,"words":[{"t":"existem","s":38.7,"e":38.92},{"t":"vários","s":38.92,"e":39.3},{"t":"outros","s":39.3,"e":39.64},{"t":"motivos","s":39.64,"e":40.18},{"t":"para","s":40.18,"e":40.38},{"t":"acreditar","s":40.38,"e":40.78}]},{"s":40.32,"e":42.1,"words":[{"t":"que","s":40.32,"e":41},{"t":"esse","s":41,"e":41.12},{"t":"parque","s":41.12,"e":41.48},{"t":"é","s":41.48,"e":41.58},{"t":"uma","s":41.58,"e":41.66},{"t":"conquista","s":41.66,"e":42.1}]},{"s":42.1,"e":44.36,"words":[{"t":"enorme","s":42.1,"e":42.6},{"t":"da","s":42.6,"e":42.78},{"t":"comunidade","s":42.78,"e":43.36},{"t":"do","s":43.36,"e":43.54},{"t":"Jaqueline","s":43.54,"e":43.98},{"t":"e","s":43.98,"e":44.36}]},{"s":44.36,"e":47,"words":[{"t":"da","s":44.36,"e":44.5},{"t":"região.","s":44.5,"e":45.4},{"t":"Mais","s":45.38,"e":45.58},{"t":"saúde","s":45.58,"e":46.08},{"t":"e","s":46.08,"e":46.24},{"t":"bem-estar.","s":46.24,"e":47}]},{"s":47.08,"e":48.56,"words":[{"t":"Você","s":47.08,"e":47.22},{"t":"sabia","s":47.22,"e":47.68},{"t":"que","s":47.68,"e":47.82},{"t":"morar","s":47.82,"e":48.08},{"t":"perto","s":48.08,"e":48.38},{"t":"de","s":48.38,"e":48.56}]},{"s":48.56,"e":50.94,"words":[{"t":"áreas","s":48.56,"e":48.76},{"t":"verdes","s":48.76,"e":49.16},{"t":"reduz","s":49.16,"e":49.62},{"t":"em","s":49.62,"e":49.72},{"t":"quase","s":49.72,"e":50.1},{"t":"50%","s":50.1,"e":50.94}]},{"s":50.94,"e":53.32,"words":[{"t":"o","s":50.94,"e":51.24},{"t":"risco","s":51.24,"e":51.5},{"t":"de","s":51.5,"e":51.7},{"t":"ansiedade","s":51.7,"e":52.16},{"t":"e","s":52.16,"e":52.36},{"t":"estresse?","s":52.36,"e":53.32}]},{"s":52.74,"e":54.68,"words":[{"t":"O","s":52.74,"e":53.42},{"t":"parque","s":53.42,"e":53.84},{"t":"vai","s":53.84,"e":54.04},{"t":"ser","s":54.04,"e":54.18},{"t":"um","s":54.18,"e":54.28},{"t":"espaço","s":54.28,"e":54.68}]},{"s":54.68,"e":56.78,"words":[{"t":"gratuito","s":54.68,"e":55.3},{"t":"para","s":55.3,"e":55.52},{"t":"caminhadas,","s":55.52,"e":56.78}]},{"s":56.78,"e":58.22,"words":[{"t":"exercícios","s":56.78,"e":57.16},{"t":"e","s":57.16,"e":57.38},{"t":"lazer.","s":57.38,"e":58.22}]},{"s":57.74,"e":60.84,"words":[{"t":"Valorização","s":57.74,"e":58.86},{"t":"e","s":58.86,"e":59.08},{"t":"comércio","s":59.08,"e":59.66},{"t":"Bairros","s":59.6,"e":60.3},{"t":"com","s":60.3,"e":60.5},{"t":"parques","s":60.5,"e":60.84}]},{"s":60.84,"e":63.04,"words":[{"t":"bem","s":60.84,"e":61.16},{"t":"cuidados","s":61.16,"e":61.66},{"t":"valorizam","s":61.66,"e":62.32},{"t":"os","s":62.32,"e":62.44},{"t":"imóveis","s":62.44,"e":62.86},{"t":"ao","s":62.86,"e":63.04}]},{"s":63.04,"e":65.08,"words":[{"t":"redor","s":63.04,"e":63.36},{"t":"e","s":62.92,"e":63.52},{"t":"trazem","s":63.52,"e":63.82},{"t":"mais","s":63.82,"e":64.14},{"t":"movimento","s":64.14,"e":64.58},{"t":"positivo","s":64.58,"e":65.08}]},{"s":65.08,"e":66.66,"words":[{"t":"para","s":65.08,"e":65.46},{"t":"o","s":65.46,"e":65.6},{"t":"comércio","s":65.6,"e":65.86},{"t":"local.","s":65.86,"e":66.66}]},{"s":66.84,"e":68.82,"words":[{"t":"Cultura","s":66.84,"e":67.16},{"t":"Você","s":66.66,"e":67.7},{"t":"sabia","s":67.7,"e":68.16},{"t":"que","s":68.16,"e":68.3},{"t":"cultura","s":68.3,"e":68.66},{"t":"é","s":68.66,"e":68.82}]},{"s":68.82,"e":71.2,"words":[{"t":"um","s":68.82,"e":68.94},{"t":"direito","s":68.94,"e":69.2},{"t":"garantido","s":69.2,"e":69.86},{"t":"pela","s":69.86,"e":70.1},{"t":"Constituição?","s":70.1,"e":71.2}]},{"s":71.26,"e":72.76,"words":[{"t":"Pois","s":71.26,"e":71.46},{"t":"é!","s":71.46,"e":72.04},{"t":"Hoje","s":72.16,"e":72.4},{"t":"em","s":72.4,"e":72.56},{"t":"dia,","s":72.56,"e":72.76}]},{"s":72.76,"e":74.56,"words":[{"t":"os","s":72.76,"e":72.88},{"t":"moradores","s":72.88,"e":73.34},{"t":"do","s":73.34,"e":73.5},{"t":"bairro","s":73.5,"e":73.74},{"t":"Jaqueline","s":73.74,"e":74.2},{"t":"não","s":73.8,"e":74.56}]},{"s":74.56,"e":76.58,"words":[{"t":"contam","s":74.56,"e":74.96},{"t":"com","s":74.96,"e":75.16},{"t":"nenhum","s":75.16,"e":75.5},{"t":"espaço","s":75.5,"e":75.9},{"t":"público","s":75.9,"e":76.3},{"t":"para","s":76.3,"e":76.58}]},{"s":76.58,"e":78.38,"words":[{"t":"receber","s":76.58,"e":76.94},{"t":"ações","s":76.94,"e":77.26},{"t":"culturais.","s":77.26,"e":78.38}]},{"s":78.38,"e":79.54,"words":[{"t":"Com","s":78.38,"e":78.48},{"t":"parque","s":78.48,"e":78.82},{"t":"ecológico,","s":78.82,"e":79.54}]},{"s":79.54,"e":81.2,"words":[{"t":"teremos","s":79.54,"e":79.72},{"t":"um","s":79.72,"e":79.94},{"t":"espaço","s":79.94,"e":80.36},{"t":"amplo","s":80.36,"e":80.78},{"t":"e","s":80.78,"e":80.9},{"t":"seguro","s":80.9,"e":81.2}]},{"s":81.2,"e":84.1,"words":[{"t":"para","s":81.2,"e":81.52},{"t":"oficinas,","s":81.52,"e":82.66},{"t":"apresentações","s":82.54,"e":83.1},{"t":"artísticas,","s":83.1,"e":84.1}]},{"s":84.1,"e":86.9,"words":[{"t":"leitura","s":84.1,"e":84.66},{"t":"e","s":84.66,"e":84.88},{"t":"socialização","s":84.88,"e":85.62},{"t":"da","s":85.62,"e":85.82},{"t":"comunidade.","s":85.82,"e":86.9}]},{"s":86.86,"e":88.62,"words":[{"t":"O","s":86.86,"e":86.92},{"t":"descarte","s":86.92,"e":87.42},{"t":"irregular","s":87.42,"e":87.8},{"t":"de","s":87.8,"e":88.06},{"t":"lixo","s":88.06,"e":88.42},{"t":"é","s":88.42,"e":88.62}]},{"s":88.62,"e":90.62,"words":[{"t":"uma","s":88.62,"e":88.74},{"t":"reclamação","s":88.74,"e":89.34},{"t":"comum","s":89.34,"e":89.7},{"t":"de","s":89.7,"e":89.9},{"t":"moradores","s":89.9,"e":90.38},{"t":"do","s":90.38,"e":90.62}]},{"s":90.62,"e":93.22,"words":[{"t":"Zilah","s":90.62,"e":90.96},{"t":"Spósito","s":90.96,"e":91.46},{"t":"e","s":91.46,"e":91.66},{"t":"do","s":91.66,"e":91.8},{"t":"bairro","s":91.7,"e":92.16},{"t":"Jaqueline.","s":92.16,"e":93.22}]},{"s":93.32,"e":95.94,"words":[{"t":"Terrenos","s":93.32,"e":93.68},{"t":"abandonados","s":93.68,"e":94.4},{"t":"costumam","s":94.4,"e":95},{"t":"atrair","s":95,"e":95.44},{"t":"esse","s":95.44,"e":95.66},{"t":"tipo","s":95.66,"e":95.94}]},{"s":95.94,"e":96.98,"words":[{"t":"de","s":95.94,"e":96.1},{"t":"prática","s":96.1,"e":96.5},{"t":"ilegal.","s":96.5,"e":96.98}]},{"s":97.42,"e":99.84,"words":[{"t":"Já","s":97.42,"e":97.56},{"t":"parques","s":97.56,"e":97.94},{"t":"bem","s":97.94,"e":98.2},{"t":"cuidados","s":98.2,"e":98.72},{"t":"fazem","s":98.72,"e":99.06},{"t":"exatamente","s":99.06,"e":99.84}]},{"s":99.84,"e":102.06,"words":[{"t":"o","s":99.84,"e":100},{"t":"contrário.","s":100,"e":100.94},{"t":"O","s":100.88,"e":100.92},{"t":"problema","s":100.92,"e":101.4},{"t":"nunca","s":101.4,"e":101.84},{"t":"foi","s":101.84,"e":102.06}]},{"s":102.06,"e":103.48,"words":[{"t":"o","s":102.06,"e":102.18},{"t":"parque.","s":102.18,"e":102.5},{"t":"O","s":102.8,"e":102.82},{"t":"problema","s":102.82,"e":103.22},{"t":"é","s":103.22,"e":103.4},{"t":"o","s":103.4,"e":103.48}]},{"s":103.48,"e":106.22,"words":[{"t":"terreno","s":103.48,"e":103.82},{"t":"abandonado.","s":103.82,"e":104.56},{"t":"Apoie","s":105.08,"e":105.28},{"t":"o","s":105.28,"e":105.42},{"t":"Parque","s":105.42,"e":105.68},{"t":"Ecológico","s":105.68,"e":106.22}]},{"s":106.22,"e":107.96,"words":[{"t":"do","s":106.22,"e":106.36},{"t":"Jaqueline","s":106.36,"e":106.86},{"t":"e","s":106.86,"e":107.2},{"t":"ajude","s":107.2,"e":107.6},{"t":"a","s":107.6,"e":107.74},{"t":"cobrar","s":107.74,"e":107.96}]},{"s":107.96,"e":110.08,"words":[{"t":"estrutura,","s":107.96,"e":108.94},{"t":"iluminação","s":108.94,"e":109.42},{"t":"e","s":109.42,"e":109.7},{"t":"segurança.","s":109.7,"e":110.08}]}];
+
+      const subtitleBox = document.getElementById('subtitle-box');
+      const questionFx = document.getElementById('question-fx');
+
+      function updateSubtitle(t) {
+        const line = SUBTITLES.find((l) => t >= l.s && t <= l.e);
+        if (!line) {
+          subtitleBox.style.opacity = '0';
+          return;
+        }
+        subtitleBox.style.opacity = '1';
+        subtitleBox.innerHTML = line.words
+          .map((w) => (t >= w.s && t <= w.e ? `<span class="w-active">${w.t}</span>` : w.t))
+          .join(' ');
+      }
+
+      function hideAllCast() {
+        for (const c of Object.values(cast)) {
+          c.root.visible = false;
+        }
+        c6ColorMusician1.root.visible = false;
+        c6ColorMusician2.root.visible = false;
+        c6ColorMime.root.visible = false;
+      }
+
+      // ==========================================
+      // 6. TIMELINE DETERMINÍSTICA (0s a 111s)
+      // ==========================================
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          applyDeterministicScene(tl.time());
+          renderer.render(scene, camera);
+        },
+      });
       const state = { t: 0 };
-      tl.fromTo(state, { t: 0 }, { t: 10, duration: 10, ease: "none" }, 0);
+      tl.fromTo(state, { t: 0 }, { t: 112, duration: 112, ease: 'none' }, 0);
+      tl.fromTo(
+        '#fade-out-fx',
+        { opacity: 0 },
+        { opacity: 1, duration: 1.4, ease: 'power1.inOut', immediateRender: false },
+        110.6
+      );
+
+      for (const ft of [7.8, 16.7, 45.38, 57.74, 66.84, 78.38, 86.86, 97.42]) {
+        tl.fromTo(
+          '#flash-fx',
+          { opacity: 0.6 },
+          { opacity: 0, duration: 0.35, ease: 'power2.out', immediateRender: false },
+          ft
+        );
+      }
+
+      function applyDeterministicScene(t) {
+        updateSubtitle(t);
+        hideAllCast();
+
+        parkGroup.visible = false;
+        fenceGroup.visible = false;
+        lampGroup.visible = false;
+        urbanGroup.visible = false;
+        trashGroup.visible = false;
+        windowGroup.visible = false;
+        lotGroup.visible = false;
+        cena4Group.visible = false;
+        cena5Group.visible = false;
+        cena6Group.visible = false;
+
+        let mood = 'neutral';
+        let pillText = 'PROJETO • BAIRRO JAQUELINE';
+        let pillClass = 'hud-pill';
+        let titleText = 'Parque Ecológico do Jaqueline';
+        let statText = '';
+        let tags = [];
+
+        // Posição padrão da narradora Jaqueline (lado esquerdo em 1º plano, dentro do 9:16)
+        jaquelineRoot.visible = true;
+        jaquelineRoot.scale.setScalar(1);
+        jaquelineRoot.position.set(-0.62, 0, 0.55);
+        jaquelineRoot.rotation.y = 0.32;
+
+        // CENA 1A (0s - 7.8s): Visão aérea real do parque ao fundo + Jaqueline falando na frente
+        if (t < 7.8) {
+          floor.visible = false;
+          parkPath.visible = false;
+          statText = '+200.000 m²';
+          tags = ['Área Verde', 'Bairro Jaqueline', 'Belo Horizonte'];
+          jaquelineRoot.scale.setScalar(1.28);
+          jaquelineRoot.position.set(-0.56, -0.22, 0.95);
+          jaquelineRoot.rotation.y = 0.34;
+        }
+        // CENA 2 (7.8s - 16.7s): Janela no 2º andar (namoradeira) + 2 pessoas embaixo na calçada
+        else if (t < 16.7) {
+          floor.visible = false;
+          parkPath.visible = false;
+          windowGroup.visible = true;
+          mood = 'day';
+
+          // Jaqueline na janela do 2º andar um pouco mais para trás e mais baixa (sem mostrar a barriga)
+          jaquelineRoot.scale.setScalar(0.88);
+          jaquelineRoot.position.set(-0.58, 1.66, -1.5);
+          jaquelineRoot.rotation.y = t < 14.8 ? 0.22 : 0.0;
+
+          // Duas pessoas conversando embaixo na calçada à beira da rua
+          cast.fofoqueiro.root.visible = true;
+          cast.fofoqueiro.root.position.set(-0.22, 0.08, 0.08);
+          cast.fofoqueiro.root.rotation.y = 0.95;
+          act(cast.fofoqueiro, 'talk', t, EXPRESSIONS.worried);
+
+          cast.fofoqueira.root.visible = true;
+          cast.fofoqueira.root.position.set(0.55, 0.08, 0.08);
+          cast.fofoqueira.root.rotation.y = -0.95;
+          act(cast.fofoqueira, 'shrug', t, EXPRESSIONS.surprised);
+        }
+        // CENA 3 (16.7s - 45.38s): Terreno abandonado à beira da rua -> parque + guarda + família + Jaqueline entrando em 37s
+        else if (t < 45.38) {
+          floor.visible = false;
+          parkPath.visible = false;
+          lotGroup.visible = true;
+          jaquelineRoot.visible = t >= 37.0;
+
+          // Anima as moscas voando em volta do lixo
+          for (const fly of flies) {
+            const d = fly.userData;
+            fly.position.set(
+              d.cx + Math.cos(t * d.spd + d.ph) * d.rx,
+              d.cy + Math.sin(t * d.spd * 1.4 + d.ph) * d.ry,
+              d.cz + Math.sin(t * d.spd * 0.9 + d.ph) * d.rz
+            );
+          }
+
+          if (t < 24.68) {
+            // Fase abandonada (16.7s - 24.68s): iluminação constante, cerca velha e lixo
+            mood = 'warn';
+            lotEarthMat.color.set('#6b5b45');
+            oldFenceGroup.visible = true;
+            lotTrashGroup.visible = true;
+            lotTrashGroup.position.y = 0;
+            lotParkUpgrade.visible = false;
+
+            if (t >= 20.32) {
+              cast.bandido.root.visible = true;
+              if (t < 21.3) {
+                // Espreitando atrás da moita de mato
+                cast.bandido.root.position.set(-0.2, 0.15, -1.25);
+                cast.bandido.root.rotation.y = 0.1;
+                act(cast.bandido, 'crouch', t - 20.32, EXPRESSIONS.angry);
+              } else if (t < 22.05) {
+                // Pula da moita para a rua por cima da cerca e da calçada
+                const jp = (t - 21.3) / (22.05 - 21.3);
+                const arcY = 0.15 * (1 - jp) + Math.sin(jp * Math.PI) * 0.9;
+                const jumpZ = THREE.MathUtils.lerp(-1.25, 1.55, jp);
+                cast.bandido.root.position.set(THREE.MathUtils.lerp(-0.2, 0.05, jp), arcY, jumpZ);
+                cast.bandido.root.rotation.y = 0.05;
+                act(cast.bandido, 'run', t, EXPRESSIONS.angry);
+              } else {
+                // Para na rua com a faca erguida olhando para os dois lados
+                cast.bandido.root.position.set(0.05, 0.01, 1.55);
+                cast.bandido.root.rotation.y = Math.sin((t - 22.05) * 3.4) * 0.45;
+                act(cast.bandido, 'look_around', t, EXPRESSIONS.angry);
+                cast.bandido.joints.armR.rotation.x = -0.85;
+                cast.bandido.joints.forearmR.rotation.x = -0.7;
+              }
+            }
+          } else {
+            // Melhorias progressivas no mesmo cenário:
+            // estrutura (24.68s) -> cercamento/guarita (25.54s) -> iluminação (26.46s) -> Guarda Municipal (28.18s) -> famílias (32.14s)
+            const hasStructure = t >= 24.68;
+            const hasFence = t >= 25.54;
+            const hasLight = t >= 26.46;
+
+            mood = hasLight ? 'park' : 'warn';
+            lotEarthMat.color.set(hasStructure ? '#15803d' : '#6b5b45');
+            const sinkP = Math.min(1, Math.max(0, (t - 24.68) / 0.65));
+            lotTrashGroup.visible = sinkP < 1;
+            lotTrashGroup.position.y = -0.75 * sinkP * sinkP;
+            oldFenceGroup.visible = !hasFence;
+            lotParkUpgrade.visible = hasStructure;
+            lotBench.visible = hasStructure;
+            parkEntranceGroup.visible = hasFence;
+            lotLamp.visible = hasLight;
+
+            // Bandido continua preocupado -> vira suavemente pra guarda (28.18s) -> pulinho de susto (28.58s) -> vira e sai correndo (29.08s)
+            const preTurnRot = Math.sin((28.18 - 24.68) * 3.0) * 0.35;
+            const faceGuardRot = -Math.PI + 0.25;
+            if (t < 28.18) {
+              cast.bandido.root.visible = true;
+              cast.bandido.root.position.set(0.05, 0.01, 1.55);
+              cast.bandido.root.rotation.y = Math.sin((t - 24.68) * 3.0) * 0.35;
+              act(cast.bandido, 'look_around', t, EXPRESSIONS.worried);
+            } else if (t < 28.58) {
+              // Vira animadamente para olhar a guarda na entrada
+              const tp = (t - 28.18) / (28.58 - 28.18);
+              const tEase = tp * tp * (3 - 2 * tp);
+              cast.bandido.root.visible = true;
+              cast.bandido.root.position.set(0.05, 0.01, 1.55);
+              cast.bandido.root.rotation.y = THREE.MathUtils.lerp(preTurnRot, faceGuardRot, tEase);
+              act(cast.bandido, 'idle', t, tp > 0.5 ? EXPRESSIONS.surprised : EXPRESSIONS.worried);
+            } else if (t < 29.08) {
+              // Pulinho de susto no lugar olhando pra guarda
+              const sp = (t - 28.58) / (29.08 - 28.58);
+              cast.bandido.root.visible = true;
+              cast.bandido.root.position.set(0.05, 0.01 + Math.sin(sp * Math.PI) * 0.42, 1.55);
+              cast.bandido.root.rotation.y = faceGuardRot;
+              act(cast.bandido, 'surprised', t - 28.58, EXPRESSIONS.surprised);
+            } else if (t < 31.15) {
+              const rp = (t - 29.08) / (31.15 - 29.08);
+              const turnRunP = Math.min(1, (t - 29.08) / 0.28);
+              const turnRunEase = turnRunP * turnRunP * (3 - 2 * turnRunP);
+              cast.bandido.root.visible = true;
+              cast.bandido.root.position.set(THREE.MathUtils.lerp(0.05, 4.4, rp), 0.01, 1.55);
+              cast.bandido.root.rotation.y = THREE.MathUtils.lerp(faceGuardRot, -Math.PI * 1.5, turnRunEase);
+              act(cast.bandido, 'run', t, EXPRESSIONS.worried);
+            }
+
+            if (t >= 28.18) {
+              cast.guarda.root.visible = true;
+              cast.guarda.root.position.set(-0.15, 0.14, 0.45);
+              cast.guarda.root.rotation.y = 0.1;
+              if (t < 30.8) {
+                act(cast.guarda, 'point', t - 28.18, EXPRESSIONS.angry);
+              } else {
+                // Quando o bandido foge, a guarda para e ri
+                act(cast.guarda, 'idle', t, EXPRESSIONS.laugh);
+              }
+            }
+
+            if (t >= 32.14) {
+              const walkDuration = 2.0;
+              const wp = Math.min(1, (t - 32.14) / walkDuration);
+              const wEase = wp * wp * (3 - 2 * wp);
+              const arrived = wp >= 1;
+
+              cast.pai.root.visible = true;
+              cast.pai.root.position.set(THREE.MathUtils.lerp(-2.5, 0.35, wEase), 0.14, 0.55);
+              cast.pai.root.rotation.y = arrived ? -0.15 : Math.PI / 2;
+              act(cast.pai, arrived ? 'idle' : 'walk', t, EXPRESSIONS.happy);
+
+              cast.mae.root.visible = true;
+              cast.mae.root.position.set(THREE.MathUtils.lerp(-1.95, 0.95, wEase), 0.14, 0.55);
+              cast.mae.root.rotation.y = arrived ? -0.25 : Math.PI / 2;
+              act(cast.mae, arrived ? 'wave' : 'walk', t, EXPRESSIONS.happy);
+
+              cast.crianca.root.visible = true;
+              cast.crianca.root.position.set(THREE.MathUtils.lerp(-2.22, 0.65, wEase), 0.14, 0.72);
+              cast.crianca.root.rotation.y = arrived ? 0.1 : Math.PI / 2;
+              act(cast.crianca, arrived ? 'cheer' : 'walk', arrived ? t - 34.14 : t, EXPRESSIONS.laugh);
+            }
+
+            // Aos 37.0s - 39.64s ("Além da melhora da segurança, existem vários outros"), anda até o centro com mãos para baixo
+            if (t >= 37.0) {
+              const jWalkP = Math.min(1, (t - 37.0) / (39.64 - 37.0));
+              const jEase = jWalkP * jWalkP * (3 - 2 * jWalkP);
+              const jWalking = jWalkP < 1;
+              const jTurnP = Math.min(1, Math.max(0, (t - 39.64) / 0.4));
+              const jTurnEase = jTurnP * jTurnP * (3 - 2 * jTurnP);
+              const jBob = jWalking ? Math.abs(Math.sin((t - 37.0) * 7.5)) * 0.04 : 0;
+              jaquelineRoot.scale.setScalar(1.0);
+              jaquelineRoot.position.set(THREE.MathUtils.lerp(-2.4, 0.0, jEase), 0.01 + jBob, 1.65);
+              jaquelineRoot.rotation.y = jWalking ? Math.PI / 2 : THREE.MathUtils.lerp(Math.PI / 2, 0.06, jTurnEase);
+            }
+          }
+        }
+        // CENA 4 (45.38s - 57.74s): Passeio longo pelo parque (violão, futebol, vôlei, corrida/bike, pipa)
+        else if (t < 57.74) {
+          floor.visible = false;
+          parkPath.visible = false;
+          cena4Group.visible = true;
+          jaquelineRoot.visible = false;
+          mood = 'park';
+
+          const lt = t - 45.38;
+          // Passarinhos e borboletas na cena
+          for (const bird of c4Birds) {
+            const d = bird.userData;
+            bird.position.set(d.baseX + Math.sin(lt * d.spd + d.ph) * 0.9, d.baseY + Math.cos(lt * 2.0 + d.ph) * 0.12, d.baseZ);
+            const flap = Math.sin(lt * 11.0 + d.ph) * 0.55;
+            d.wL.rotation.z = flap;
+            d.wR.rotation.z = -flap;
+          }
+          for (const bf of c4Butterflies) {
+            const d = bf.userData;
+            bf.position.set(d.cx + Math.sin(lt * 1.9 + d.ph) * 0.28, d.cy + Math.cos(lt * 3.1 + d.ph) * 0.14, d.cz + Math.cos(lt * 1.4 + d.ph) * 0.2);
+            const bflap = Math.sin(lt * 16.0 + d.ph) * 0.7;
+            d.bwL.rotation.y = bflap;
+            d.bwR.rotation.y = -bflap;
+          }
+
+          // Zona 1: Piquenique vivo com perninha de índio (pernas cruzadas sobre a toalha)
+          for (const [char, ph] of [
+            [c4PicDad, 0.0],
+            [c4PicMom, 1.4],
+            [c4PicKid, 2.5],
+          ]) {
+            act(char, 'sit', t + ph, ph > 2 ? EXPRESSIONS.laugh : EXPRESSIONS.happy);
+            char.joints.hips.position.y = 0.11;
+            char.joints.legL.rotation.set(-1.45, -0.25, 0.58);
+            char.joints.legR.rotation.set(-1.45, 0.25, -0.58);
+            char.joints.shinL.rotation.set(0.12, 0, -1.78);
+            char.joints.shinR.rotation.set(0.22, 0, 1.78);
+            char.joints.footL.rotation.set(0.35, 0, 0);
+            char.joints.footR.rotation.set(0.35, 0, 0);
+            char.joints.head.rotation.y = Math.sin(lt * 2.1 + ph) * 0.22;
+            char.joints.head.rotation.x = 0.08 + Math.sin(lt * 3.5 + ph) * 0.08;
+            char.joints.armR.rotation.x = -0.55 + Math.sin(lt * 3.2 + ph) * 0.22;
+            char.joints.forearmR.rotation.x = -0.75 + Math.cos(lt * 3.8 + ph) * 0.2;
+            char.joints.armL.rotation.x = -0.4 + Math.cos(lt * 2.6 + ph) * 0.16;
+            char.joints.forearmL.rotation.x = -0.6;
+          }
+
+          // Zona 2: Altinha (lado de lá Z=-1.0)
+          const sPhase = (Math.sin(lt * 2.6) + 1) * 0.5;
+          soccerBall.position.set(
+            THREE.MathUtils.lerp(3.1, 4.65, sPhase),
+            THREE.MathUtils.lerp(0.42, 1.48, sPhase) + Math.sin(sPhase * Math.PI) * 0.85,
+            -1.0
+          );
+          act(c4Soc1, 'idle', t, EXPRESSIONS.happy);
+          if (sPhase < 0.25) {
+            c4Soc1.joints.legR.rotation.x = -0.85 * (1 - sPhase / 0.25);
+          }
+          act(c4Soc2, sPhase > 0.78 ? 'nod' : 'idle', t, EXPRESSIONS.happy);
+          c4Soc2.root.position.y = sPhase > 0.82 ? Math.sin(((sPhase - 0.82) / 0.18) * Math.PI) * 0.18 : 0;
+
+          // Zona 3: Peteca (lado de cá Z=2.0 perto da câmera)
+          const pPhase = (Math.sin(lt * 2.2) + 1) * 0.5;
+          petecaGroup.position.set(
+            THREE.MathUtils.lerp(6.15, 8.05, pPhase),
+            1.05 + Math.sin(pPhase * Math.PI) * 1.25,
+            2.0
+          );
+          petecaGroup.rotation.z = (0.5 - pPhase) * 0.9;
+          act(c4Vol1, 'idle', t, EXPRESSIONS.happy);
+          if (pPhase < 0.28) {
+            const hit1 = 1 - pPhase / 0.28;
+            c4Vol1.joints.armR.rotation.x = THREE.MathUtils.lerp(0.35, -1.15, hit1);
+            c4Vol1.joints.forearmR.rotation.x = -0.35;
+          }
+          act(c4Vol2, 'idle', t, EXPRESSIONS.happy);
+          if (pPhase > 0.72) {
+            const hit2 = (pPhase - 0.72) / 0.28;
+            c4Vol2.joints.armR.rotation.x = THREE.MathUtils.lerp(0.35, -1.15, hit2);
+            c4Vol2.joints.forearmR.rotation.x = -0.35;
+          }
+
+          // Zona 4: Corredor e ciclista na pista central (Z=0.55 e 0.95)
+          const runX = 4.6 + lt * 0.55;
+          c4Runner.root.position.set(runX, 0.01, 0.95);
+          c4Runner.root.rotation.y = Math.PI / 2;
+          act(c4Runner, 'run', t, EXPRESSIONS.happy);
+          c4Runner.joints.footL.rotation.x *= 0.2;
+          c4Runner.joints.footR.rotation.x *= 0.2;
+
+          // Ciclista mais rápido que a câmera com rodas girando e mãos no guidão
+          const bikeX = -6.2 + lt * 2.15;
+          bikeGroup.position.set(bikeX, 0.01, 0.55);
+          for (const w of bikeWheels) w.rotation.z = -bikeX / 0.24;
+          act(c4Cyclist, 'sit', t, EXPRESSIONS.happy);
+          c4Cyclist.joints.armL.rotation.x = -0.78;
+          c4Cyclist.joints.armR.rotation.x = -0.78;
+          c4Cyclist.joints.forearmL.rotation.x = -0.25;
+          c4Cyclist.joints.forearmR.rotation.x = -0.25;
+
+          // Zona 5: Criança com mão levantada balançando + linha da pipa presa na mão dela
+          act(c4KiteKid, 'idle', t, EXPRESSIONS.laugh);
+          c4KiteKid.joints.armR.rotation.x = -1.75 + Math.sin(lt * 3.5) * 0.25;
+          c4KiteKid.joints.forearmR.rotation.x = -0.3;
+          c4KiteKid.joints.head.rotation.x = -0.35;
+          act(c4KiteKid2, 'cheer', lt, EXPRESSIONS.happy);
+          const kx = 13.6 + Math.sin(lt * 1.8) * 0.35;
+          const ky = 2.65 + Math.cos(lt * 2.3) * 0.18;
+          kiteGroup.position.set(kx, ky, -0.4);
+          kiteGroup.rotation.z = Math.sin(lt * 2.5) * 0.2;
+          c4KiteKid.root.updateMatrixWorld(true);
+          const handWorld = new THREE.Vector3();
+          c4KiteKid.joints.handR.getWorldPosition(handWorld);
+          const posAttr = kiteString.geometry.attributes.position;
+          posAttr.setXYZ(0, handWorld.x, handWorld.y, handWorld.z);
+          posAttr.setXYZ(1, kx, ky - 0.12, -0.4);
+          posAttr.needsUpdate = true;
+        }
+        // CENA 5 (57.74s - 66.84s): Pan da esquerda pra direita (Lanchonete -> Casa piscando verde com seta ↑)
+        else if (t < 66.84) {
+          floor.visible = false;
+          parkPath.visible = false;
+          cena5Group.visible = true;
+          jaquelineRoot.visible = false;
+          mood = 'park';
+
+          const lt5 = t - 57.74;
+
+          // Casa na cor normal + placa com preço subindo
+          const houseFocus = Math.min(1, Math.max(0, (t - 61.0) / 0.45));
+          c5WallMat.color.set('#f8fafc');
+          c5WallMat.emissiveIntensity = 0;
+          c5Casa.scale.set(1, 1, 1);
+
+          const riseP = Math.min(1, Math.max(0, (t - 61.2) / 4.8));
+          drawValueSign(Math.round(500 + riseP * 150));
+          c5ValueIcon.scale.setScalar(Math.max(0.001, houseFocus));
+          c5ValueIcon.visible = houseFocus > 0.01;
+          c5ValueIcon.position.y = 4.25 + Math.sin(lt5 * 3.0) * 0.1;
+
+          // 4 clientes fazendo fila na calçada larga em direção à porta real aberta (x = 1.77)
+          const queueXs = [1.65, 0.9, 0.15, -0.6];
+          const queueClips = ['idle', 'talk', 'nod', 'idle'];
+          const queueZ = 2.05;
+          for (let i = 0; i < c5Customers.length; i++) {
+            const cu = c5Customers[i];
+            cu.root.visible = true;
+            cu.root.position.set(queueXs[i], 0.08, queueZ);
+            cu.root.rotation.y = i === 0 ? 2.95 : Math.PI / 2;
+            act(cu, queueClips[i], t + i * 0.45, EXPRESSIONS.happy);
+          }
+        }
+        // CENA 6 (66.84s - 86.86s): Vaquinha em 1º plano -> abre revelando músicos e mímico em P&B tristes -> Parque cultural colorido
+        else if (t < 86.86) {
+          pillText = 'CULTURA É DIREITO CONSTITUCIONAL';
+          cena6Group.visible = true;
+
+          if (t < 78.38) {
+            mood = 'warn';
+            floor.visible = false;
+            parkPath.visible = false;
+            cena6BeforeGroup.visible = true;
+            cena6AfterGroup.visible = false;
+            titleText = 'Sem espaço público para cultura';
+            tags = ['Sem palco ou oficinas'];
+
+            // Plano abre após "Cultura é direito garantido pela Constituição? Pois é!" (~72.4s)
+            const revealP = Math.min(1, Math.max(0, (t - 72.4) / 1.4));
+            const revealEase = revealP * revealP * (3 - 2 * revealP);
+
+            jaquelineRoot.visible = true;
+            jaquelineRoot.scale.setScalar(THREE.MathUtils.lerp(1.22, 1.0, revealEase));
+            jaquelineRoot.position.set(
+              THREE.MathUtils.lerp(0.0, -0.82, revealEase),
+              THREE.MathUtils.lerp(-0.1, 0.0, revealEase),
+              THREE.MathUtils.lerp(0.85, 0.95, revealEase)
+            );
+            jaquelineRoot.rotation.y = THREE.MathUtils.lerp(0.05, 0.24, revealEase);
+
+            // Artistas atrás da vaquinha, extremamente em P&B e tristes
+            c6Musician1.root.visible = true;
+            c6Musician1.root.position.set(-0.62, 0.08, -1.45);
+            c6Musician1.root.rotation.y = 0.25;
+            act(c6Musician1, 'shrug', t, EXPRESSIONS.sad);
+            c6Musician1.joints.head.rotation.x = 0.28;
+
+            c6Musician2.root.visible = true;
+            c6Musician2.root.position.set(0.32, 0.08, -1.55);
+            c6Musician2.root.rotation.y = 0.05;
+            act(c6Musician2, 'idle', t + 0.5, EXPRESSIONS.sad);
+            c6Musician2.joints.head.rotation.x = 0.32;
+
+            c6Mime.root.visible = true;
+            c6Mime.root.position.set(1.22, 0.08, -1.35);
+            c6Mime.root.rotation.y = -0.25;
+            act(c6Mime, 'shrug', t + 1.0, EXPRESSIONS.sad);
+            c6Mime.joints.head.rotation.x = 0.28;
+          } else {
+            mood = 'park';
+            jaquelineRoot.visible = false;
+            cena6BeforeGroup.visible = false;
+            cena6AfterGroup.visible = true;
+            titleText = 'Espaço amplo e seguro';
+            tags = ['Oficinas', 'Apresentações', 'Leitura', 'Socialização'];
+
+            lampGroup.visible = true;
+
+            // Plateia cheia nos 2 degraus do anfiteatro torcendo e aplaudindo
+            const spotOrder = [0, 2, 4, 5, 6, 8, 9, 10, 12];
+            for (let ai = 0; ai < c6Audience.length; ai++) {
+              const aud = c6Audience[ai];
+              const spot = c6AudienceSpots[spotOrder[ai % spotOrder.length]];
+              aud.root.visible = true;
+              aud.root.position.set(spot.x, spot.y, spot.z);
+              aud.root.rotation.y = spot.rotY;
+              act(aud, 'sit', t + ai * 0.35, ai % 2 === 0 ? EXPRESSIONS.laugh : EXPRESSIONS.happy);
+              aud.joints.armR.rotation.x = -0.75 + Math.sin(t * 7.5 + ai) * 0.35;
+              aud.joints.armL.rotation.x = -0.75 + Math.cos(t * 7.5 + ai) * 0.35;
+            }
+
+            // Artistas coloridos chegando ao palco circular
+            const lt6 = t - 78.38;
+            const arriveP = Math.min(1, Math.max(0, lt6 / 3.4));
+            const artists = [
+              { char: c6ColorMusician1, startX: -3.2, startZ: 0.65, endX: -0.62, endZ: -0.35, actClip: 'talk' },
+              { char: c6ColorMusician2, startX: -3.85, startZ: 0.25, endX: 0.08, endZ: -0.45, actClip: 'cheer' },
+              { char: c6ColorMime, startX: 3.3, startZ: 0.55, endX: 0.72, endZ: -0.25, actClip: 'cheer' },
+            ];
+            for (let k = 0; k < artists.length; k++) {
+              const a = artists[k];
+              const p = Math.min(1, Math.max(0, (lt6 - k * 0.35) / 2.8));
+              const e = p * p * (3 - 2 * p);
+              const px = THREE.MathUtils.lerp(a.startX, a.endX, e);
+              const pz = THREE.MathUtils.lerp(a.startZ, a.endZ, e);
+              const distStage = Math.hypot(px - 0, pz - -0.35);
+              const py = distStage < 1.55 ? 0.28 : 0.04;
+              a.char.root.visible = true;
+              a.char.root.position.set(px, py, pz);
+              a.char.root.rotation.y = p < 0.95 ? Math.atan2(a.endX - a.startX, a.endZ - a.startZ) : 0.15 - k * 0.15;
+              act(a.char, p < 0.95 ? 'walk' : a.actClip, t + k * 0.3, EXPRESSIONS.laugh);
+            }
+          }
+        }
+        // CENA 8 (86.86s - 111s): Lembrança P&B -> plano-sequência com Vaquinha + personagens entrando e comemorando em 105.08s
+        else {
+          if (t < 97.42) {
+            mood = 'warn';
+            pillText = 'ZILAH SPÓSITO & JAQUELINE';
+            pillClass = 'hud-pill danger';
+            titleText = 'Terreno abandonado atrai lixo';
+            tags = ['Descarte irregular'];
+
+            jaquelineRoot.visible = false;
+            lotGroup.visible = true;
+            lotEarthMat.color.set('#6b5b45');
+            oldFenceGroup.visible = true;
+            lotTrashGroup.visible = true;
+            lotTrashGroup.position.y = 0;
+            lotParkUpgrade.visible = false;
+
+            for (const fly of flies) {
+              const d = fly.userData;
+              const angle = t * d.spd + d.ph;
+              fly.position.set(
+                d.cx + Math.cos(angle) * d.rx,
+                d.cy + Math.sin(angle * 2.3) * 0.08,
+                d.cz + Math.sin(angle) * d.rz
+              );
+            }
+          } else {
+            const isCelebrating = t >= 105.08;
+            mood = 'park';
+            pillText = isCelebrating ? 'APOIE ESSA CONQUISTA' : 'PARQUE BEM CUIDADO';
+            titleText = isCelebrating ? 'Parque Ecológico do Jaqueline' : 'O problema é o terreno abandonado';
+            statText = isCelebrating ? 'APOIE!' : '';
+            tags = isCelebrating ? ['Estrutura', 'Iluminação', 'Segurança'] : ['Nunca foi o parque', 'Bairro limpo'];
+
+            lotGroup.visible = true;
+            lotEarthMat.color.set('#15803d');
+            lotTrashGroup.visible = false;
+            oldFenceGroup.visible = false;
+            lotParkUpgrade.visible = true;
+            lotBench.visible = true;
+            parkEntranceGroup.visible = true;
+            lotLamp.visible = true;
+
+            // Guarda Municipal já na entrada do parque -> acena ao fundo quando começa a comemoração
+            cast.guarda.root.visible = true;
+            cast.guarda.root.position.set(-0.46, 0.14, 0.45);
+            cast.guarda.root.rotation.y = 0.12;
+            act(cast.guarda, isCelebrating ? 'wave' : 'idle', t, EXPRESSIONS.happy);
+
+            // Vaquinha entra andando tranquilamente pela esquerda (97.42s -> 100.1s) e para no centro
+            const jWalkP = Math.min(1, (t - 97.42) / (100.1 - 97.42));
+            const jEase = jWalkP * jWalkP * (3 - 2 * jWalkP);
+            const jWalking = jWalkP < 1;
+            const jTurnP = Math.min(1, Math.max(0, (t - 100.1) / 0.4));
+            const jTurnEase = jTurnP * jTurnP * (3 - 2 * jTurnP);
+            const jBob = jWalking ? Math.abs(Math.sin((t - 97.42) * 7.5)) * 0.04 : 0;
+            jaquelineRoot.visible = true;
+            jaquelineRoot.scale.setScalar(1.0);
+            jaquelineRoot.position.set(THREE.MathUtils.lerp(-2.4, 0.0, jEase), 0.08 + jBob, 1.25);
+            jaquelineRoot.rotation.y = jWalking ? Math.PI / 2 : THREE.MathUtils.lerp(Math.PI / 2, 0.04, jTurnEase);
+
+            // Pessoas vêm andando junto atrás da vaquinha e começam a comemorar em 105.08s
+            const lt9 = Math.max(0, t - 105.08);
+            const companions = [
+              { char: cast.crianca, delay: 0.25, dur: 2.6, endX: -0.56, z: 1.12, rot: 0.15, cel: 'cheer', ph: 0.15, expr: EXPRESSIONS.laugh },
+              { char: cast.pai, delay: 0.45, dur: 2.7, endX: -0.98, z: 0.92, rot: 0.25, cel: 'cheer', ph: 0.0, expr: EXPRESSIONS.laugh },
+              { char: cast.mae, delay: 0.70, dur: 2.8, endX: -1.48, z: 0.68, rot: 0.32, cel: 'cheer', ph: 0.3, expr: EXPRESSIONS.laugh },
+              { char: cast.engenheira, delay: 0.55, dur: 2.7, endX: -1.05, z: 0.35, rot: 0.22, cel: 'wave', ph: 0.4, expr: EXPRESSIONS.happy },
+              { char: cast.velhinho, delay: 0.35, dur: 3.1, endX: 0.46, z: 0.45, rot: -0.12, cel: 'cheer', ph: 0.45, expr: EXPRESSIONS.happy },
+              { char: c6ColorMime, delay: 0.30, dur: 3.2, endX: 0.58, z: 1.12, rot: -0.18, cel: 'cheer', ph: 0.2, expr: EXPRESSIONS.laugh },
+              { char: c6ColorMusician1, delay: 0.55, dur: 3.4, endX: 1.02, z: 0.90, rot: -0.25, cel: 'cheer', ph: 0.5, expr: EXPRESSIONS.laugh },
+              { char: c6ColorMusician2, delay: 0.80, dur: 3.5, endX: 1.50, z: 0.65, rot: -0.32, cel: 'wave', ph: 0.25, expr: EXPRESSIONS.happy },
+            ];
+            for (const c of companions) {
+              const p = Math.min(1, Math.max(0, (t - 97.42 - c.delay) / c.dur));
+              const e = p * p * (3 - 2 * p);
+              const walking = p < 1;
+              const startX = -2.8 - c.delay * 1.1;
+              c.char.root.visible = true;
+              c.char.root.position.set(THREE.MathUtils.lerp(startX, c.endX, e), 0.08, c.z);
+              c.char.root.rotation.y = walking ? Math.PI / 2 : c.rot;
+              if (walking) {
+                act(c.char, 'walk', t + c.ph, EXPRESSIONS.happy);
+              } else if (isCelebrating) {
+                act(c.char, c.cel, (c.cel === 'wave' ? t : lt9) + c.ph, c.expr);
+              } else {
+                act(c.char, 'idle', t + c.ph, EXPRESSIONS.happy);
+              }
+            }
+          }
+        }
+
+        const isMemoryBW = t >= 86.86 && t < 97.42;
+        renderer.domElement.style.filter = isMemoryBW ? 'grayscale(100%) contrast(1.08) brightness(0.95)' : 'none';
+
+        if (t < 7.8) {
+          scene.background = null;
+          scene.fog = null;
+          hemiLight.color.set('#e0f2fe');
+          hemiLight.intensity = 1.15;
+          fillLight.color.set('#38bdf8');
+          fillLight.intensity = 1.6;
+        } else {
+          const customGround = (t >= 7.8 && t < 66.84) || t >= 86.86;
+          floor.visible = !customGround;
+          parkPath.visible = !customGround;
+          scene.background = bgColor;
+          scene.fog = sceneFog;
+
+          // Iluminação por clima da cena
+          if (mood === 'day') {
+            bgColor.set('#bae6fd');
+            sceneFog.color.copy(bgColor);
+            keyLight.intensity = 2.6;
+            hemiLight.color.set('#ffffff');
+            hemiLight.intensity = 1.25;
+            fillLight.color.set('#fde68a');
+            fillLight.intensity = 1.2;
+            floorMat.color.set('#ffffff');
+          } else if (mood === 'danger') {
+            bgColor.set('#141018');
+            sceneFog.color.copy(bgColor);
+            keyLight.intensity = 1.35;
+            hemiLight.color.set('#cbd5e1');
+            hemiLight.intensity = 0.72;
+            fillLight.color.set('#ef4444');
+            fillLight.intensity = 1.15;
+            floorMat.color.set('#57534e');
+          } else if (mood === 'warn') {
+            bgColor.set('#181620');
+            sceneFog.color.copy(bgColor);
+            keyLight.intensity = 1.65;
+            hemiLight.color.set('#fde68a');
+            hemiLight.intensity = 0.85;
+            fillLight.color.set('#f59e0b');
+            fillLight.intensity = 1.2;
+            floorMat.color.set('#a8a29e');
+          } else if (mood === 'park') {
+            bgColor.set('#051410');
+            sceneFog.color.copy(bgColor);
+            keyLight.intensity = 2.85;
+            hemiLight.color.set('#bbf7d0');
+            hemiLight.intensity = 1.15;
+            fillLight.color.set('#34d399');
+            fillLight.intensity = 1.75;
+            floorMat.color.set('#ffffff');
+          } else {
+            bgColor.set('#070b16');
+            sceneFog.color.copy(bgColor);
+            keyLight.intensity = 2.6;
+            hemiLight.color.set('#c4e2ff');
+            hemiLight.intensity = 1.0;
+            fillLight.color.set('#38bdf8');
+            fillLight.intensity = 1.5;
+            floorMat.color.set('#ffffff');
+          }
+        }
+
+        // Anima Jaqueline como narradora (ou namoradeira na Cena 2 / andando em 37.0s-39.64s e 97.42s-100.1s)
+        animateJaquelineNarrator(t, mood, t >= 7.8 && t < 16.7, (t >= 37.0 && t < 39.64) || (t >= 97.42 && t < 100.1));
+
+        // Interrogação em texto ao lado da Jaqueline em "Será que isso faz sentido?" (14.85s - 16.7s)
+        if (t >= 14.85 && t < 16.7) {
+          const qp = Math.min(1, (t - 14.85) / 0.25);
+          const qEase = 1 - Math.pow(1 - qp, 3);
+          questionFx.style.opacity = String(qEase);
+          questionFx.style.transform = `scale(${0.6 + 0.4 * qEase}) rotate(${8 * Math.sin((t - 14.85) * 4)}deg)`;
+        } else {
+          questionFx.style.opacity = '0';
+        }
+
+        // Câmera enquadrada para vertical 9:16 (mobile)
+        const sway = Math.sin(t * 0.22) * 0.22;
+        if (t >= 7.8 && t < 16.7) {
+          if (t < 14.85) {
+            // Zoom lento fechando nas pessoas até "usuários de drogas" (12.34s), depois para
+            const zp = Math.min(1, Math.max(0, (t - 7.8) / (12.34 - 7.8)));
+            const zEase = zp * zp * (3 - 2 * zp);
+            camera.position.set(
+              THREE.MathUtils.lerp(0, 0.16, zEase),
+              THREE.MathUtils.lerp(1.65, 1.15, zEase),
+              THREE.MathUtils.lerp(5.75, 2.95, zEase)
+            );
+            camTarget.set(
+              THREE.MathUtils.lerp(-0.05, 0.16, zEase),
+              THREE.MathUtils.lerp(1.52, 1.05, zEase),
+              THREE.MathUtils.lerp(-0.45, 0.08, zEase)
+            );
+          } else {
+            // Move suavemente para o rosto da vaquinha na janela em "Será que isso faz sentido?"
+            const mp = Math.min(1, (t - 14.85) / 0.45);
+            const mEase = mp * mp * (3 - 2 * mp);
+            camera.position.set(
+              THREE.MathUtils.lerp(0.16, -0.52, mEase),
+              THREE.MathUtils.lerp(1.15, 2.62, mEase),
+              THREE.MathUtils.lerp(2.95, 0.48, mEase)
+            );
+            camTarget.set(
+              THREE.MathUtils.lerp(0.16, -0.58, mEase),
+              THREE.MathUtils.lerp(1.05, 2.56, mEase),
+              THREE.MathUtils.lerp(0.08, -1.5, mEase)
+            );
+          }
+        } else if (t >= 16.7 && t < 45.38) {
+          // Na Cena 3, a câmera afasta no cercamento (25.54s) e só fecha na Jaqueline depois que ela chega no centro (39.64s)
+          const pullP = Math.min(1, Math.max(0, (t - 25.54) / 0.8));
+          const pullEase = pullP * pullP * (3 - 2 * pullP);
+          const closeP = Math.min(1, Math.max(0, (t - 39.64) / 1.4));
+          const closeEase = closeP * closeP * (3 - 2 * closeP);
+
+          const baseX = sway * 0.4;
+          const baseY = THREE.MathUtils.lerp(1.78, 2.08, pullEase);
+          const baseZ = THREE.MathUtils.lerp(6.2, 7.65, pullEase);
+          const baseTY = THREE.MathUtils.lerp(0.9, 1.12, pullEase);
+
+          camera.position.set(
+            THREE.MathUtils.lerp(baseX, 0.0, closeEase),
+            THREE.MathUtils.lerp(baseY, 1.48, closeEase),
+            THREE.MathUtils.lerp(baseZ, 5.45, closeEase)
+          );
+          camTarget.set(
+            THREE.MathUtils.lerp(0, 0.0, closeEase),
+            THREE.MathUtils.lerp(baseTY, 0.92, closeEase),
+            THREE.MathUtils.lerp(-0.1, 1.15, closeEase)
+          );
+        } else if (t >= 45.38 && t < 57.74) {
+          // Cena 4: Câmera enquadra os dois lados do caminho mantendo pessoas no meio/topo (área segura do Reels)
+          const p4 = (t - 45.38) / (57.74 - 45.38);
+          const camX = THREE.MathUtils.lerp(0.35, 13.5, p4);
+          camera.position.set(camX, 2.15, 7.15);
+          camTarget.set(camX + 0.15, 0.48, 0.4);
+        } else if (t >= 57.74 && t < 66.84) {
+          // Cena 5: Pan suave da lanchonete (X=0.0) até a casa valorizando (X=5.6)
+          const p5 = Math.min(1, Math.max(0, (t - 58.6) / 6.2));
+          const p5Ease = p5 * p5 * (3 - 2 * p5);
+          const camX = THREE.MathUtils.lerp(0.0, 5.6, p5Ease);
+          camera.position.set(camX, 2.35, 9.4);
+          camTarget.set(camX, 1.45, -0.5);
+        } else if (t >= 66.84 && t < 86.86) {
+          if (t < 78.38) {
+            const revealP = Math.min(1, Math.max(0, (t - 72.4) / 1.4));
+            const revealEase = revealP * revealP * (3 - 2 * revealP);
+            camera.position.set(
+              sway * 0.2,
+              THREE.MathUtils.lerp(1.42, 1.98, revealEase),
+              THREE.MathUtils.lerp(2.75, 6.45, revealEase)
+            );
+            camTarget.set(
+              THREE.MathUtils.lerp(0.0, 0.12, revealEase),
+              THREE.MathUtils.lerp(1.08, 0.96, revealEase),
+              THREE.MathUtils.lerp(0.85, -0.75, revealEase)
+            );
+          } else {
+            camera.position.set(sway * 0.4, 2.85, 7.6);
+            camTarget.set(0.0, 0.75, -0.85);
+          }
+        } else if (t >= 86.86 && t < 97.42) {
+          const p8 = Math.min(1, Math.max(0, (t - 86.86) / (97.42 - 86.86)));
+          const p8Ease = p8 * p8 * (3 - 2 * p8);
+          camera.position.set(
+            sway * 0.4 * p8Ease,
+            THREE.MathUtils.lerp(0.95, 2.15, p8Ease),
+            THREE.MathUtils.lerp(2.35, 7.2, p8Ease)
+          );
+          camTarget.set(0.0, THREE.MathUtils.lerp(0.35, 0.85, p8Ease), -0.3);
+        } else if (t >= 97.42) {
+          const p9 = Math.min(1, Math.max(0, (t - 105.08) / (112.0 - 105.08)));
+          const p9Ease = p9 * p9 * (3 - 2 * p9);
+          camera.position.set(
+            THREE.MathUtils.lerp(sway * 0.4, sway * 0.3, p9Ease),
+            THREE.MathUtils.lerp(2.08, 2.65, p9Ease),
+            THREE.MathUtils.lerp(7.65, 10.15, p9Ease)
+          );
+          camTarget.set(0.0, THREE.MathUtils.lerp(1.12, 1.35, p9Ease), -0.1);
+        } else {
+          camera.position.set(sway, 1.78, 6.2);
+          camTarget.set(0.05, 0.9, -0.35);
+        }
+        camera.lookAt(camTarget);
+      }
 
       window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = tl;
+      window.__timelines['main'] = tl;
       const _urlT = parseFloat(new URLSearchParams(window.location.search).get('t'));
-      if (Number.isFinite(_urlT)) {
-        tl.seek(_urlT);
-      } else {
-        tl.repeat(-1).play();
-      }
-
-      function loop() {
-        const t = tl.time();
-        if (mixer) {
-          mixer.setTime(t % animDuration);
-        }
-        const angle = (t / 10) * Math.PI * 2;
-        camera.position.set(Math.sin(angle) * 3.65, 1.15, Math.cos(angle) * 3.65);
-        camTarget.set(0, 0.85, 0);
-        camera.lookAt(camTarget);
-        renderer.render(scene, camera);
-        requestAnimationFrame(loop);
-      }
-      loop();
+      tl.seek(Number.isFinite(_urlT) ? _urlT : 0);
+      applyDeterministicScene(tl.time());
+      renderer.render(scene, camera);
     </script>
   </body>
 </html>
