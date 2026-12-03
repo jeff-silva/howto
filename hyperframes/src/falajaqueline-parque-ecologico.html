@@ -1909,6 +1909,10 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
       scene.add(jaquelineRoot);
       let jaqModel = null;
       const jaqBones = {};
+      let jaqMouthGroup = null;
+      let jaqMouthHole = null;
+      let jaqMouthTongue = null;
+      let jaqLowerLip = null;
 
       new GLTFLoader().load('./assets/characters/jaqueline/jaqueline-02.glb?v=11', (gltf) => {
         jaqModel = gltf.scene;
@@ -1943,6 +1947,53 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
             jaqBones[bn] = { bone: b, rest: b.quaternion.clone() };
           }
         }
+
+        // Boquinha 3D acoplada exatamente ao centro embaixo do focinho (no espaço neutro sem rotação)
+        if (jaqBones.mixamorigHead) {
+          jaquelineRoot.position.set(0, 0, 0);
+          jaquelineRoot.rotation.set(0, 0, 0);
+          jaquelineRoot.scale.setScalar(1);
+          jaquelineRoot.updateMatrixWorld(true);
+
+          const snoutFrontZ = (0.0975 - center.z) * s * 0.77;
+          const mouthWorld = new THREE.Vector3(0.055, 1.38 * 0.534, snoutFrontZ);
+          const headBone = jaqBones.mixamorigHead.bone;
+          const headScale = new THREE.Vector3();
+          headBone.getWorldScale(headScale);
+          const localPos = headBone.worldToLocal(mouthWorld.clone());
+
+          jaqMouthGroup = new THREE.Group();
+          jaqMouthGroup.position.copy(localPos);
+          jaqMouthGroup.scale.set(
+            1.28 / Math.max(0.0001, headScale.x),
+            1.28 / Math.max(0.0001, headScale.y),
+            1.28 / Math.max(0.0001, headScale.z)
+          );
+
+          jaqMouthHole = new THREE.Mesh(
+            new THREE.SphereGeometry(0.042, 14, 10),
+            new THREE.MeshBasicMaterial({ color: '#3b0a18' })
+          );
+          jaqMouthHole.scale.set(1.25, 0.14, 0.55);
+
+          jaqMouthTongue = new THREE.Mesh(
+            new THREE.SphereGeometry(0.026, 10, 8),
+            new THREE.MeshStandardMaterial({ color: '#fb7185', roughness: 0.65 })
+          );
+          jaqMouthTongue.position.set(0, -0.014, 0.012);
+          jaqMouthTongue.scale.set(1.0, 0.45, 0.65);
+
+          jaqLowerLip = new THREE.Mesh(
+            new THREE.SphereGeometry(0.044, 12, 8),
+            new THREE.MeshStandardMaterial({ color: '#e6b8a6', roughness: 0.78 })
+          );
+          jaqLowerLip.position.set(0, -0.02, 0.004);
+          jaqLowerLip.scale.set(1.25, 0.32, 0.65);
+
+          jaqMouthGroup.add(jaqMouthHole, jaqMouthTongue, jaqLowerLip);
+          headBone.add(jaqMouthGroup);
+        }
+
         applyDeterministicScene(tl.time());
         renderer.render(scene, camera);
       });
@@ -1955,6 +2006,22 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
         _euler.set(rx, ry, rz, 'XYZ');
         _q.setFromEuler(_euler);
         entry.bone.quaternion.copy(entry.rest).multiply(_q);
+      }
+
+      function getJaqMouthOpen(t) {
+        if (!jaquelineRoot.visible) return 0;
+        if (t >= 7.8 && t < 14.85) return 0;
+        for (const seg of SUBTITLES) {
+          if (t < seg.s - 0.05 || t > seg.e + 0.05) continue;
+          for (const w of seg.words) {
+            if (t >= w.s && t <= w.e) {
+              const p = (t - w.s) / Math.max(0.06, w.e - w.s);
+              const syll = Math.sin(p * Math.PI) * (0.55 + 0.45 * Math.abs(Math.sin(p * Math.PI * 2.2)));
+              return Math.min(1, Math.max(0, syll));
+            }
+          }
+        }
+        return 0;
       }
 
       function animateJaquelineNarrator(t, mood, isNamoradeira = false, isWalking = false) {
@@ -1999,6 +2066,15 @@ Apoie o Parque Ecológico do Jaqueline e ajude a cobrar estrutura, iluminação 
           poseJaqBone('mixamorigLeftForeArm', 0, 0, 0.2 + Math.max(0, talkWave) * 0.15);
           poseJaqBone('mixamorigRightArm', 1.05, 0, 0.15 - talkWave * 0.1);
           poseJaqBone('mixamorigRightForeArm', 0, 0, 0.2);
+        }
+
+        if (jaqMouthGroup) {
+          const open = getJaqMouthOpen(t);
+          jaqMouthGroup.visible = open > 0.04;
+          jaqMouthHole.scale.set(1.15 + open * 0.15, 0.12 + open * 0.88, 0.55);
+          jaqMouthTongue.visible = open > 0.22;
+          jaqMouthTongue.position.y = -0.008 - open * 0.012;
+          jaqLowerLip.position.y = -0.014 - open * 0.022;
         }
       }
 
