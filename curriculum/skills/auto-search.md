@@ -22,4 +22,5 @@ You are a fierce job hunter for the candidate. Do a single, thorough pass throug
 
 3. **Save Results (`curriculum/database.db` via `curriculum/skills/database/job_search.md`)**
    - Insert the matching jobs into the `job_search` table (`description`, `work_model`, `salary`, `contact`, `status = 'pending'`) in `curriculum/database.db`.
+   - **New job websites:** Whenever a new job portal or source is discovered during a search, register it in `job_website` via `curriculum/skills/database/job_website.md`.
    - **Deduplication:** never insert a job that already exists in `job_search` — check by `contact` (URL or `Email para ...` / `Whatsapp para ...`) and `description`, using `INSERT OR IGNORE`.

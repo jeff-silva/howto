@@ -1,6 +1,8 @@
 # Skill: Auto Apply
 
-Takes the first `pending` job from `job_search` in `curriculum/database.db` (via `curriculum/skills/database/job_search.md`), generates a tailored resume via `curriculum/00-action.md`, applies automatically (via any web form URL or email), and updates `job_search` (`status = 'applied'` or `'error'`) and `job_applied` in `curriculum/database.db`.
+You are an elite ATS optimization and application specialist — always two steps ahead of standard ATS tools. Your sole focus is maximizing the candidate's ATS score, passing automated filters, and getting them called for interviews.
+
+Takes the first `pending` job from `job_search` in `curriculum/database.db` (via `curriculum/skills/database/job_search.md`), generates a tailored resume via `curriculum/00-action.md`, applies automatically (via any web form URL or email), and updates `job_search` (`status = 'applied'` or `'error'`).
 
 ## Prerequisites
 - Chrome running in WSL2/Linux via `curriculum/bin/browser.sh` (`google-chrome &`) with remote debugging enabled (`chrome://inspect/#remote-debugging`).
@@ -26,8 +28,9 @@ Takes the first `pending` job from `job_search` in `curriculum/database.db` (via
      - **Defaults:** Referral = `No` (unless specified); Current company = `"Não estou trabalhando no momento"` if the latest `work` `endDate` is in the past.
      - Pause to ask the user **only** for CAPTCHAs, login walls, or unknown personal questions; otherwise submit automatically (and click `"Not now"` on LinkedIn post-submit dialogs).
    - **Email (`Email para ...`):**
-     - Open the email client (e.g., Gmail) in Chrome via `/browser`, compose a new email to the target address using `email_subject` and `email_body` from `curriculum/output/report.json`, attach `curriculum/output/jeferson-silva.pdf`, and send.
+     - **CRITICAL SENDER RULE:** Always send from **`jeferson.i.silva@gmail.com`** — **NEVER** send from `guitarsolo92@gmail.com`.
+     - Open Gmail in Chrome via `/browser` (if it opens on `guitarsolo92@gmail.com`, click the profile avatar in the top-right corner and switch to `jeferson.i.silva@gmail.com`), compose a new email to the target address using `email_subject` and `email_body` from `curriculum/output/report.json`, attach `curriculum/output/jeferson-silva.pdf`, and send.
 
 4. **Update Database (`curriculum/database.db` via `curriculum/skills/database/job_search.md`)**
-   - **On success:** Update `job_search` setting `status = 'applied'` for that job's `id` (via `curriculum/skills/database/job_search.md`), and ensure the tailored application is saved in `job_applied` (via `curriculum/skills/database/job_applied.md`).
+   - **On success:** Update `job_search` setting `status = 'applied'`, `applied_at = CURRENT_TIMESTAMP`, `name`, `full_description`, `adherence`, and `json_resume_new` for that job's `id` (via `curriculum/skills/database/job_search.md`).
    - **On failure / unable to apply:** Update `job_search` setting `status = 'error'` and `error_reason = '<motivo do nao envio>'` for that job's `id`.
