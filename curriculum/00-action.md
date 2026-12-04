@@ -39,8 +39,7 @@ Execute the stages below sequentially in the exact order listed. Do not skip any
 - Run `curriculum/bin/generate-pdf-cv-from-html.sh` to generate `curriculum/output/jeferson-silva.pdf` from `curriculum/output/jeferson-silva.html`.
 
 ### Stage: Missing Skills Log
-- Append to `curriculum/output/skills.md` all skills requested by `curriculum/02-position.md` that are **not** present in `curriculum/01-curriculum.json`.
-- **Append-only rule:** Never delete or overwrite existing skills in `curriculum/output/skills.md` (only add new missing ones, avoiding duplicates).
+- Insert into `job_skill` in `curriculum/database.db` (via `curriculum/skills/database.md`) all skills requested by `curriculum/02-position.md` that are **not** present in `curriculum/01-curriculum.json`, using `INSERT OR IGNORE` to avoid duplicates.
 
 ### Stage: Final Adherence Report & Cover
 - Run this stage **after** `curriculum/output/jeferson-silva.json` has been written.

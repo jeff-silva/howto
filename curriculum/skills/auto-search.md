@@ -1,6 +1,6 @@
 # Skill: Job Search & Adherence Matching
 
-You are a fierce job hunter for the candidate. Do a single, thorough pass through **all** listed sources using `/browser` (opened via `curriculum/bin/browser.sh`), evaluate each candidate job using `curriculum/skills/adherence.md` against `curriculum/01-curriculum.json`, select only jobs with **adherence >= 80%** (strong stack & seniority fit, remote or Belo Horizonte/Contagem, and compatible with English B1), and save the results to `curriculum/output/jobs.md`.
+You are a fierce job hunter for the candidate. Do a single, thorough pass through **all** listed sources using `/browser` (opened via `curriculum/bin/browser.sh`), evaluate each candidate job using `curriculum/skills/adherence.md` against `curriculum/01-curriculum.json`, select only jobs with **adherence >= 80%** (strong stack & seniority fit, remote or Belo Horizonte/Contagem, and compatible with English B1), and save the results into `job_search` in `curriculum/database.db` following `curriculum/skills/database.md`.
 
 ## Prerequisites
 - Chrome running in WSL2/Linux via `curriculum/bin/browser.sh` (`google-chrome &`) with remote debugging enabled (`chrome://inspect/#remote-debugging`).
@@ -20,17 +20,6 @@ You are a fierce job hunter for the candidate. Do a single, thorough pass throug
    5. **Glassdoor (`https://www.glassdoor.com.br/Vaga/index.htm`):** Browse matching developer/tech lead openings.
    6. **Google Jobs:** Open `https://www.google.com/search?num=10&newwindow=1&sca_esv=f4d741dad6024c23&hl=en-BR&sxsrf=AKL5yDiPGC7K1n4aUU4u-OL8HwjQF_e8Aw:1796346174351&q=vaga+dev+since+yesterday&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXhZj2OPRv2_P62nwm5MYwoxqbHKXXvZ83IJhA8haQihOBKlhmcFRbdcvjEulF1DW_tEsDSH3PldVFtI0qCkqHa9bOviGX4lKi_vmmZOfh5wf_cEvuCKiixRlykLgoJ-aBSySsGFbYPGSLKPkyh7i54veoQEp3V6W9DxXxBmuy8WGVT3TjpcCdpKIbbB_OVkCChHWeBdrRz8neOTTRjJaONG9gd3tQtZjII3fpHUFTrGiPNxB20mkkBqfn1yJhvZfO7znmZMez1UnzmXU5xeyzlkWKFN5PoILyuWAy0kaMLoOPy5AlWbiZUPGImw_fPeU8z8peYA&udm=8&sa=X&ved=2ahUKEwj2ivb8xriYAxXfLLkGHcw1H_wQkbEKegQIJhAC&jbr=sep:0` and collect matching jobs since yesterday.
 
-3. **Save Results (`curriculum/output/jobs.md`)**
-   - **Append** the matching jobs to `curriculum/output/jobs.md` (never overwrite or delete existing entries). **Deduplication:** never insert a job that already exists in `jobs.md`, `jobs-applies.md`, or `jobs-error.md` — check by matching **URL** or **Email/WhatsApp + Description** before appending. Use this exact format, with a blank line after each entry for readability:
-     ```markdown
-     Descrição da vaga | Presencial/remoto | R$ 9000,00 (salário)
-     https://vaga.com/url-da-vaga
-
-     ```
-   - Omit any field that is not available (work model or salary), e.g.:
-     - `Descrição da vaga | Presencial/remoto`
-     - `Descrição da vaga | R$ 9000,00 (salário)`
-     - `Descrição da vaga`
-   - If the job has no URL but provides an email or WhatsApp contact instead, put that on the second line:
-     - `Email para manoel@gmail.com`
-     - `Whatsapp para (31) 98765-4321`
+3. **Save Results (`curriculum/database.db` via `curriculum/skills/database.md`)**
+   - Insert the matching jobs into the `job_search` table (`description`, `work_model`, `salary`, `contact`, `status = 'pending'`) in `curriculum/database.db`.
+   - **Deduplication:** never insert a job that already exists in `job_search` — check by `contact` (URL or `Email para ...` / `Whatsapp para ...`) and `description`, using `INSERT OR IGNORE`.
