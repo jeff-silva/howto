@@ -1,18 +1,28 @@
-# Skill: Job Search Orchestrator (`job_search_00`)
+# Skill: Job Search Orchestrator (`job_search`)
 
-Single entry point for the automated job hunting pipeline. Decides whether to apply for a pending job or search for new jobs.
+Single entry point for the automated job hunting pipeline. Decides whether to apply for a pending job or search for new jobs, with a concurrency lock in `config`.
 
 ## Prerequisites
-- SQLite database at `curriculum/database.db` (managed via `curriculum/skills/database/job_search.md`).
+- SQLite database at `curriculum/database.db` (managed via `curriculum/skills/database/job_search.md` and `curriculum/skills/database/config.md`).
 - Chrome running via `curriculum/bin/browser.sh` (`google-chrome &`) with remote debugging enabled (`chrome://inspect/#remote-debugging`).
 
 ## Step-by-Step Workflow
 
-1. **Check Pending Queue**
+1. **Acquire Lock (`config.job_search_runnig`)**
+   - Read `value` for `name = 'job_search_runnig'` from `config` in `curriculum/database.db` (via `curriculum/skills/database/config.md`).
+   - **If `value == '1'`:** Stop immediately — another execution is already running.
+   - Otherwise, set `job_search_runnig = '1'` before proceeding.
+
+2. **Check Pending Queue**
    - Query `curriculum/database.db`:
      ```sql
      SELECT COUNT(*) FROM job_search WHERE status = 'pending';
      ```
-2. **Route Action**
-   - **If `count > 0`:** Execute `curriculum/skills/job_search_apply.md` to apply for the next pending job.
+
+3. **Route Action**
+   - **If `count > 0`:** Execute `curriculum/skills/job_search_apply.md` to apply for the next pending job. If an application fails (e.g., dead/expired URL, unsupported channel, or blocked upload), mark it as `status = 'error'` with `error_reason` and **immediately move on to the next `pending` job** — the goal is to submit at least one application per run whenever `pending` jobs exist.
    - **If `count == 0`:** Execute `curriculum/skills/job_search_find.md` to search for new matching jobs and populate `job_search`.
+
+4. **Cleanup & Release Lock**
+   - Close any unused Chrome tabs opened during the run to save memory.
+   - Always set `job_search_runnig = '0'` in `config` when finished (even if an error occurred).
