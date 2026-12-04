@@ -9,7 +9,7 @@ Calculates the ATS adherence score (0 to 100) between a job position and a resum
 
 ## Rules
 1. Read `position_file` and `curriculum_file` completely from disk before calculating.
-2. Evaluate required skills, nice-to-haves, seniority, tech stack, and language requirements.
+2. Evaluate required skills, nice-to-haves, seniority, tech stack, and language requirements (note: the candidate's English level is **Intermediate B1** — technical reading and written communication, basic conversation; penalize and flag in `weak_points` if the job requires B2+, Advanced, or Fluent English).
 3. Return **only** valid JSON (no extra prose or markdown fences when saving to a file) in the format below.
 
 ## Output Format (JSON)
