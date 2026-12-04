@@ -21,8 +21,8 @@ Takes the first `pending` job from `job_search` in `curriculum/database.db` (via
    - Save the job description to `curriculum/02-position.md` and execute `curriculum/00-action.md` to generate `curriculum/output/jeferson-silva.pdf` and `curriculum/output/report.json`.
 
 3. **Apply Automatically**
-   - **Web Form (any URL — LinkedIn Easy Apply or external site):**
-     - Fill all form fields using `01-curriculum.json` and `meta.info`, acting as an HR & ATS specialist to maximize adherence.
+   - **Web Form (any URL — LinkedIn Easy Apply, InHire, or external site):**
+     - Fill all form fields and answer **as many custom/technical/behavioral questions as possible autonomously as the candidate** (especially on **InHire**, which frequently has multi-step custom questionnaires), using `01-curriculum.json` and `meta.info`, acting as an HR & ATS specialist to maximize adherence.
      - Upload `curriculum/output/jeferson-silva.pdf` when a resume upload is requested.
      - Ensure inputs trigger `input`, `change`, and `blur` events (or type directly) so form validation registers.
      - **Defaults:** Referral = `No` (unless specified); Current company = `"Não estou trabalhando no momento"` if the latest `work` `endDate` is in the past.

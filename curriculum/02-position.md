@@ -1,22 +1,20 @@
-Stefanini Brasil
-DESENVOLVEDOR FULL STACK SR
-Híbrido (Belo Horizonte, MG) · Tempo integral · Candidatura externa (Apply)
-Link: https://www.linkedin.com/jobs/view/4497860035/
+Cargo Sapiens
+Desenvolvedor Full Stack Sênior
+Belo Horizonte, Minas Gerais, Brasil · Presencial · Tempo integral · Candidatura externa
+Link: https://www.linkedin.com/jobs/view/4481396244/
 
-Principais Responsabilidades:
-- Desenvolver e manter componentes e interfaces front-end com React ou Angular
-- Construir e evoluir serviços e aplicações back-end com Node.js ou Java (incluindo Spring)
-- Criar e manter testes unitários e participar de revisões de código
-- Trabalhar com APIs RESTful, microsserviços e bancos de dados relacionais ou não relacionais
+Sobre a oportunidade:
+Desenvolvimento com IA no centro: spec, plano, execução, auditoria e revisão. Atuação ponta a ponta atravessando monolito Laravel, API em Go, front em Nuxt/Vue e app Flutter.
 
-Requisitos e Qualificações:
-- Domínio de JavaScript e TypeScript
-- Conhecimento de React ou Angular e princípios de front-end
-- Conhecimento de Node.js ou Java com Spring para back-end
-- Familiaridade com APIs RESTful e arquitetura de microsserviços
-- Conhecimento de bancos de dados como MySQL, PostgreSQL ou MongoDB
-- Familiaridade com Git e fluxos de controle de versão
-- Disponibilidade para atuar em modelo híbrido (Belo Horizonte, MG)
+Experiência e Competências Desejadas:
+- Experiência sólida como desenvolvedor full stack sênior em produto SaaS em produção.
+- Domínio de PHP/Laravel ou Go.
+- Front-end moderno com Vue/Nuxt ou React.
+- Bancos relacionais (MySQL, SQL Server, PostgreSQL): modelagem, consulta e performance.
+- Uso intenso e diário de IA no desenvolvimento (Claude Code, Cursor, Codex ou similares), contexto, tokens, limites e alucinação.
+- Testes automatizados, CI/CD e Git no dia a dia.
+- Sistemas distribuídos, integrações e filas.
 
 Diferenciais:
-- Vivência em projetos full stack, práticas de CI/CD, testes automatizados, observabilidade ou aplicações em nuvem e equipes ágeis
+- Spec-driven development, orquestração de agentes, skills, MCP, multi-tenant, tech lead junto de PM.
+- Flutter / Dart, Azure, Azure DevOps, Grafana e Loki.

@@ -23,7 +23,7 @@ Gerencia todo o ciclo de vida das vagas (busca, adaptação de currículo, candi
 ## Regras e Validações
 - **Sem duplicatas:** sempre usar `INSERT OR IGNORE` (a coluna `contact` é `UNIQUE`) e validar antes se a mesma URL ou `Email/Whatsapp + description` já existe em `job_search`.
 - **Ciclo de vida:**
-  - `auto-search.md` insere com `status = 'pending'`.
-  - `00-action.md` / `auto-apply.md` / `linkedin-easy-apply.md` atualizam `name`, `full_description`, `adherence`, `json_resume_new` e `status = 'applied'` (ou `status = 'error'` + `error_reason`).
+  - `job_search_find.md` insere com `status = 'pending'`.
+  - `00-action.md` / `job_search_apply.md` / `linkedin-easy-apply.md` atualizam `name`, `full_description`, `adherence`, `json_resume_new` e `status = 'applied'` (ou `status = 'error'` + `error_reason`).
 - **Integridade:** nunca apagar registros históricos de `job_search`.
 - **Execução:** usar `python3` com `sqlite3` ou CLI `sqlite3` apontando para `curriculum/database.db`.
