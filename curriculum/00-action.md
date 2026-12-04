@@ -39,7 +39,7 @@ Execute the stages below sequentially in the exact order listed. Do not skip any
 - Run `curriculum/bin/generate-pdf-cv-from-html.sh` to generate `curriculum/output/jeferson-silva.pdf` from `curriculum/output/jeferson-silva.html`.
 
 ### Stage: Missing Skills Log
-- Insert into `job_skill` in `curriculum/database.db` (via `curriculum/skills/database.md`) all skills requested by `curriculum/02-position.md` that are **not** present in `curriculum/01-curriculum.json`, using `INSERT OR IGNORE` to avoid duplicates.
+- Insert into `job_skill` in `curriculum/database.db` (via `curriculum/skills/database/job_skill.md`) all skills requested by `curriculum/02-position.md` that are **not** present in `curriculum/01-curriculum.json`, using `INSERT OR IGNORE` to avoid duplicates.
 
 ### Stage: Final Adherence Report & Cover
 - Run this stage **after** `curriculum/output/jeferson-silva.json` has been written.
@@ -54,6 +54,7 @@ Execute the stages below sequentially in the exact order listed. Do not skip any
   - `skills_to_study`: full list of skills from `curriculum/output/skills.md`.
 - Generate `curriculum/output/report.html` from `curriculum/output/report.json` using `curriculum/templates/report.html.tmpl` by running:
   `curriculum/bin/generate-html-report-from-template.sh`
+- Save a record of this tailored application into `job_applied` in `curriculum/database.db` (via `curriculum/skills/database/job_applied.md`) with `url` (if available in `curriculum/02-position.md`), `name` (short summary title), `description` (full text of `curriculum/02-position.md`), `adherence` (JSON from `curriculum/skills/adherence.md`), and `json_resume_new` (contents of `curriculum/output/jeferson-silva.json`).
 - In the chat response, output a brief summary of the adherence percentages and alerts/tips.
 
 
