@@ -20,7 +20,7 @@ Single entry point for the **fully autonomous** automated job hunting pipeline. 
      ```
 
 3. **Route Action**
-   - **If `count > 0`:** Execute `curriculum/skills/job_search_apply.md` to apply for the next pending job. If an application fails (e.g., dead/expired URL, unsupported channel, or blocked upload), mark it as `status = 'error'` with `error_reason` and **immediately move on to the next `pending` job** — the goal is to submit at least one application per run whenever `pending` jobs exist.
+   - **If `count > 0`:** Execute `curriculum/skills/job_search_apply.md` to apply for the next pending job. If blocked by a manual-action requirement (CAPTCHA, login, blocked upload), mark `status = 'warning'` with `error_reason`; if the job is dead/unsupported, mark `status = 'error'` with `error_reason`. In both cases, **immediately move on to the next `pending` job** — the goal is to submit at least one application per run whenever `pending` jobs exist.
    - **If `count == 0`:** Execute `curriculum/skills/job_search_find.md` to search for new matching jobs and populate `job_search`.
 
 4. **Cleanup & Release Lock**
