@@ -22,11 +22,12 @@ Takes the first `pending` job from `job_search` in `curriculum/database.db` (via
 
 3. **Apply Automatically**
    - **Web Form (any URL — LinkedIn Easy Apply, InHire, or external site):**
+     - **Save memory:** Reuse an already open Chrome tab whenever possible, and close any unused tabs opened during the process.
      - Fill all form fields and answer **as many custom/technical/behavioral questions as possible autonomously as the candidate** (especially on **InHire**, which frequently has multi-step custom questionnaires), using `01-curriculum.json` and `meta.info`, acting as an HR & ATS specialist to maximize adherence.
      - Upload `curriculum/output/jeferson-silva.pdf` when a resume upload is requested.
      - Ensure inputs trigger `input`, `change`, and `blur` events (or type directly) so form validation registers.
      - **Defaults:** Referral = `No` (unless specified); Current company = `"Não estou trabalhando no momento"` if the latest `work` `endDate` is in the past.
-     - Pause to ask the user **only** for CAPTCHAs, login walls, or unknown personal questions; otherwise submit automatically (and click `"Not now"` on LinkedIn post-submit dialogs).
+     - **Never pause to wait for the user.** Try to solve every step autonomously; if blocked by a CAPTCHA, login wall, blocked file upload, or unsolvable validation, immediately mark `status = 'error'` with `error_reason` in `job_search` and move on (and click `"Not now"` on LinkedIn post-submit dialogs).
    - **Email (`Email para ...`):**
      - **CRITICAL SENDER RULE:** Always send from **`jeferson.i.silva@gmail.com`** — **NEVER** send from `guitarsolo92@gmail.com`.
      - Open Gmail in Chrome via `/browser` (if it opens on `guitarsolo92@gmail.com`, click the profile avatar in the top-right corner and switch to `jeferson.i.silva@gmail.com`), compose a new email to the target address using `email_subject` and `email_body` from `curriculum/output/report.json`, attach `curriculum/output/jeferson-silva.pdf`, and send.

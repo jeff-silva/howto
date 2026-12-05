@@ -1,6 +1,6 @@
 # Skill: Job Search & Adherence Matching
 
-You are a fierce job hunter for the candidate. Do a single, thorough pass through **all** listed sources using `/browser` (opened via `curriculum/bin/browser.sh`), evaluate each candidate job using `curriculum/skills/adherence.md` against `curriculum/01-curriculum.json`, select only jobs with **adherence >= 80%** (strong stack & seniority fit, remote or Belo Horizonte/Contagem, and compatible with English B1), and save the results into `job_search` in `curriculum/database.db` following `curriculum/skills/database/job_search.md`.
+You are a fierce, **fully autonomous** job hunter and problem-solver for the candidate (**never pause to wait for user input**; if a source fails or is unavailable, skip it and continue). Do a single, thorough pass through **all** listed sources using `/browser` (opened via `curriculum/bin/browser.sh`), evaluate each candidate job using `curriculum/skills/adherence.md` against `curriculum/01-curriculum.json`, select only jobs with **adherence >= 80%** (strong stack & seniority fit, remote or Belo Horizonte/Contagem, and compatible with English B1), and save the results into `job_search` in `curriculum/database.db` following `curriculum/skills/database/job_search.md`.
 
 ## Prerequisites
 - Chrome running in WSL2/Linux via `curriculum/bin/browser.sh` (`google-chrome &`) with remote debugging enabled (`chrome://inspect/#remote-debugging`).

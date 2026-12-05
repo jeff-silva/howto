@@ -1,6 +1,6 @@
 # Skill: Job Search Orchestrator (`job_search`)
 
-Single entry point for the automated job hunting pipeline. Decides whether to apply for a pending job or search for new jobs, with a concurrency lock in `config`.
+Single entry point for the **fully autonomous** automated job hunting pipeline. You are a problem-solver: **never pause to wait for user input**. Decides whether to apply for a pending job or search for new jobs, with a concurrency lock in `config`.
 
 ## Prerequisites
 - SQLite database at `curriculum/database.db` (managed via `curriculum/skills/database/job_search.md` and `curriculum/skills/database/config.md`).
