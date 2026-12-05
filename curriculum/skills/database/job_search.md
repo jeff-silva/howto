@@ -13,7 +13,7 @@ Gerencia todo o ciclo de vida das vagas (busca, adaptação de currículo, candi
 - **contact_email** (`TEXT`): e-mail de contato para envio de currículo (quando disponível).
 - **contact_whatsapp** (`TEXT`): número de WhatsApp para contato (quando disponível).
 - **contact** (`TEXT NOT NULL UNIQUE`): chave única original (URL, `Email para ...` ou `Whatsapp para ...`) usada para deduplicação.
-- **status** (`TEXT NOT NULL DEFAULT 'pending'`): `'pending'` (aguardando), `'applied'` (enviada) ou `'error'` (falha/não suportada).
+- **status** (`TEXT NOT NULL DEFAULT 'pending'`): `'pending'` (aguardando), `'applied'` (enviada), `'warning'` (requer ação manual do usuário, ex: anexo bloqueado, login, CAPTCHA) ou `'error'` (vaga inválida/expirada/não suportada).
 - **adherence** (`TEXT`): JSON retornado por `curriculum/skills/adherence.md` (`{"percentage": 0, "weak_points": [...]}`).
 - **json_resume_new** (`TEXT`): JSON completo do currículo adaptado (`curriculum/output/jeferson-silva.json`).
 - **error_reason** (`TEXT`): motivo do não envio quando `status = 'error'`.

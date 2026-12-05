@@ -27,11 +27,12 @@ Takes the first `pending` job from `job_search` in `curriculum/database.db` (via
      - Upload `curriculum/output/jeferson-silva.pdf` when a resume upload is requested.
      - Ensure inputs trigger `input`, `change`, and `blur` events (or type directly) so form validation registers.
      - **Defaults:** Referral = `No` (unless specified); Current company = `"Não estou trabalhando no momento"` if the latest `work` `endDate` is in the past.
-     - **Never pause to wait for the user.** Try to solve every step autonomously; if blocked by a CAPTCHA, login wall, blocked file upload, or unsolvable validation, immediately mark `status = 'error'` with `error_reason` in `job_search` and move on (and click `"Not now"` on LinkedIn post-submit dialogs).
+     - **Never pause to wait for the user.** Try to solve every step autonomously; if blocked by something requiring user action (CAPTCHA, login wall, blocked file upload, or unsolvable validation), immediately mark `status = 'warning'` with `error_reason` in `job_search` and move on (and click `"Not now"` on LinkedIn post-submit dialogs).
    - **Email (`Email para ...`):**
      - **CRITICAL SENDER RULE:** Always send from **`jeferson.i.silva@gmail.com`** — **NEVER** send from `guitarsolo92@gmail.com`.
      - Open Gmail in Chrome via `/browser` (if it opens on `guitarsolo92@gmail.com`, click the profile avatar in the top-right corner and switch to `jeferson.i.silva@gmail.com`), compose a new email to the target address using `email_subject` and `email_body` from `curriculum/output/report.json`, attach `curriculum/output/jeferson-silva.pdf`, and send.
 
 4. **Update Database (`curriculum/database.db` via `curriculum/skills/database/job_search.md`)**
    - **On success:** Update `job_search` setting `status = 'applied'`, `applied_at = CURRENT_TIMESTAMP`, `name`, `full_description`, `adherence`, and `json_resume_new` for that job's `id` (via `curriculum/skills/database/job_search.md`).
-   - **On failure / unable to apply:** Update `job_search` setting `status = 'error'` and `error_reason = '<motivo do nao envio>'` for that job's `id`.
+   - **On manual-action block (CAPTCHA, login, blocked upload):** Update `job_search` setting `status = 'warning'` and `error_reason = '<motivo>'` for that job's `id` so the user can revisit it later.
+   - **On dead/unsupported job (expired URL, WhatsApp, no form/email):** Update `job_search` setting `status = 'error'` and `error_reason = '<motivo do nao envio>'` for that job's `id`.
