@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenCV + Docker Webcam</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f1115;
+      color: #e6e8ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      gap: 16px;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    select, button {
+      background: #1c212b;
+      color: #e6e8ec;
+      border: 1px solid #303746;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 1100px;
+    }
+    .card {
+      background: #161a22;
+      border: 1px solid #262c38;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 14px;
+      color: #9aa4b2;
+    }
+    video, img {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    #status {
+      font-size: 13px;
+      color: #9aa4b2;
+    }
+  </style>
+</head>
+<body>
+  <h1>OpenCV + Docker (Webcam via Browser)</h1>
+
+  <div class="controls">
+    <button id="toggleBtn" class="primary">Iniciar Webcam</button>
+    <label>
+      Filtro OpenCV:
+      <select id="mode">
+        <option value="normal">Normal</option>
+        <option value="yolo_detect">IA: Pessoas e Objetos (YOLO11)</option>
+        <option value="yolo_pose">IA: Corpo e Movimento / Pose (YOLO11)</option>
+        <option value="yolo_track">IA: Rastreamento com IDs (YOLO11)</option>
+        <option value="motion">Detecção de Movimento (MOG2)</option>
+        <option value="gray">Escala de Cinza</option>
+        <option value="canny">Bordas (Canny)</option>
+        <option value="blur">Desfoque (Gaussian)</option>
+      </select>
+    </label>
+    <span id="status">Parado</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Entrada (Navegador)</h2>
+      <video id="video" autoplay playsinline muted></video>
+    </div>
+    <div class="card">
+      <h2>Saída (Processada pelo OpenCV no Docker)</h2>
+      <img id="output" alt="Saída do OpenCV" />
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById("video");
+    const output = document.getElementById("output");
+    const modeSelect = document.getElementById("mode");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const statusEl = document.getElementById("status");
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    let stream = null;
+    let ws = null;
+    let running = false;
+    let waitingReply = false;
+    let lastObjectUrl = null;
+
+    function connectWebSocket() {
+      if (ws) ws.close();
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      ws = new WebSocket(`${proto}://${location.host}/ws?mode=${modeSelect.value}`);
+      ws.binaryType = "blob";
+
+      ws.onopen = () => {
+        statusEl.textContent = "Conectado";
+        waitingReply = false;
+        sendFrame();
+      };
+
+      ws.onmessage = (event) => {
+        if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
+        lastObjectUrl = URL.createObjectURL(event.data);
+        output.src = lastObjectUrl;
+        waitingReply = false;
+        if (running) requestAnimationFrame(sendFrame);
+      };
+
+      ws.onclose = () => {
+        if (running) statusEl.textContent = "Desconectado";
+      };
+    }
+
+    function sendFrame() {
+      if (!running || !ws || ws.readyState !== WebSocket.OPEN || waitingReply) return;
+      if (video.videoWidth === 0) {
+        requestAnimationFrame(sendFrame);
+        return;
+      }
+
+      canvas.width = 640;
+      canvas.height = Math.round((video.videoHeight / video.videoWidth) * 640);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      waitingReply = true;
+      canvas.toBlob((blob) => {
+        if (blob && ws && ws.readyState === WebSocket.OPEN) {
+          ws.send(blob);
+        } else {
+          waitingReply = false;
+        }
+      }, "image/jpeg", 0.75);
+    }
+
+    async function start() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        video.srcObject = stream;
+        running = true;
+        toggleBtn.textContent = "Parar Webcam";
+        connectWebSocket();
+      } catch (err) {
+        statusEl.textContent = `Erro ao abrir câmera: ${err.message}`;
+      }
+    }
+
+    function stop() {
+      running = false;
+      if (ws) ws.close();
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      video.srcObject = null;
+      toggleBtn.textContent = "Iniciar Webcam";
+      statusEl.textContent = "Parado";
+    }
+
+    toggleBtn.addEventListener("click", () => (running ? stop() : start()));
+    modeSelect.addEventListener("change", () => {
+      if (running) connectWebSocket();
+    });
+  </script>
+</body>
+</html>
