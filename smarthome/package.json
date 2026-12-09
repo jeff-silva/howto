@@ -1,0 +1,10 @@
+{
+  "name": "smarthome",
+  "version": "1.0.0",
+  "description": "Laboratório local de Casa Inteligente (Home Assistant + MQTT + Câmera RTSP + Zigbee simulado)",
+  "scripts": {
+    "dev": "docker compose up -d --build --force-recreate --remove-orphans",
+    "logs": "docker compose logs -f",
+    "stop": "docker compose down"
+  }
+}
