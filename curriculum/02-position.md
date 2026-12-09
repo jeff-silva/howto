@@ -1,7 +1,6 @@
-# [Tech] Engenharia de Software Backend Sênior | Saúde - TOTVS
+# Desenvolvedor Full Stack - Profectum Tecnologia
 
-- **Empresa:** TOTVS
-- **Local:** Belo Horizonte - MG (Híbrido)
-- **Regime:** CLT
-- **Link:** https://www.glassdoor.com.br/job-listing/-JV_IC2514646_KO0,30.htm?jl=1010340002051
-- **Requisitos:** C#, .NET, CSS, SOLID, Design Patterns, SQL/Banco de Dados, Testes Unitários e Automatizados, Microsserviços, Scrum, Kanban, Git.
+- **Empresa:** Profectum Tecnologia
+- **Local:** São Paulo, SP (Remoto)
+- **Link:** https://www.glassdoor.com.br/job-listing/desenvolvedor-full-stack-profectum-tecnologia-JV_IC2479061_KO0,24_KE25,45.htm?jl=1010224977447
+- **Requisitos:** Java, Spring Boot, Python, Node.js, React.js (componentização, hooks), MySQL, PostgreSQL, MongoDB, Microsserviços, CI/CD, Git, Bitbucket, Azure DevOps, Azure, AWS, APIs e integrações.

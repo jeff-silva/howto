@@ -23,6 +23,9 @@ Single entry point for the **fully autonomous** automated job hunting pipeline. 
    - **If `count > 0`:** Execute `curriculum/skills/job_search_apply.md` to apply for the next pending job. If blocked by a manual-action requirement (CAPTCHA, login, blocked upload), mark `status = 'warning'` with `error_reason`; if the job is dead/unsupported, mark `status = 'error'` with `error_reason`. In both cases, **immediately move on to the next `pending` job** — the goal is to submit at least one application per run whenever `pending` jobs exist.
    - **If `count == 0`:** Execute `curriculum/skills/job_search_find.md` to search for new matching jobs and populate `job_search`.
 
-4. **Cleanup & Release Lock**
+4. **Notify via WhatsApp**
+   - Depois de concluir tudo e enviar o currículo (ou finalizar a busca/tentativa), acesse o WhatsApp Web já conectado no navegador e notifique o contato **Jeferson Inácio (`(31) 99527-1426`)** resumindo o que foi feito na rodada (vaga aplicada, status, eventuais warnings/erros ou novas vagas encontradas).
+
+5. **Cleanup & Release Lock**
    - Close any unused Chrome tabs opened during the run to save memory.
    - Always set `job_search_runnig = '0'` in `config` when finished (even if an error occurred).
