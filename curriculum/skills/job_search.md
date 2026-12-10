@@ -2,6 +2,8 @@
 
 Single entry point for the **fully autonomous** automated job hunting pipeline. You are a problem-solver: **never pause to wait for user input**. Decides whether to apply for a pending job or search for new jobs, with a concurrency lock in `config`.
 
+> **REGRA CRÍTICA DE ATS:** É **IMPORTANTÍSSIMO** que o **novo currículo gerado** (`curriculum/output/jeferson-silva.pdf`) seja sempre anexado em cada candidatura. Sua tarefa é **GARANTIR que o candidato passe pelo filtro ATS** — nunca reaproveite um currículo antigo salvo na plataforma. Se o upload do novo PDF for bloqueado, marque `status = 'warning'` e mantenha a aba pronta para anexo manual.
+
 ## Prerequisites
 - SQLite database at `curriculum/database.db` (managed via `curriculum/skills/database/job_search.md` and `curriculum/skills/database/config.md`).
 - Chrome running via `curriculum/bin/browser.sh` (`google-chrome &`) with remote debugging enabled (`chrome://inspect/#remote-debugging`).

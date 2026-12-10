@@ -25,6 +25,8 @@ Takes the first `pending` job from `job_search` in `curriculum/database.db` (via
      - **Save memory:** Reuse an already open Chrome tab whenever possible, and close any unused tabs opened during the process.
      - Fill all form fields and answer **as many custom/technical/behavioral questions as possible autonomously as the candidate** (especially on **InHire**, which frequently has multi-step custom questionnaires), using `01-curriculum.json` and `meta.info`, acting as an HR & ATS specialist to maximize adherence.
      - Upload `curriculum/output/jeferson-silva.pdf` when a resume upload is requested.
+     - **Indeed SmartApply (regra obrigatória):** Mesmo que já exista um currículo salvo/pré-selecionado na tela de currículo, **NUNCA pule ou reaproveite o currículo antigo**. Clique sempre em **"Opções de currículo"** -> **"Carregar um arquivo diferente"** e faça o upload do `curriculum/output/jeferson-silva.pdf` gerado na rodada atual.
+     - **Glassdoor (modal intermediário):** Ao clicar em **"Candidate-se no site da empresa"** no Glassdoor, se aparecer um modal intermediário, clique em **"Pular por enquanto"** para prosseguir para o site externo.
      - Ensure inputs trigger `input`, `change`, and `blur` events (or type directly) so form validation registers.
      - **Defaults:** Referral = `No` (unless specified); Current company = `"Não estou trabalhando no momento"` if the latest `work` `endDate` is in the past.
      - **Never pause to wait for the user.** Try to solve every step autonomously; if blocked by something requiring user action (CAPTCHA, login wall, blocked file upload, or unsolvable validation), immediately mark `status = 'warning'` with `error_reason` in `job_search` and move on (and click `"Not now"` on LinkedIn post-submit dialogs).
@@ -34,5 +36,5 @@ Takes the first `pending` job from `job_search` in `curriculum/database.db` (via
 
 4. **Update Database (`curriculum/database.db` via `curriculum/skills/database/job_search.md`)**
    - **On success:** Update `job_search` setting `status = 'applied'`, `applied_at = CURRENT_TIMESTAMP`, `name`, `full_description`, `adherence`, and `json_resume_new` for that job's `id` (via `curriculum/skills/database/job_search.md`).
-   - **On manual-action block (CAPTCHA, login, blocked upload):** Update `job_search` setting `status = 'warning'` and `error_reason = '<motivo>'` for that job's `id` so the user can revisit it later.
-   - **On dead/unsupported job (expired URL, WhatsApp, no form/email):** Update `job_search` setting `status = 'error'` and `error_reason = '<motivo do nao envio>'` for that job's `id`.
+   - **On manual-action block or UI bug (CAPTCHA, login, blocked upload, button not responding, broken dropdown):** Update `job_search` setting `status = 'warning'` and `error_reason = '<motivo>'` for that job's `id` so the user can revisit it later.
+   - **On dead/unsupported job ONLY (genuinely no way to proceed — expired/closed job, 404 Not Found, WhatsApp):** Update `job_search` setting `status = 'error'` and `error_reason = '<motivo do nao envio>'` for that job's `id`.
