@@ -20,6 +20,6 @@ You are a fierce, **fully autonomous** job hunter and problem-solver for the can
    5. **Glassdoor (`https://www.glassdoor.com.br/Vaga/index.htm`):** Browse matching developer/tech lead openings.
 
 3. **Save Results (`curriculum/database.db` via `curriculum/skills/database/job_search.md`)**
-   - Insert the matching jobs into the `job_search` table (`description`, `work_model`, `salary`, `contact`, `status = 'pending'`) in `curriculum/database.db`.
+   - Insert the matching jobs into `job_search` filling `name` (resumo curto `<cargo/nível> <empresa> <modalidade/local>`), `description` (texto completo da vaga quando disponível), `work_model`, `salary`, `url`, `contact_email`, `contact_whatsapp`, `adherence_old_percent`, and `status = 'pending'`.
    - **New job websites:** Whenever a new job portal or source is discovered during a search, register it in `job_website` via `curriculum/skills/database/job_website.md`.
-   - **Deduplication:** never insert a job that already exists in `job_search` (any status: `pending`, `applied`, `warning`, or `error`) — check by `contact` (URL or `Email para ...` / `Whatsapp para ...`) and `description`, using `INSERT OR IGNORE`.
+   - **Deduplication:** never insert a job that already exists in `job_search` (any status: `pending`, `applied`, `warning`, or `error`) — check by `url`, `contact_email`, or `contact_whatsapp`.

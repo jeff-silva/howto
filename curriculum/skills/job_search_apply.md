@@ -16,9 +16,13 @@ Takes the first `pending` job from `job_search` in `curriculum/database.db` (via
    - Query `job_search` in `curriculum/database.db` for the first row with `status = 'pending'` (`ORDER BY id ASC LIMIT 1`).
    - If the entry is a **WhatsApp** contact (`Whatsapp para ...`), do not apply — update its `status = 'error'` and `error_reason = 'WhatsApp applications are not supported yet.'` in `job_search`.
 
-2. **Tailor Resume (`curriculum/00-action.md`)**
+2. **Tailor Resume (`curriculum/00-action.md`) & Adherence (`curriculum/skills/adherence.md`)**
    - If the job is a **URL**, open it via `/browser` and extract the full job description. If it is an **Email**, use the job details from `jobs.md` (or linked page if any).
-   - Save the job description to `curriculum/02-position.md` and execute `curriculum/00-action.md` to generate `curriculum/output/jeferson-silva.pdf` and `curriculum/output/report.json`.
+   - Save the job description to `curriculum/02-position.md`.
+   - **Adherence antigo (OBRIGATÓRIO):** Avalie `curriculum/01-curriculum.json` contra `curriculum/02-position.md` (via `curriculum/skills/adherence.md`) para obter `adherence_old_percent`.
+   - Execute `curriculum/00-action.md` to generate `curriculum/output/jeferson-silva.json`, `curriculum/output/jeferson-silva.pdf` and `curriculum/output/report.json`.
+   - **Adherence novo (OBRIGATÓRIO):** Avalie `curriculum/output/jeferson-silva.json` contra `curriculum/02-position.md` (via `curriculum/skills/adherence.md`) para obter `adherence_new_percent` e `adherence_new_warning`.
+   - **SEMPRE** salve `adherence_old_percent`, `adherence_new_percent`, `adherence_new_warning` e `json_resume_new` no banco — nunca deixe essas colunas vazias.
 
 3. **Apply Automatically**
    - **Web Form (any URL — LinkedIn Easy Apply, InHire, or external site):**
@@ -35,6 +39,7 @@ Takes the first `pending` job from `job_search` in `curriculum/database.db` (via
      - Open Gmail in Chrome via `/browser` (if it opens on `guitarsolo92@gmail.com`, click the profile avatar in the top-right corner and switch to `jeferson.i.silva@gmail.com`), compose a new email to the target address using `email_subject` and `email_body` from `curriculum/output/report.json`, attach `curriculum/output/jeferson-silva.pdf`, and send.
 
 4. **Update Database (`curriculum/database.db` via `curriculum/skills/database/job_search.md`)**
-   - **On success:** Update `job_search` setting `status = 'applied'`, `applied_at = CURRENT_TIMESTAMP`, `name`, `full_description`, `adherence`, and `json_resume_new` for that job's `id` (via `curriculum/skills/database/job_search.md`).
+   - **Sempre preencher dados faltantes (OBRIGATÓRIO):** Assim que gerar o currículo, **salve imediatamente** `json_resume_new` (conteúdo completo de `curriculum/output/jeferson-silva.json`), `description` (texto completo da vaga), `name` (resumo curto), `salary`, `work_model`, `adherence_old_percent`, `adherence_new_percent` e `adherence_new_warning` no registro da vaga — **NUNCA** deixe `json_resume_new` vazio após gerar o currículo, mesmo que o status final seja `warning` ou `error`.
+   - **On success:** Update `job_search` setting `status = 'applied'`, `applied_at = CURRENT_TIMESTAMP`, `name` (resumo curto `<cargo/nível> <empresa> <modalidade/local>`, ex: `full stack senior amazon remoto`), `description` (texto longo / descrição completa da vaga), `salary`, `work_model`, `adherence_old_percent`, `adherence_new_percent`, `adherence_new_warning`, and `json_resume_new` for that job's `id` (via `curriculum/skills/database/job_search.md`).
    - **On manual-action block or UI bug (CAPTCHA, login, blocked upload, button not responding, broken dropdown):** Update `job_search` setting `status = 'warning'` and `error_reason = '<motivo>'` for that job's `id` so the user can revisit it later.
    - **On dead/unsupported job ONLY (genuinely no way to proceed — expired/closed job, 404 Not Found, WhatsApp):** Update `job_search` setting `status = 'error'` and `error_reason = '<motivo do nao envio>'` for that job's `id`.

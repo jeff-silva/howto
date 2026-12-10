@@ -31,3 +31,10 @@ Single entry point for the **fully autonomous** automated job hunting pipeline. 
 5. **Cleanup & Release Lock**
    - Close any unused Chrome tabs opened during the run to save memory.
    - Always set `job_search_runnig = '0'` in `config` when finished (even if an error occurred).
+
+## Aprendizado Contínuo por Plataforma
+Sempre que você aprender algo novo e específico sobre como se aplicar a uma vaga em um site/plataforma, **documente imediatamente nesta seção**:
+
+- **Glassdoor:** Ao clicar em *"Candidate-se no site da empresa"*, se abrir um modal intermediário, clique em **"Pular por enquanto"** para prosseguir para o site externo.
+- **Indeed SmartApply:** Mesmo que já exista um currículo salvo/pré-selecionado, clique sempre em **"Opções de currículo"** → **"Carregar um arquivo diferente"** para enviar o `curriculum/output/jeferson-silva.pdf` recém-gerado (se `upload_file` retornar `Access denied`, marque `warning` e deixe a aba aberta).
+- **BairesDev (`applicants.bairesdev.com`):** Exige login, verificação Cloudflare e preenchimento do perfil interno + Teste Rápido de Solução de Problemas para ativar as candidaturas.
