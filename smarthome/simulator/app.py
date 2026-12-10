@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 import paho.mqtt.client as mqtt
 from fastapi import FastAPI
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 MQTT_HOST = os.getenv("MQTT_HOST", "mosquitto")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
@@ -22,6 +22,7 @@ state = {
     "motion": "OFF",
     "sirene": "OFF",
     "luz_garagem": "OFF",
+    "luz_portao": "OFF",
 }
 
 mqtt_client: mqtt.Client | None = None
@@ -65,12 +66,19 @@ def rtsp_loop() -> None:
         "-1",
         "-i",
         str(VIDEO_PATH),
+        "-an",
+        "-vf",
+        "setpts=N/FRAME_RATE/TB",
         "-c:v",
         "libx264",
         "-preset",
         "ultrafast",
         "-tune",
         "zerolatency",
+        "-g",
+        "15",
+        "-keyint_min",
+        "15",
         "-pix_fmt",
         "yuv420p",
         "-f",
@@ -80,12 +88,15 @@ def rtsp_loop() -> None:
         RTSP_URL,
     ]
     while not stop_event.is_set():
-        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         while proc.poll() is None and not stop_event.is_set():
             time.sleep(1)
         if stop_event.is_set():
             proc.terminate()
             break
+        err = proc.stderr.read().decode("utf-8", errors="ignore") if proc.stderr else ""
+        if err:
+            print(f"[RTSP ffmpeg] encerrou ({proc.returncode}): {err[-300:]}")
         time.sleep(2)
 
 
@@ -139,6 +150,16 @@ def publish_discovery(client: mqtt.Client) -> None:
                 "device": device,
             },
         ),
+        (
+            "homeassistant/light/sim_luz_portao/config",
+            {
+                "name": "Luz Portão (Zigbee Simulado)",
+                "unique_id": "sim_luz_portao_zigbee",
+                "command_topic": "smarthome/zigbee/luz_portao/set",
+                "state_topic": "smarthome/zigbee/luz_portao/state",
+                "device": device,
+            },
+        ),
     ]
 
     for topic, payload in configs:
@@ -152,6 +173,7 @@ def publish_all_states(client: mqtt.Client) -> None:
     client.publish("smarthome/camera/portao/motion", state["motion"], retain=True)
     client.publish("smarthome/zigbee/sirene/state", state["sirene"], retain=True)
     client.publish("smarthome/zigbee/luz_garagem/state", state["luz_garagem"], retain=True)
+    client.publish("smarthome/zigbee/luz_portao/state", state["luz_portao"], retain=True)
 
 
 def on_connect(client: mqtt.Client, userdata, flags, reason_code, properties=None) -> None:
@@ -169,6 +191,9 @@ def on_message(client: mqtt.Client, userdata, msg: mqtt.MQTTMessage) -> None:
     elif msg.topic == "smarthome/zigbee/luz_garagem/set":
         state["luz_garagem"] = value
         client.publish("smarthome/zigbee/luz_garagem/state", value, retain=True)
+    elif msg.topic == "smarthome/zigbee/luz_portao/set":
+        state["luz_portao"] = value
+        client.publish("smarthome/zigbee/luz_portao/state", value, retain=True)
 
 
 def mqtt_loop() -> None:
@@ -230,7 +255,8 @@ async def index() -> HTMLResponse:
       portao: "Sensor Portão (Zigbee)",
       motion: "Movimento Câmera Portão",
       sirene: "Sirene Portão (Zigbee)",
-      luz_garagem: "Luz Garagem (Zigbee)"
+      luz_garagem: "Luz Garagem (Zigbee)",
+      luz_portao: "Luz Portão (Zigbee)"
     };
     async function refresh() {
       const res = await fetch("/api/state");
@@ -256,6 +282,20 @@ async def index() -> HTMLResponse:
 </body>
 </html>"""
     )
+
+
+@app.get("/snapshot.jpg")
+async def snapshot() -> Response:
+    """Return a single JPEG frame from the simulated gate video for instant previews."""
+    cap = cv2.VideoCapture(str(VIDEO_PATH))
+    ok, frame = cap.read()
+    cap.release()
+    if not ok or frame is None:
+        return Response(status_code=404)
+    ok_enc, encoded = cv2.imencode(".jpg", frame)
+    if not ok_enc:
+        return Response(status_code=500)
+    return Response(content=encoded.tobytes(), media_type="image/jpeg")
 
 
 @app.get("/api/state")
