@@ -1,55 +1,60 @@
 ---
 name: character-generate
-description: Automated workflow to procedurally generate detailed, rigged 3D humanoid characters (.glb) with anatomical face, eyes, and limbs using MPFB (MakeHuman) and Blender inside Docker.
+description: Automated workflow to procedurally generate detailed, rigged 3D humanoid characters (.glb) with clothes, shoes, and Mixamo/Game Engine rigs using MPFB2 (MakeHuman) and Blender inside Docker.
 ---
 
-# Character Generate Skill (MPFB / MakeHuman Engine)
+# Character Generate Skill (MPFB2 / MakeHuman Engine)
 
-This skill documents the automated operational workflow to generate realistic and stylized **fully rigged, anatomically accurate 3D humanoid character models (`.glb`)** directly from text prompts using the **MPFB2 (MakeHuman Plugin for Blender)** extension inside a headless Docker container.
-
----
-
-## 1. Workflow Architecture
-
-```
-[Character Description + Target Filename]
-                   │
-                   ▼
-[1. Generate character generator Python script]
-(Invokes MPFB HumanService, macro targets, skin materials, facial features, accessories)
-                   │
-                   ▼
-[2. Execute headless Blender with MPFB in Docker]
-(Mounts tools/blender-extensions to /root/.config/blender/5.3/extensions)
-                   │
-                   ▼
-[3. Export GLB & Cleanup]
-(Saves rigged humanoid directly to src/assets/characters/<filename>.glb and deletes temporary .py)
-                   │
-                   ▼
-[Ready for HyperFrames / Three.js Scene Playback]
-```
+Workflow para gerar personagens humanoides 3D rigados (`.glb`) com roupas e sapatos reais do MakeHuman usando **MPFB2** no Blender headless via Docker, prontos para Three.js / HyperFrames.
 
 ---
 
-## 2. Input Parameters
+## 1. Pré-requisitos e Caminhos
 
-1. **`description`**: Character anatomy, age, gender, body build, ethnicity, facial features, and clothing/accessories.
-   - Example: *"Latino 9-year-old boy, slim build, green checkered flap cap, brown eyes, skin tone #c79470"*.
-2. **`filename`**: Base filename for the generated output `.glb` (e.g. `chaves`, `referee`).
-   - Destination path: `/home/jeff/howto/hyperframes/src/assets/characters/<filename>.glb`
+- **Extensão MPFB2:** `/home/jeff/howto/hyperframes/tools/blender-extensions` (montada em `/root/.config/blender/5.3/extensions`)
+- **System Assets (roupas, sapatos, olhos, peles):** `/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data`
+  - Roupas: `clothes/male_elegantsuit01/male_elegantsuit01.mhclo`, `clothes/male_casualsuit01/...`, etc.
+  - Sapatos: `clothes/shoes01/shoes01.mhclo` .. `shoes06`
+- **Scripts temporários:** sempre criar em `/tmp/` e montar no container (`-v /tmp/gen.py:/tmp/gen.py`) para não sujar `src/`.
 
 ---
 
-## 3. Generator Script Specification (`character-generator.py`)
+## 2. Armadilhas Críticas e Soluções (Obrigatório)
 
-The script utilizes MPFB's built-in services to construct an unbroken, continuous quad mesh rather than disjoint geometric primitives:
+1. **`alphaMode: "BLEND"` e `doubleSided: true` nos materiais `MAKESKIN` (CAUSA #1 DE BUGS VISUAIS):**
+   - Por padrão, `add_mhclo_asset(..., material_type="MAKESKIN")` conecta o canal `Alpha` no `Principled BSDF`.
+   - O exportador glTF do Blender exporta isso como `"alphaMode": "BLEND"` e `"doubleSided": true`.
+   - No Three.js e viewers GLB, `BLEND` desabilita `depthWrite` (Z-buffer), fazendo **braços de trás, costas, perna interna e meias aparecerem por cima da frente**.
+   - **Solução obrigatória antes de exportar:** desconectar `Alpha` do `Principled BSDF` (`alpha_inp.default_value = 1.0`), definir `mat.blend_method = 'OPAQUE'` e `mat.use_backface_culling = True`.
+   - **Reforço no Three.js:** ao carregar o `.glb`, aplicar `mat.transparent = false; mat.depthWrite = true; mat.depthTest = true; mat.side = THREE.FrontSide;`.
+
+2. **Modificadores `MASK` (`Hide helpers` e `Delete.*`) vs. Shape Keys:**
+   - O MakeHuman cria *helpers* na malha `base` (que parecem saias/abas soltas) ocultos pelo modificador `MASK` `Hide helpers`, e cria `Delete.<roupa>` para esconder a pele coberta (evitando *z-fighting*).
+   - O exportador glTF **não** aplica `MASK` se houver *shape keys* ativas, e aplicar `MASK` com `ARMATURE` acima na pilha gera `Applied modifier was not first`.
+   - **Solução obrigatória:** remover `ARMATURE` temporariamente → remover *shape keys* com bake (`bpy.ops.object.shape_key_remove(all=True, apply_mix=True)`) → aplicar todos os `MASK` → recalcular normais para fora (`bmesh.ops.recalc_face_normals`) → recolocar `ARMATURE`.
+
+3. **Vestir direto na proporção final:**
+   - Defina `age`, `gender`, `weight`, `muscle` + `TargetService.reapply_macro_details(human)` **antes** de chamar `HumanService.add_mhclo_asset(...)`. Mudar o peso depois e chamar `fit_clothes_to_human` pode esticar triângulos isolados.
+
+4. **Low poly padrão com `DECIMATE` (`delimit = {'UV', 'SEAM'}`) + texturas `256x256`:**
+   - Para gerar sempre no estilo **low poly PS1 leve** (~2.800 faces / ~700 KB) sem rasgar as costuras da roupa nem do sapato, aplique `DECIMATE` (`COLLAPSE`) **após** remover `ARMATURE` e aplicar *shape keys* + `MASK`:
+     - Corpo (`human`): `ratio = 0.07`
+     - Roupa (`suit` / camisa / calça): `ratio = 0.10`
+     - Sapato (`shoes`): `ratio = 0.15`
+     - **Obrigatório:** `dec.delimit = {'UV', 'SEAM'}` para preservar as costuras.
+   - Redimensione todas as texturas (`bpy.data.images`) para `256x256` (`img.scale(256, 256)`), ative `poly.use_smooth = False` no Blender e `flatShading = true` + `NearestFilter` no Three.js.
+
+5. **Limpeza de pesos esquerda/direita (Mixamo FBX):**
+   - Use `HumanService.add_builtin_rig(human, "mixamo", import_weights=True)` para compatibilidade direta com animações Mixamo (`mixamorig:*`).
+   - Após juntar corpo + roupa + sapato (`join()`), remova influências do lado oposto para `x > 0.005` / `x < -0.005` e execute `vertex_group_normalize_all`.
+
+---
+
+## 3. Script Modelo (`gen_character.py`)
 
 ```python
-import bpy
-import sys, importlib, os
+import bpy, bmesh, sys, importlib, os
 
-# Enable MPFB Extension
 bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
 
 def dynamic_import(absolute_package_str, key):
@@ -58,82 +63,145 @@ def dynamic_import(absolute_package_str, key):
             mpfb_mod = importlib.import_module(amod)
             if hasattr(mpfb_mod, key):
                 return getattr(mpfb_mod, key)
-    raise ValueError(f"No module found with name ending in {absolute_package_str}")
+    raise ValueError(f"No module found ending in {absolute_package_str}")
 
 HumanService = dynamic_import("mpfb.services.humanservice", "HumanService")
 HumanObjectProperties = dynamic_import("mpfb.entities.objectproperties", "HumanObjectProperties")
 TargetService = dynamic_import("mpfb.services.targetservice", "TargetService")
 
+DATA_ROOT = "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-# 1. Create anatomical base mesh (full body with facial topology, ears, mouth cavity, fingers)
+# 1. Corpo na proporção final
 human = HumanService.create_human()
-
-# 2. Apply Macro-details (Morph Targets)
-# Values range from 0.0 to 1.0:
-HumanObjectProperties.set_value("age", 0.16, entity_reference=human)       # Child (0.15 - 0.2), Adult (0.5), Elderly (0.8+)
-HumanObjectProperties.set_value("gender", 1.0, entity_reference=human)    # 0.0 = Female, 1.0 = Male
-HumanObjectProperties.set_value("weight", 0.35, entity_reference=human)   # 0.0 = Skinny, 0.5 = Average, 1.0 = Obese
-HumanObjectProperties.set_value("muscle", 0.20, entity_reference=human)   # Muscularity definition
-HumanObjectProperties.set_value("caucasian", 0.5, entity_reference=human) # Ethnic blend
-HumanObjectProperties.set_value("african", 0.2, entity_reference=human)
-HumanObjectProperties.set_value("asian", 0.0, entity_reference=human)
-
+HumanObjectProperties.set_value("age", 0.55, entity_reference=human)
+HumanObjectProperties.set_value("gender", 1.0, entity_reference=human)
+HumanObjectProperties.set_value("weight", 0.88, entity_reference=human)
+HumanObjectProperties.set_value("muscle", 0.0, entity_reference=human)
 TargetService.reapply_macro_details(human)
 
-# 3. Skin Material (Principled BSDF)
 mat_skin = bpy.data.materials.new("CharacterSkin")
 mat_skin.use_nodes = True
 bsdf = mat_skin.node_tree.nodes.get("Principled BSDF")
 if bsdf:
-    bsdf.inputs["Base Color"].default_value = (0.78, 0.58, 0.44, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.55
+    bsdf.inputs["Base Color"].default_value = (0.58, 0.39, 0.27, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.78
+human.data.materials[0] = mat_skin
 
-if human.data.materials:
-    human.data.materials[0] = mat_skin
-else:
-    human.data.materials.append(mat_skin)
+# 2. Rig Mixamo ("mixamo") ou Game Engine ("game_engine")
+armature = HumanService.add_builtin_rig(human, "mixamo", import_weights=True)
 
-# 4. Attach Accessories & Custom Items (Parented to the human model)
-# E.g., Eyes, Hats, Props
+# 3. Roupas e sapatos com meias (sem cortar!)
+dressed = []
+for rel in ["clothes/male_elegantsuit01/male_elegantsuit01.mhclo", "clothes/shoes01/shoes01.mhclo"]:
+    obj = HumanService.add_mhclo_asset(
+        os.path.join(DATA_ROOT, rel),
+        human,
+        asset_type="Clothes",
+        subdiv_levels=0,
+        material_type="MAKESKIN",
+        set_up_rigging=True,
+        interpolate_weights=True,
+        import_subrig=False,
+        import_weights=True,
+    )
+    if obj:
+        dressed.append(obj)
 
-# 5. Add Game Engine / Mixamo compatible Rig
-HumanService.add_builtin_rig(human, "game_engine")
+# 4. Ordem limpa: remove Armature -> bake shape keys -> aplica MASK -> DECIMATE low poly -> recalcula normais -> Armature
+ratios = {human: 0.07}
+for obj in dressed:
+    ratios[obj] = 0.15 if "shoe" in obj.name.lower() else 0.10
 
-# 6. Export to GLB
-output_path = "/output/assets/characters/<filename>.glb"
+for obj in [human] + dressed:
+    bpy.ops.object.select_all(action='DESELECT')
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+
+    for mname in [m.name for m in obj.modifiers if m.type == 'ARMATURE']:
+        bpy.ops.object.modifier_remove(modifier=mname)
+    if obj.data.shape_keys:
+        bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+    for mname in [m.name for m in obj.modifiers if m.type == 'MASK']:
+        bpy.ops.object.modifier_apply(modifier=mname)
+
+    dec = obj.modifiers.new(name="LowPolyDecimate", type='DECIMATE')
+    dec.decimate_type = 'COLLAPSE'
+    dec.ratio = ratios[obj]
+    dec.delimit = {'UV', 'SEAM'}
+    bpy.ops.object.modifier_apply(modifier=dec.name)
+
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(obj.data)
+    bm.free()
+
+    for poly in obj.data.polygons:
+        poly.use_smooth = False
+
+    arm_mod = obj.modifiers.new(name="Armature", type='ARMATURE')
+    arm_mod.object = armature
+
+# 5. Redimensiona texturas para 256x256 e força materiais OPAQUE (remove alphaMode=BLEND e doubleSided=true)
+for img in bpy.data.images:
+    if img.size[0] > 256 or img.size[1] > 256:
+        img.scale(256, 256)
+
+for mat in bpy.data.materials:
+    mat.use_backface_culling = True
+    if hasattr(mat, "blend_method"):
+        mat.blend_method = 'OPAQUE'
+    if mat.use_nodes and mat.node_tree:
+        for node in mat.node_tree.nodes:
+            if node.type == 'BSDF_PRINCIPLED':
+                alpha_inp = node.inputs.get("Alpha")
+                if alpha_inp:
+                    for link in list(alpha_inp.links):
+                        mat.node_tree.links.remove(link)
+                    alpha_inp.default_value = 1.0
+
+# 6. Junta malhas e limpa pesos esquerda/direita
+bpy.ops.object.select_all(action='DESELECT')
+for obj in [human] + dressed:
+    obj.select_set(True)
+bpy.context.view_layer.objects.active = human
+bpy.ops.object.join()
+
+vgs = human.vertex_groups
+l_groups = {g.index for g in vgs if any(k in g.name for k in ("LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToe", "LeftArm", "LeftForeArm", "LeftHand"))}
+r_groups = {g.index for g in vgs if any(k in g.name for k in ("RightUpLeg", "RightLeg", "RightFoot", "RightToe", "RightArm", "RightForeArm", "RightHand"))}
+for v in human.data.vertices:
+    if v.co.x > 0.005:
+        for g in list(v.groups):
+            if g.group in r_groups:
+                vgs[g.group].remove([v.index])
+    elif v.co.x < -0.005:
+        for g in list(v.groups):
+            if g.group in l_groups:
+                vgs[g.group].remove([v.index])
+
+bpy.ops.object.vertex_group_normalize_all(group_select_mode='ALL', lock_active=False)
+
 bpy.ops.export_scene.gltf(
-    filepath=output_path,
+    filepath="/output/assets/characters/<filename>.glb",
     export_format='GLB',
-    export_animations=True,
+    export_animations=False,
     export_skins=True,
     export_materials='EXPORT',
-    export_yup=True
+    export_yup=True,
 )
 ```
 
 ---
 
-## 4. Docker CLI Command
-
-Execute headlessly with MPFB mounted into Blender's user extension path:
+## 4. Comando Docker Headless
 
 ```bash
 docker run --rm \
   -v /home/jeff/howto/hyperframes/tools/blender-extensions:/root/.config/blender/5.3/extensions \
   -v /home/jeff/howto/hyperframes/src:/output \
+  -v /tmp/gen_character.py:/tmp/gen.py \
   lscr.io/linuxserver/blender:latest \
-  blender -b -P /output/character-generator.py && \
-  rm -f /home/jeff/howto/hyperframes/src/character-generator.py
+  blender -b -P /tmp/gen.py && rm -f /tmp/gen_character.py
 ```
-
----
-
-## 5. Three.js Rig Hierarchy (Game Engine Bone Names)
-
-The MPFB `game_engine` rig exports with standard humanoid joint names ready for GSAP or Three.js control:
-- **Pelvis**: `pelvis`
-- **Spine**: `spine_01`, `spine_02`, `spine_03`, `neck_01`, `head`
-- **Arms**: `clavicle_l/r`, `upperarm_l/r`, `lowerarm_l/r`, `hand_l/r`
-- **Fingers**: `thumb_01..03`, `index_01..03`, `middle_01..03`, `ring_01..03`, `pinky_01..03`
-- **Legs**: `thigh_l/r`, `calf_l/r`, `foot_l/r`, `ball_l/r`
