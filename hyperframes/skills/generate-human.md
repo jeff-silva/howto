@@ -1,56 +1,59 @@
 ---
-name: character-generate
-description: Automated workflow to procedurally generate detailed, rigged 3D humanoid characters (.glb) with clothes, shoes, and Mixamo/Game Engine rigs using MPFB2 (MakeHuman) and Blender inside Docker.
+name: generate-human
+description: Automated workflow to procedurally generate low-poly, rigged 3D humanoid characters (.glb) with clothes, shoes, eyes, hair, and Mixamo/Game Engine rigs using MPFB2 (MakeHuman) and headless Blender inside Docker.
 ---
 
-# Character Generate Skill (MPFB2 / MakeHuman Engine)
+# Human Character Generation Skill (MPFB2 / MakeHuman Engine)
 
-Workflow para gerar personagens humanoides 3D rigados (`.glb`) com roupas e sapatos reais do MakeHuman usando **MPFB2** no Blender headless via Docker, prontos para Three.js / HyperFrames.
-
----
-
-## 1. Pré-requisitos e Caminhos
-
-- **Extensão MPFB2:** `/home/jeff/howto/hyperframes/tools/blender-extensions` (montada em `/root/.config/blender/5.3/extensions`)
-- **System Assets (roupas, sapatos, olhos, peles):** `/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data`
-  - Roupas: `clothes/male_elegantsuit01/male_elegantsuit01.mhclo`, `clothes/male_casualsuit01/...`, etc.
-  - Sapatos: `clothes/shoes01/shoes01.mhclo` .. `shoes06`
-- **Scripts temporários:** sempre criar em `/tmp/` e montar no container (`-v /tmp/gen.py:/tmp/gen.py`) para não sujar `src/`.
+Workflow for generating rigged 3D humanoid characters (`.glb`) with MakeHuman clothes, shoes, eyes, and hair using **MPFB2** in headless Blender via Docker, ready for Three.js / HyperFrames.
 
 ---
 
-## 2. Armadilhas Críticas e Soluções (Obrigatório)
+## 1. Prerequisites & Paths
 
-1. **`alphaMode: "BLEND"` e `doubleSided: true` nos materiais `MAKESKIN` (CAUSA #1 DE BUGS VISUAIS):**
-   - Por padrão, `add_mhclo_asset(..., material_type="MAKESKIN")` conecta o canal `Alpha` no `Principled BSDF`.
-   - O exportador glTF do Blender exporta isso como `"alphaMode": "BLEND"` e `"doubleSided": true`.
-   - No Three.js e viewers GLB, `BLEND` desabilita `depthWrite` (Z-buffer), fazendo **braços de trás, costas, perna interna e meias aparecerem por cima da frente**.
-   - **Solução obrigatória antes de exportar:** desconectar `Alpha` do `Principled BSDF` (`alpha_inp.default_value = 1.0`), definir `mat.blend_method = 'OPAQUE'` e `mat.use_backface_culling = True`.
-   - **Reforço no Three.js:** ao carregar o `.glb`, aplicar `mat.transparent = false; mat.depthWrite = true; mat.depthTest = true; mat.side = THREE.FrontSide;`.
-
-2. **Modificadores `MASK` (`Hide helpers` e `Delete.*`) vs. Shape Keys:**
-   - O MakeHuman cria *helpers* na malha `base` (que parecem saias/abas soltas) ocultos pelo modificador `MASK` `Hide helpers`, e cria `Delete.<roupa>` para esconder a pele coberta (evitando *z-fighting*).
-   - O exportador glTF **não** aplica `MASK` se houver *shape keys* ativas, e aplicar `MASK` com `ARMATURE` acima na pilha gera `Applied modifier was not first`.
-   - **Solução obrigatória:** remover `ARMATURE` temporariamente → remover *shape keys* com bake (`bpy.ops.object.shape_key_remove(all=True, apply_mix=True)`) → aplicar todos os `MASK` → recalcular normais para fora (`bmesh.ops.recalc_face_normals`) → recolocar `ARMATURE`.
-
-3. **Vestir direto na proporção final:**
-   - Defina `age`, `gender`, `weight`, `muscle` + `TargetService.reapply_macro_details(human)` **antes** de chamar `HumanService.add_mhclo_asset(...)`. Mudar o peso depois e chamar `fit_clothes_to_human` pode esticar triângulos isolados.
-
-4. **Low poly padrão com `DECIMATE` (`delimit = {'UV', 'SEAM'}`) + texturas `256x256`:**
-   - Para gerar sempre no estilo **low poly PS1 leve** (~2.800 faces / ~700 KB) sem rasgar as costuras da roupa nem do sapato, aplique `DECIMATE` (`COLLAPSE`) **após** remover `ARMATURE` e aplicar *shape keys* + `MASK`:
-     - Corpo (`human`): `ratio = 0.07`
-     - Roupa (`suit` / camisa / calça): `ratio = 0.10`
-     - Sapato (`shoes`): `ratio = 0.15`
-     - **Obrigatório:** `dec.delimit = {'UV', 'SEAM'}` para preservar as costuras.
-   - Redimensione todas as texturas (`bpy.data.images`) para `256x256` (`img.scale(256, 256)`), ative `poly.use_smooth = False` no Blender e `flatShading = true` + `NearestFilter` no Three.js.
-
-5. **Limpeza de pesos esquerda/direita (Mixamo FBX):**
-   - Use `HumanService.add_builtin_rig(human, "mixamo", import_weights=True)` para compatibilidade direta com animações Mixamo (`mixamorig:*`).
-   - Após juntar corpo + roupa + sapato (`join()`), remova influências do lado oposto para `x > 0.005` / `x < -0.005` e execute `vertex_group_normalize_all`.
+- **MPFB2 Extension:** `/home/jeff/howto/hyperframes/tools/blender-extensions` (mounted at `/root/.config/blender/5.3/extensions`)
+- **Assets Data Root (clothes, shoes, eyes, skins, hair):** `/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data`
+  - Clothes: `clothes/male_elegantsuit01/male_elegantsuit01.mhclo`, `clothes/male_casualsuit01/...`, etc.
+  - Shoes/Boots: `clothes/shoes01/shoes01.mhclo` .. `shoes06`, `clothes/culturalibre_male_boots/...`
+  - Eyes: `eyes/low-poly/low-poly.mhclo`
+- **Temporary Scripts:** always write scripts to `/tmp/` and mount into the container (`-v /tmp/gen.py:/tmp/gen.py`) — never leave `.py` files in `src/`.
 
 ---
 
-## 3. Script Modelo (`gen_character.py`)
+## 2. Critical Pitfalls & Mandatory Fixes
+
+1. **`alphaMode: "BLEND"` and `doubleSided: true` on `MAKESKIN` materials (#1 CAUSE OF VISUAL BUGS):**
+   - By default, `add_mhclo_asset(..., material_type="MAKESKIN")` connects the `Alpha` socket on `Principled BSDF`.
+   - Blender's glTF exporter writes that as `"alphaMode": "BLEND"` and `"doubleSided": true`.
+   - In Three.js and GLB viewers, `BLEND` disables `depthWrite` (Z-buffer), causing **back arms, back faces, inner legs, and socks to render on top of the front**.
+   - **Mandatory fix before export:** unlink `Alpha` from `Principled BSDF` (`alpha_inp.default_value = 1.0`), set `mat.blend_method = 'OPAQUE'`, and set `mat.use_backface_culling = True`.
+   - *(Exception: hair cards use `ShaderNodeMath` `GREATER_THAN` `0.45` into `Alpha` so they export as `alphaMode: "MASK"` with `depthWrite = true`.)*
+   - **Three.js safeguard:** when loading `.glb`, apply `mat.transparent = false; mat.depthWrite = true; mat.depthTest = true;` and `mat.side = THREE.FrontSide` (for non-`DoubleSide` materials).
+
+2. **`MASK` Modifiers (`Hide helpers` and `Delete.*`) vs. Shape Keys:**
+   - MakeHuman creates helper geometry on `base` hidden by `Hide helpers`, and creates `Delete.<asset>` modifiers to hide covered skin (preventing z-fighting).
+   - The glTF exporter **skips** `MASK` modifiers if shape keys exist, and applying `MASK` while `ARMATURE` is above it in the stack fails with `Applied modifier was not first`.
+   - **Mandatory order:** remove `ARMATURE` temporarily → bake & remove shape keys (`bpy.ops.object.shape_key_remove(all=True, apply_mix=True)`) → apply all `MASK` modifiers → *(do any vertex sculpting only AFTER shape keys are baked!)* → recalculate outward normals (`bmesh.ops.recalc_face_normals`) → re-add `ARMATURE`.
+
+3. **Dress at Final Proportions:**
+   - Set `age`, `gender`, `weight`, `muscle`, `height`, `cupsize`, ethnicity + `TargetService.reapply_macro_details(human)` **before** calling `HumanService.add_mhclo_asset(...)`.
+
+4. **Standard Low-Poly `DECIMATE` (`delimit = {'UV', 'SEAM'}`) + `256x256` Textures:**
+   - To keep the lightweight **PS1 low-poly look** (~2,800–3,300 faces / ~800 KB) without tearing clothing seams, apply `DECIMATE` (`COLLAPSE`) **after** removing `ARMATURE` and baking shape keys + `MASK`:
+     - Body (`human`): `ratio = 0.07` (or `0.10` for exposed-skin/swimwear characters)
+     - Clothes (`suit` / shirt / pants): `ratio = 0.10`
+     - Shoes / Boots: `ratio = 0.15`
+     - Eyes (`low-poly`): `ratio = 1.0` (keep un-decimated; orient each eyeball's normals outward from its own center)
+     - **Mandatory:** `dec.delimit = {'UV', 'SEAM'}` to preserve UV seams.
+   - Downscale all textures (`bpy.data.images`) to `<= 256x256` (`img.scale(256, 256)`), set `poly.use_smooth = False` in Blender, and use `flatShading = true` + `NearestFilter` in Three.js.
+
+5. **Left/Right Weight Cleanup (Mixamo FBX):**
+   - Use `HumanService.add_builtin_rig(human, "mixamo", import_weights=True)` for direct Mixamo animation compatibility (`mixamorig:*`).
+   - After `join()`, strip opposite-side limb weights for `x > 0.005` / `x < -0.005` and run `vertex_group_normalize_all`.
+
+---
+
+## 3. Reference Script (`gen_character.py`)
 
 ```python
 import bpy, bmesh, sys, importlib, os
@@ -72,7 +75,7 @@ TargetService = dynamic_import("mpfb.services.targetservice", "TargetService")
 DATA_ROOT = "/root/.config/blender/5.3/extensions/.user/user_default/mpfb/data"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-# 1. Corpo na proporção final
+# 1. Body at final proportions
 human = HumanService.create_human()
 HumanObjectProperties.set_value("age", 0.55, entity_reference=human)
 HumanObjectProperties.set_value("gender", 1.0, entity_reference=human)
@@ -86,12 +89,12 @@ bsdf = mat_skin.node_tree.nodes.get("Principled BSDF")
 if bsdf:
     bsdf.inputs["Base Color"].default_value = (0.58, 0.39, 0.27, 1.0)
     bsdf.inputs["Roughness"].default_value = 0.78
-human.data.materials[0] = mat_skin
+human.data.materials.append(mat_skin)
 
-# 2. Rig Mixamo ("mixamo") ou Game Engine ("game_engine")
+# 2. Mixamo ("mixamo") or Game Engine ("game_engine") rig
 armature = HumanService.add_builtin_rig(human, "mixamo", import_weights=True)
 
-# 3. Roupas e sapatos com meias (sem cortar!)
+# 3. Clothes and shoes
 dressed = []
 for rel in ["clothes/male_elegantsuit01/male_elegantsuit01.mhclo", "clothes/shoes01/shoes01.mhclo"]:
     obj = HumanService.add_mhclo_asset(
@@ -108,7 +111,7 @@ for rel in ["clothes/male_elegantsuit01/male_elegantsuit01.mhclo", "clothes/shoe
     if obj:
         dressed.append(obj)
 
-# 4. Ordem limpa: remove Armature -> bake shape keys -> aplica MASK -> DECIMATE low poly -> recalcula normais -> Armature
+# 4. Clean order: remove Armature -> bake shape keys -> apply MASK -> DECIMATE low poly -> recalc normals -> Armature
 ratios = {human: 0.07}
 for obj in dressed:
     ratios[obj] = 0.15 if "shoe" in obj.name.lower() else 0.10
@@ -143,7 +146,7 @@ for obj in [human] + dressed:
     arm_mod = obj.modifiers.new(name="Armature", type='ARMATURE')
     arm_mod.object = armature
 
-# 5. Redimensiona texturas para 256x256 e força materiais OPAQUE (remove alphaMode=BLEND e doubleSided=true)
+# 5. Downscale textures to 256x256 and force OPAQUE materials
 for img in bpy.data.images:
     if img.size[0] > 256 or img.size[1] > 256:
         img.scale(256, 256)
@@ -161,7 +164,7 @@ for mat in bpy.data.materials:
                         mat.node_tree.links.remove(link)
                     alpha_inp.default_value = 1.0
 
-# 6. Junta malhas e limpa pesos esquerda/direita
+# 6. Join meshes and clean left/right limb weights
 bpy.ops.object.select_all(action='DESELECT')
 for obj in [human] + dressed:
     obj.select_set(True)
@@ -195,7 +198,7 @@ bpy.ops.export_scene.gltf(
 
 ---
 
-## 4. Comando Docker Headless
+## 4. Headless Docker Command
 
 ```bash
 docker run --rm \

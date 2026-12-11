@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Roda de Capoeira - HyperFrames 3D</title>
+    <title>Esquina Brasileira - HyperFrames 3D</title>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 
@@ -28,7 +28,7 @@
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: #0d131a;
+        background: #7eb8e8;
       }
 
       #root {
@@ -54,7 +54,7 @@
         inset: 0;
         z-index: 5;
         pointer-events: none;
-        background: radial-gradient(circle at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.7) 100%);
+        background: radial-gradient(circle at 50% 50%, transparent 64%, rgba(0, 0, 0, 0.45) 100%);
       }
     </style>
   </head>
@@ -73,10 +73,7 @@
 
     <script type="module">
       import * as THREE from 'three';
-      import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
       import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-      import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-      import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
       // ==========================================
       // 0. SHADERS PS1 GLOBAIS (VERTEX SNAPPING, AFFINE UV, DITHERING 8x8)
@@ -199,75 +196,234 @@
       renderer.toneMappingExposure = 1.05;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#0a160d');
-      scene.fog = new THREE.FogExp2('#0a160d', 0.025);
+      scene.background = new THREE.Color('#7eb8e8');
+      scene.fog = new THREE.FogExp2('#9bc6e6', 0.012);
 
-      const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
-      const camTarget = new THREE.Vector3(0, 0.85, 0);
+      const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+      const camTarget = new THREE.Vector3(0, 1.2, 0);
 
-      const hemiLight = new THREE.HemisphereLight('#c4e2ff', '#1f3d23', 0.85);
+      const hemiLight = new THREE.HemisphereLight('#cce8ff', '#574a3a', 0.95);
       scene.add(hemiLight);
 
-      const dirLight = new THREE.DirectionalLight('#ffffff', 2.8);
-      dirLight.position.set(4, 10, 6);
-      dirLight.castShadow = true;
-      dirLight.shadow.mapSize.width = 1024;
-      dirLight.shadow.mapSize.height = 1024;
-      scene.add(dirLight);
+      const sunLight = new THREE.DirectionalLight('#fff2d6', 2.6);
+      sunLight.position.set(12, 18, 10);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 1024;
+      sunLight.shadow.mapSize.height = 1024;
+      sunLight.shadow.camera.left = -22;
+      sunLight.shadow.camera.right = 22;
+      sunLight.shadow.camera.top = 22;
+      sunLight.shadow.camera.bottom = -22;
+      scene.add(sunLight);
 
-      const backlight = new THREE.DirectionalLight('#38bdf8', 1.8);
-      backlight.position.set(-4, 5, -5);
-      scene.add(backlight);
-
-      // ==========================================
-      // 2. ELEMENTOS DO ESTÁDIO
-      // ==========================================
-      const grama = new THREE.Mesh(
-        new THREE.PlaneGeometry(120, 120),
-        new THREE.MeshStandardMaterial({ color: '#246b29', roughness: 0.9, flatShading: true })
-      );
-      grama.rotation.x = -Math.PI / 2;
-      grama.receiveShadow = true;
-      scene.add(grama);
-
-      const linha = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.14, 30),
-        new THREE.MeshBasicMaterial({ color: '#ffffff' })
-      );
-      linha.rotation.x = -Math.PI / 2;
-      linha.position.set(0.6, 0.005, 0);
-      scene.add(linha);
-
-      const arquibancada = new THREE.Group();
-      for (let i = 0; i < 6; i++) {
-        const degrau = new THREE.Mesh(
-          new THREE.BoxGeometry(50, 1.3, 2.2),
-          new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? '#1e293b' : '#334155' })
-        );
-        degrau.position.set(0, i * 1.1 + 0.5, -11 - i * 2.0);
-        arquibancada.add(degrau);
-      }
-      scene.add(arquibancada);
+      // Luz quente do boteco na esquina
+      const barLight = new THREE.PointLight('#ffaa44', 3.5, 10);
+      barLight.position.set(-8.4, 2.4, -4.4);
+      scene.add(barLight);
 
       // ==========================================
-      // 3. HOMENS GORDOS (GLB DE TERNO E SAPATO SOCIAL) + CAPOEIRA
+      // 2. RUA BRASILEIRA EM ESQUINA EM "T"
       // ==========================================
-      function createGlbWrapper(tintHex, soleOffset = 0.035) {
-        const root = new THREE.Group();
-        scene.add(root);
-        return { root, model: null, mixer: null, duration: 1.0, ready: false, tintHex, soleOffset, bones: {} };
+      function makeNoiseTex(baseRgb, variance, size = 64, repeatX = 1, repeatY = 1) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(size, size);
+        let s = 1337;
+        const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const n = (rand() - 0.5) * variance;
+          img.data[i] = Math.max(0, Math.min(255, baseRgb[0] + n));
+          img.data[i + 1] = Math.max(0, Math.min(255, baseRgb[1] + n));
+          img.data[i + 2] = Math.max(0, Math.min(255, baseRgb[2] + n));
+          img.data[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(repeatX, repeatY);
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.NearestFilter;
+        tex.generateMipmaps = false;
+        return tex;
       }
 
-      let capoeiraClipForGlb = null;
+      const asphaltTex = makeNoiseTex([46, 48, 52], 18, 64, 14, 4);
+      const sidewalkTex = makeNoiseTex([176, 170, 158], 20, 64, 10, 4);
 
-      function tryBindGlbClip(wrapper) {
-        if (!wrapper.model || !capoeiraClipForGlb || wrapper.mixer) return;
-        wrapper.mixer = new THREE.AnimationMixer(wrapper.model);
-        const action = wrapper.mixer.clipAction(capoeiraClipForGlb);
-        action.setLoop(THREE.LoopRepeat);
-        action.play();
-        wrapper.duration = capoeiraClipForGlb.duration || 1.0;
-        wrapper.ready = true;
+      const asphaltMat = new THREE.MeshStandardMaterial({
+        map: asphaltTex,
+        roughness: 0.92,
+        flatShading: true,
+      });
+      const sidewalkMat = new THREE.MeshStandardMaterial({
+        map: sidewalkTex,
+        roughness: 0.90,
+        flatShading: true,
+      });
+      const curbMat = new THREE.MeshStandardMaterial({
+        color: '#e8e6e0', // Meio-fio pintado de branco
+        roughness: 0.85,
+        flatShading: true,
+      });
+
+      // Rua principal (eixo X: 70m x 7.2m)
+      const mainRoad = new THREE.Mesh(new THREE.PlaneGeometry(70, 7.2), asphaltMat);
+      mainRoad.rotation.x = -Math.PI / 2;
+      mainRoad.receiveShadow = true;
+      scene.add(mainRoad);
+
+      // Rua transversal formando o "T" (eixo Z negativo: 6.8m x 35m)
+      const sideRoad = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 35), asphaltMat);
+      sideRoad.rotation.x = -Math.PI / 2;
+      sideRoad.position.set(0, 0.002, -21.1);
+      sideRoad.receiveShadow = true;
+      scene.add(sideRoad);
+
+      // Faixas amarelas tracejadas da rua brasileira
+      const yellowLineMat = new THREE.MeshBasicMaterial({ color: '#eab308' });
+      for (let x = -28; x <= 28; x += 4.2) {
+        if (Math.abs(x) < 4.5) continue;
+        const dash = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.14), yellowLineMat);
+        dash.rotation.x = -Math.PI / 2;
+        dash.position.set(x, 0.008, 0);
+        scene.add(dash);
+      }
+      for (let z = -6.0; z >= -34; z -= 4.2) {
+        const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 2.0), yellowLineMat);
+        dash.rotation.x = -Math.PI / 2;
+        dash.position.set(0, 0.008, z);
+        scene.add(dash);
+      }
+
+      // Calçadas (altura 0.14m) e meio-fio branco
+      function addSidewalkBlock(x, z, w, d) {
+        const sw = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), sidewalkMat);
+        sw.position.set(x, 0.07, z);
+        sw.receiveShadow = true;
+        scene.add(sw);
+      }
+      function addCurb(x, z, w, d) {
+        const cb = new THREE.Mesh(new THREE.BoxGeometry(w, 0.15, d), curbMat);
+        cb.position.set(x, 0.075, z);
+        cb.receiveShadow = true;
+        scene.add(cb);
+      }
+
+      // Calçada Sul (contínua ao longo do topo do T)
+      addSidewalkBlock(0, 11.6, 70, 16);
+      addCurb(0, 3.7, 70, 0.22);
+
+      // Calçada Noroeste (esquina do Bar)
+      addSidewalkBlock(-19.4, -19.6, 32, 32);
+      addCurb(-19.4, -3.7, 32, 0.22);
+      addCurb(-3.5, -19.6, 0.22, 32);
+
+      // Calçada Nordeste (esquina oposta ao Bar)
+      addSidewalkBlock(19.4, -19.6, 32, 32);
+      addCurb(19.4, -3.7, 32, 0.22);
+      addCurb(3.5, -19.6, 0.22, 32);
+
+      // ==========================================
+      // 3. PROPS BRASILEIROS (ÁRVORES, PORTÕES, BAR, POSTES)
+      // ==========================================
+      const gltfLoader = new GLTFLoader();
+
+      function prepareProp(root) {
+        root.traverse((c) => {
+          if (c.isMesh) {
+            c.castShadow = true;
+            c.receiveShadow = true;
+            if (c.material) {
+              c.material = c.material.clone();
+              c.material.flatShading = true;
+              if (c.material.map) {
+                c.material.map.minFilter = THREE.LinearFilter;
+                c.material.map.magFilter = THREE.NearestFilter;
+                c.material.map.generateMipmaps = false;
+                c.material.map.needsUpdate = true;
+              }
+              c.material.needsUpdate = true;
+            }
+          }
+        });
+      }
+
+      function scatterProp(url, placements) {
+        gltfLoader.load(url, (gltf) => {
+          const base = gltf.scene;
+          prepareProp(base);
+          for (const p of placements) {
+            const inst = base.clone(true);
+            inst.position.set(p.x, p.y ?? 0.14, p.z);
+            inst.rotation.y = p.ry ?? 0;
+            if (p.s) inst.scale.setScalar(p.s);
+            scene.add(inst);
+          }
+        });
+      }
+
+      // Bar na esquina Noroeste do T (virado para a rua principal +Z)
+      scatterProp('./assets/props/br_bar.glb', [
+        { x: -8.2, y: 0.14, z: -8.2, ry: 0 },
+      ]);
+
+      // Lado Sul (recuado para z = 9.2 para nunca obstruir a câmera na rua)
+      scatterProp('./assets/props/br_house_gate.glb', [
+        // Lado Norte-Oeste além do bar
+        { x: -16.4, y: 0.14, z: -8.2, ry: 0 },
+        // Lado Norte-Leste
+        { x: 8.2, y: 0.14, z: -8.2, ry: 0 },
+        { x: 16.4, y: 0.14, z: -8.2, ry: 0 },
+        // Rua transversal (-Z)
+        { x: -8.2, y: 0.14, z: -15.4, ry: Math.PI / 2 },
+        { x: 8.2, y: 0.14, z: -15.4, ry: -Math.PI / 2 },
+        { x: -8.2, y: 0.14, z: -23.6, ry: Math.PI / 2 },
+        { x: 8.2, y: 0.14, z: -23.6, ry: -Math.PI / 2 },
+        // Lado Sul (atrás da calçada Sul, virado para -Z)
+        { x: -12.0, y: 0.14, z: 9.2, ry: Math.PI },
+        { x: -4.0, y: 0.14, z: 9.2, ry: Math.PI },
+        { x: 4.0, y: 0.14, z: 9.2, ry: Math.PI },
+        { x: 12.0, y: 0.14, z: 9.2, ry: Math.PI },
+      ]);
+
+      // Árvores nas calçadas
+      scatterProp('./assets/props/br_tree.glb', [
+        { x: -14.2, y: 0.14, z: -4.6, s: 1.05 },
+        { x: 5.0, y: 0.14, z: -4.6, s: 0.95 },
+        { x: 13.8, y: 0.14, z: -4.6, s: 1.1 },
+        { x: -4.6, y: 0.14, z: -12.5, s: 1.0 },
+        { x: 4.6, y: 0.14, z: -18.2, s: 1.05 },
+        { x: -8.0, y: 0.14, z: 4.6, s: 1.0 },
+        { x: 1.2, y: 0.14, z: 4.6, s: 0.92 },
+        { x: 10.5, y: 0.14, z: 4.6, s: 1.08 },
+      ]);
+
+      // Postes de concreto brasileiros
+      scatterProp('./assets/props/br_pole.glb', [
+        { x: -4.1, y: 0.14, z: -4.1, ry: 0 },
+        { x: 4.1, y: 0.14, z: -4.1, ry: 0 },
+        { x: -14.0, y: 0.14, z: 4.1, ry: Math.PI },
+        { x: 14.0, y: 0.14, z: 4.1, ry: Math.PI },
+      ]);
+
+      // ==========================================
+      // 4. CAVALO (horse.glb) + CAVALEIRO (man02.glb) + RÉDEAS 3D
+      // ==========================================
+      const horseRoot = new THREE.Group();
+      scene.add(horseRoot);
+
+      let horseModel = null;
+      let horseMixer = null;
+      let gallopAction = null;
+      let gallopDuration = 1.0;
+      let horseHeadBone = null;
+      let gallopClip = null;
+
+      function createGlbWrapper() {
+        return { root: new THREE.Group(), model: null, ready: false, bones: {}, baseQuats: {} };
       }
 
       function setupGlbWrapper(wrapper, glbScene) {
@@ -285,17 +441,12 @@
               nm.transparent = false;
               nm.depthWrite = true;
               nm.depthTest = true;
-              if (m.side !== THREE.DoubleSide) {
-                nm.side = THREE.FrontSide;
-              }
+              if (m.side !== THREE.DoubleSide) nm.side = THREE.FrontSide;
               if (nm.map) {
                 nm.map.minFilter = THREE.LinearFilter;
                 nm.map.magFilter = THREE.NearestFilter;
                 nm.map.generateMipmaps = false;
                 nm.map.needsUpdate = true;
-              }
-              if (wrapper.tintHex !== 0xffffff && !(nm.name || '').toLowerCase().includes('skin') && !(nm.name || '').toLowerCase().includes('eye')) {
-                nm.color.setHex(wrapper.tintHex);
               }
               nm.needsUpdate = true;
               return nm;
@@ -307,77 +458,172 @@
             wrapper.bones[child.name] = child;
           }
         });
-        tryBindGlbClip(wrapper);
       }
 
-      const gordo1 = createGlbWrapper(0xffffff, 0.038);
-      const gordo2 = createGlbWrapper(0xffffff, 0.022);
+      const rider = createGlbWrapper();
+      horseRoot.add(rider.root);
 
-      const gltfLoader = new GLTFLoader();
-      gltfLoader.load('./assets/characters/man02.glb', (gltf) => {
-        setupGlbWrapper(gordo1, gltf.scene);
-      });
-      gltfLoader.load('./assets/characters/woman01.glb', (gltf) => {
-        setupGlbWrapper(gordo2, gltf.scene);
-      });
+      let riderMixer = null;
+      let riderGallopAction = null;
+      let riderGallopClip = null;
+      let riderGallopDuration = 1.0;
 
-      new FBXLoader().load('./assets/animations/capoeira.fbx', (fbx) => {
-        if (!fbx.animations || fbx.animations.length === 0) return;
-        const srcClip = fbx.animations[0].clone();
-        srcClip.tracks = srcClip.tracks.map((tr) => {
-          const cloned = tr.clone();
-          cloned.name = cloned.name.replace(':', '');
-          if (cloned.name.endsWith('.position')) {
-            for (let i = 0; i < cloned.values.length; i++) {
-              cloned.values[i] *= 0.01;
+      function tryBindRiderAnim() {
+        if (!rider.model || !riderMixer || !riderGallopClip || riderGallopAction) return;
+        riderGallopDuration = riderGallopClip.duration || 1.0;
+        riderGallopAction = riderMixer.clipAction(riderGallopClip);
+        riderGallopAction.setLoop(THREE.LoopRepeat).play();
+      }
+
+      // Rédeas 3D ligando o freio do cavalo às mãos do cavaleiro
+      const reinMat = new THREE.MeshStandardMaterial({ color: '#1c1008', roughness: 0.7, flatShading: true });
+      const reinGeo = new THREE.CylinderGeometry(0.012, 0.012, 1.0, 5);
+      const reinL = new THREE.Mesh(reinGeo, reinMat);
+      const reinR = new THREE.Mesh(reinGeo, reinMat);
+      scene.add(reinL, reinR);
+
+      function updateReinMesh(mesh, pA, pB) {
+        const mid = pA.clone().add(pB).multiplyScalar(0.5);
+        const dir = pB.clone().sub(pA);
+        const len = dir.length();
+        if (len < 0.01) return;
+        mesh.position.copy(mid);
+        mesh.scale.set(1, len, 1);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      }
+
+      function tryBindHorseAnims() {
+        if (!horseModel || !horseMixer || !gallopClip || gallopAction) return;
+        gallopDuration = gallopClip.duration || 1.0;
+        gallopAction = horseMixer.clipAction(gallopClip);
+        gallopAction.setLoop(THREE.LoopRepeat).play();
+      }
+
+      gltfLoader.load('./assets/characters/horse.glb', (gltf) => {
+        horseModel = gltf.scene;
+        horseRoot.add(horseModel);
+        horseModel.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = false;
+            if (child.material) {
+              child.material = child.material.clone();
+              child.material.flatShading = true;
+              child.material.vertexColors = Boolean(child.geometry?.attributes?.color);
+              child.material.needsUpdate = true;
             }
           }
-          return cloned;
+          if (child.isBone && child.name === 'Head') {
+            horseHeadBone = child;
+          }
         });
-        capoeiraClipForGlb = srcClip;
-        tryBindGlbClip(gordo1);
-        tryBindGlbClip(gordo2);
+        horseMixer = new THREE.AnimationMixer(horseModel);
+        tryBindHorseAnims();
       });
 
-      const _footWorldPos = new THREE.Vector3();
-      const _footBoneKeys = ['mixamorigLeftToeBase', 'mixamorigRightToeBase', 'mixamorigLeftFoot', 'mixamorigRightFoot'];
-      function applyCapoeira(wrapper, timeSec) {
-        if (!wrapper.ready || !wrapper.mixer) return;
-        wrapper.mixer.setTime(timeSec % wrapper.duration);
-        wrapper.model.position.y = 0;
-        wrapper.model.updateMatrixWorld(true);
-        let minFootY = Infinity;
-        for (const k of _footBoneKeys) {
-          const b = wrapper.bones[k];
-          if (b) {
-            b.getWorldPosition(_footWorldPos);
-            if (_footWorldPos.y < minFootY) minFootY = _footWorldPos.y;
-          }
+      gltfLoader.load('./assets/animations/horse_gallop.glb', (gltf) => {
+        if (gltf.animations && gltf.animations.length > 0) {
+          gallopClip = THREE.AnimationClip.findByName(gltf.animations, 'Gallop') || gltf.animations[0];
+          tryBindHorseAnims();
         }
-        if (Number.isFinite(minFootY)) {
-          wrapper.model.position.y = -(minFootY - wrapper.soleOffset);
+      });
+
+      gltfLoader.load('./assets/characters/man02.glb', (gltf) => {
+        setupGlbWrapper(rider, gltf.scene);
+        rider.root.position.set(0, 0.34, -0.06);
+        riderMixer = new THREE.AnimationMixer(rider.model);
+        rider.ready = true;
+        tryBindRiderAnim();
+      });
+
+      gltfLoader.load('./assets/animations/rider_gallop.glb', (gltf) => {
+        if (gltf.animations && gltf.animations.length > 0) {
+          riderGallopClip = THREE.AnimationClip.findByName(gltf.animations, 'RiderGallop') || gltf.animations[0];
+          tryBindRiderAnim();
+        }
+      });
+
+      // ==========================================
+      // 5. TRAJETÓRIA SUAVE (CATMULL-ROM) NA ESQUINA EM T
+      // ==========================================
+      const horseCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-11.0, 0, 1.35),
+        new THREE.Vector3(-6.5, 0, 1.15),
+        new THREE.Vector3(-2.6, 0, 0.25),
+        new THREE.Vector3(-0.5, 0, -2.2),
+        new THREE.Vector3(0.25, 0, -6.2),
+        new THREE.Vector3(0.35, 0, -10.5),
+      ], false, 'centripetal', 0.5);
+
+      const _pMuzzleL = new THREE.Vector3();
+      const _pMuzzleR = new THREE.Vector3();
+      const _pHandL = new THREE.Vector3();
+      const _pHandR = new THREE.Vector3();
+
+      function updateScene(timeSec) {
+        const u = Math.max(0, Math.min(1, timeSec / 5.0));
+        const pos = horseCurve.getPointAt(u);
+        const tan = horseCurve.getTangentAt(u);
+        const yaw = Math.atan2(tan.x, tan.z);
+
+        // Calcula curvatura suave para inclinar cavalo e cavaleiro na curva
+        const uPrev = Math.max(0, u - 0.03);
+        const uNext = Math.min(1, u + 0.03);
+        const tPrev = horseCurve.getTangentAt(uPrev);
+        const tNext = horseCurve.getTangentAt(uNext);
+        let dYaw = Math.atan2(tNext.x, tNext.z) - Math.atan2(tPrev.x, tPrev.z);
+        if (dYaw > Math.PI) dYaw -= Math.PI * 2;
+        if (dYaw < -Math.PI) dYaw += Math.PI * 2;
+        const lean = Math.max(-0.18, Math.min(0.18, dYaw * 1.4));
+
+        horseRoot.position.set(pos.x, 0, pos.z);
+        horseRoot.rotation.set(0, yaw, lean);
+
+        if (horseMixer && gallopAction) {
+          gallopAction.time = (timeSec * 1.45) % gallopDuration;
+          horseMixer.update(0);
+        }
+
+        if (rider.ready && riderMixer && riderGallopAction) {
+          riderGallopAction.time = (timeSec * 1.45) % riderGallopDuration;
+          riderMixer.update(0);
+          const phase = ((timeSec * 1.45) / gallopDuration) * Math.PI * 2;
+          rider.root.position.y = 0.34 + 0.045 * Math.sin(phase);
+          rider.root.rotation.z = lean * 0.45;
+
+          horseRoot.updateMatrixWorld(true);
+          if (horseHeadBone && rider.bones.mixamorigLeftHand && rider.bones.mixamorigRightHand) {
+            _pMuzzleL.set(-0.08, 0.28, -0.05).applyMatrix4(horseHeadBone.matrixWorld);
+            _pMuzzleR.set(0.08, 0.28, -0.05).applyMatrix4(horseHeadBone.matrixWorld);
+            rider.bones.mixamorigLeftHand.getWorldPosition(_pHandL);
+            rider.bones.mixamorigRightHand.getWorldPosition(_pHandR);
+            updateReinMesh(reinL, _pMuzzleL, _pHandL);
+            updateReinMesh(reinR, _pMuzzleR, _pHandR);
+          }
         }
       }
 
       // ==========================================
-      // 4. TIMELINE GSAP (0.0s a 5.0s)
+      // 6. TIMELINE GSAP (0.0s a 5.0s) - FOCO TRAVADO NO CAVALEIRO (9:16)
       // ==========================================
+      const camCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-5.2, 2.35, 3.25),
+        new THREE.Vector3(1.6, 2.45, 2.75),
+        new THREE.Vector3(2.8, 2.50, -4.2),
+      ], false, 'centripetal', 0.5);
+
+      const _origUpdateScene = updateScene;
+      function updateSceneWithCam(timeSec) {
+        _origUpdateScene(timeSec);
+        const u = Math.max(0, Math.min(1, timeSec / 5.0));
+        const pos = horseCurve.getPointAt(u);
+        const camPos = camCurve.getPointAt(u);
+        camera.position.copy(camPos);
+        camTarget.set(pos.x, 1.32, pos.z);
+      }
+
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-
-      tl.set(gordo1.root.position, { x: -0.65, y: 0, z: 0.15 }, 0);
-      tl.set(gordo1.root.rotation, { x: 0, y: Math.PI / 2, z: 0 }, 0);
-
-      tl.set(gordo2.root.position, { x: 0.65, y: 0, z: -0.15 }, 0);
-      tl.set(gordo2.root.rotation, { x: 0, y: -Math.PI / 2, z: 0 }, 0);
-
-      tl.set(camera.position, { x: 0, y: 1.55, z: 7.0 }, 0);
-      tl.set(camTarget, { x: 0, y: 0.85, z: 0 }, 0);
-      tl.to(camera.position,
-        { x: 0.45, y: 1.65, z: 6.6, duration: 5.0, ease: "sine.inOut", immediateRender: false },
-        0
-      );
-
       const animState = { t: 0 };
       tl.fromTo(animState, { t: 0 }, { t: 5.0, duration: 5.0, ease: "none" }, 0);
 
@@ -387,8 +633,7 @@
 
       function loop() {
         const t = tl.time();
-        applyCapoeira(gordo1, t);
-        applyCapoeira(gordo2, t + 1.85);
+        updateSceneWithCam(t);
         camera.lookAt(camTarget);
         renderer.render(scene, camera);
         requestAnimationFrame(loop);
