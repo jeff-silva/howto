@@ -1,7 +1,6 @@
-# DESENVOLVEDOR FULL STACK PYTHON (Alcateia Consulting) - Jobbol
+# Desenvolvedor Full Next.js + Nest.js - BRASIL CARD INSTITUICAO DE PAGAMENTOS LTDA
 
-- **Empresa:** Alcateia Consulting (via Jobbol)
-- **Local:** Trabalho remoto (Home Office 100% remoto)
-- **Salário:** A combinar
-- **Link:** https://www.glassdoor.com.br/job-listing/desenvolvedor-full-stack-python-alcateia-consulting-jobbol-JV_KO0,51_KE52,58.htm?jl=1010349746428
-- **Requisitos:** Ensino superior completo, experiência em desenvolvimento Full Stack Python (front-end e back-end), integração entre sistemas, correção de falhas, análise de necessidades e documentação.
+- **Empresa:** BRASIL CARD INSTITUICAO DE PAGAMENTOS LTDA
+- **Local:** Monte Belo, MG (100% Remoto / Home Office)
+- **Link:** https://br.indeed.com/viewjob?jk=c86983b368a92740&from=shareddesktop_copy
+- **Requisitos:** Node.js, Next.js, Nest.js, JavaScript, TypeScript, Bancos Relacionais (PostgreSQL, MySQL), Git, REST, GraphQL, Clean Code, SOLID, TDD, Docker, CI/CD, Testes Automatizados, AWS/GCP.
