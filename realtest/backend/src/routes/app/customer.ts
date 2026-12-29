@@ -8,7 +8,7 @@ export default (app: Elysia) =>
       const limit = Math.min(Number(query.limit ?? 50), 500);
       return sql`
         select id, name, email, created_at
-        from shop_customer
+        from app_customer
         limit ${limit}
       `;
     },
@@ -17,8 +17,8 @@ export default (app: Elysia) =>
         limit: t.Optional(t.String()),
       }),
       detail: {
-        summary: 'List customers',
-        tags: ['Customers'],
+        summary: 'List shared app customers',
+        tags: ['App'],
       },
     }
   );

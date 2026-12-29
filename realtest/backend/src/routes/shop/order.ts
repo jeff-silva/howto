@@ -22,8 +22,8 @@ export default (app: Elysia) =>
         quantity: t.Integer({ minimum: 1, default: 1 }),
       }),
       detail: {
-        summary: 'Create order atomically',
-        tags: ['Orders'],
+        summary: 'Create shop order atomically',
+        tags: ['Shop'],
       },
     }
   );

@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { sql } from '../../db';
+import { sql } from '../../../db';
 
 export default (app: Elysia) =>
   app.post(
@@ -15,8 +15,8 @@ export default (app: Elysia) =>
         })
       ),
       detail: {
-        summary: 'Heavy sales aggregation report',
-        tags: ['Reports'],
+        summary: 'Heavy shop sales aggregation report',
+        tags: ['Shop'],
       },
     }
   );

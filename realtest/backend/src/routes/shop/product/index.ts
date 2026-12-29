@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { sql } from '../../db';
+import { sql } from '../../../db';
 
 export default (app: Elysia) =>
   app.get(
@@ -52,8 +52,8 @@ export default (app: Elysia) =>
         include: t.Optional(t.String()),
       }),
       detail: {
-        summary: 'List or search products',
-        tags: ['Products'],
+        summary: 'List or search shop products',
+        tags: ['Shop'],
       },
     }
   );

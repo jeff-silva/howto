@@ -105,9 +105,9 @@ function pick(arr) {
 }
 
 export function setup() {
-  const prodRes = http.get(`${BASE_URL}/products?limit=500`);
-  const catRes = http.get(`${BASE_URL}/categories?limit=50`);
-  const custRes = http.get(`${BASE_URL}/customers?limit=200`);
+  const prodRes = http.get(`${BASE_URL}/shop/product?limit=500`);
+  const catRes = http.get(`${BASE_URL}/shop/category?limit=50`);
+  const custRes = http.get(`${BASE_URL}/shop/customer?limit=200`);
 
   const products = prodRes.status === 200 ? prodRes.json().map((r) => r.id) : [];
   const categories = catRes.status === 200 ? catRes.json().map((r) => r.id) : [];
@@ -129,7 +129,7 @@ export default function (data) {
     // 40%: Paginated product listing
     const offset = Math.floor(Math.random() * 50) * 20;
     const res = http.get(
-      `${BASE_URL}/products?limit=20&offset=${offset}`,
+      `${BASE_URL}/shop/product?limit=20&offset=${offset}`,
       { tags: { endpoint: 'products_list' } }
     );
     check(res, {
@@ -140,7 +140,7 @@ export default function (data) {
     // 20%: Name search (trigram index)
     const term = pick(SEARCH_TERMS);
     const res = http.get(
-      `${BASE_URL}/products?search=${term}&limit=20`,
+      `${BASE_URL}/shop/product?search=${term}&limit=20`,
       { tags: { endpoint: 'products_search' } }
     );
     check(res, {
@@ -151,7 +151,7 @@ export default function (data) {
     // 15%: Product detail by real UUID
     const id = pick(data.products);
     const res = http.get(
-      `${BASE_URL}/products/${id}`,
+      `${BASE_URL}/shop/product/${id}`,
       { tags: { endpoint: 'product_detail' } }
     );
     check(res, {
@@ -162,7 +162,7 @@ export default function (data) {
     // 15%: Product listing with category join
     const offset = Math.floor(Math.random() * 20) * 20;
     const res = http.get(
-      `${BASE_URL}/products?include=category&limit=20&offset=${offset}`,
+      `${BASE_URL}/shop/product?include=category&limit=20&offset=${offset}`,
       { tags: { endpoint: 'products_embedded' } }
     );
     check(res, {
@@ -179,7 +179,7 @@ export default function (data) {
       product_id: pick(data.products),
       quantity: 1 + Math.floor(Math.random() * 3),
     });
-    const res = http.post(`${BASE_URL}/orders`, payload, {
+    const res = http.post(`${BASE_URL}/shop/order`, payload, {
       headers: { 'Content-Type': 'application/json' },
       tags: { endpoint: 'create_order' },
     });
@@ -190,7 +190,7 @@ export default function (data) {
   } else {
     // 3%: Heavy aggregation report
     const res = http.post(
-      `${BASE_URL}/reports/sales`,
+      `${BASE_URL}/shop/report/sales`,
       JSON.stringify({ days: 30 }),
       {
         headers: { 'Content-Type': 'application/json' },

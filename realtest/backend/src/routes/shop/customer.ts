@@ -5,11 +5,10 @@ export default (app: Elysia) =>
   app.get(
     '/',
     async ({ query }) => {
-      const limit = Math.min(Number(query.limit ?? 50), 200);
+      const limit = Math.min(Number(query.limit ?? 50), 500);
       return sql`
-        select id, name, created_at
-        from shop_category
-        order by name asc
+        select id, name, email, created_at
+        from shop_customer
         limit ${limit}
       `;
     },
@@ -18,8 +17,8 @@ export default (app: Elysia) =>
         limit: t.Optional(t.String()),
       }),
       detail: {
-        summary: 'List categories',
-        tags: ['Categories'],
+        summary: 'List shop customers',
+        tags: ['Shop'],
       },
     }
   );

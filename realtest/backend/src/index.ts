@@ -2,6 +2,9 @@ import { Elysia } from 'elysia';
 import { swagger } from '@elysiajs/swagger';
 import { autoload } from 'elysia-autoload';
 import { httpRequestDuration, httpRequestsTotal } from './metrics';
+import { redis } from './redis';
+
+const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX || 0);
 
 const app = new Elysia()
   .derive(() => ({ _startedAt: performance.now() }))
@@ -48,6 +51,26 @@ const server = Bun.serve({
           'Access-Control-Max-Age': '86400',
         },
       });
+    }
+
+    if (RATE_LIMIT_MAX > 0) {
+      const url = new URL(req.url);
+      if (url.pathname !== '/metrics' && url.pathname !== '/health') {
+        const ip = req.headers.get('x-forwarded-for') || 'local';
+        const key = `ratelimit:${ip}:${Math.floor(Date.now() / 10000)}`;
+        const count = await redis.incr(key);
+        if (count === 1) await redis.expire(key, 10);
+        if (count > RATE_LIMIT_MAX) {
+          return new Response(JSON.stringify({ error: 'Too Many Requests' }), {
+            status: 429,
+            headers: {
+              'Content-Type': 'application/json',
+              'Access-Control-Allow-Origin': origin,
+              'Retry-After': '10',
+            },
+          });
+        }
+      }
     }
 
     const res = await app.fetch(req);

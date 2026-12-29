@@ -1,5 +1,5 @@
 import { Elysia, t } from 'elysia';
-import { sql } from '../../db';
+import { sql } from '../../../db';
 
 export default (app: Elysia) =>
   app.get(
@@ -24,8 +24,8 @@ export default (app: Elysia) =>
         id: t.String({ format: 'uuid' }),
       }),
       detail: {
-        summary: 'Get product by ID',
-        tags: ['Products'],
+        summary: 'Get shop product by ID',
+        tags: ['Shop'],
       },
     }
   );
