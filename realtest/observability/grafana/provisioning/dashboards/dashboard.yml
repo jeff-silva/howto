@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: LoadLab
+    orgId: 1
+    folder: Load Lab
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 15
+    options:
+      path: /var/lib/grafana/dashboards

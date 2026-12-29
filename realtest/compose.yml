@@ -1,0 +1,131 @@
+services:
+  database:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    cpus: "1.0"
+    mem_limit: 512m
+
+  dbgate:
+    image: dbgate/dbgate
+    ports: ["8081:3000"]
+    environment:
+      CONNECTIONS: app
+      LABEL_app: app
+      SERVER_app: database
+      PORT_app: 5432
+      USER_app: app
+      PASSWORD_app: app
+      DATABASE_app: app
+      ENGINE_app: postgres@dbgate-plugin-postgres
+    depends_on:
+      database:
+        condition: service_healthy
+    cpus: "0.5"
+    mem_limit: 256m
+
+  api:
+    build: ./backend
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://app:app@database:5432/app
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+    volumes:
+      - ./backend/src:/app/src
+    depends_on:
+      database:
+        condition: service_healthy
+    cpus: "0.75"
+    mem_limit: 256m
+
+  swagger:
+    image: swaggerapi/swagger-ui
+    ports: ["8080:8080"]
+    environment:
+      API_URL: http://localhost:3000/
+    depends_on: [api]
+    cpus: "0.25"
+    mem_limit: 128m
+
+  k6:
+    image: grafana/k6:latest
+    profiles: ["load"]
+    volumes:
+      - ./load:/scripts:ro
+    environment:
+      BASE_URL: ${BASE_URL:-http://api:3000}
+      SCENARIO: ${SCENARIO:-smoke}
+      VUS: ${VUS:-}
+      DURATION: ${DURATION:-}
+      K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
+    command: ["run", "/scripts/k6.js"]
+    depends_on: [api]
+    cpus: "1.0"
+    mem_limit: 256m
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    profiles: ["obs"]
+    ports: ["9090:9090"]
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--web.enable-remote-write-receiver"
+      - "--storage.tsdb.retention.time=2d"
+    cpus: "0.5"
+    mem_limit: 256m
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    profiles: ["obs"]
+    ports: ["3002:3000"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on: [prometheus]
+    cpus: "0.5"
+    mem_limit: 256m
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.15.0
+    profiles: ["obs"]
+    environment:
+      DATA_SOURCE_NAME: "postgresql://app:app@database:5432/app?sslmode=disable"
+    depends_on:
+      database:
+        condition: service_healthy
+    cpus: "0.25"
+    mem_limit: 128m
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    profiles: ["obs"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    cpus: "0.25"
+    mem_limit: 128m
+
+volumes:
+  pgdata: {}
+  prom_data: {}
+  grafana_data: {}

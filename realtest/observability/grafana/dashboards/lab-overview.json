@@ -1,0 +1,133 @@
+{
+  "id": null,
+  "uid": "load-lab-overview",
+  "title": "PostgREST + PostgreSQL Load Lab",
+  "tags": ["load-test", "postgrest", "postgres"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "RPS (k6 HTTP Requests/s)",
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum(rate(k6_http_reqs_total[15s]))",
+          "legendFormat": "Total RPS"
+        },
+        {
+          "expr": "sum by (endpoint) (rate(k6_http_reqs_total[15s]))",
+          "legendFormat": "{{endpoint}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps" } }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Latência HTTP (p50 / p95 / p99)",
+      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "k6_http_req_duration_p50 * 1000 or histogram_quantile(0.50, sum(rate(k6_http_req_duration_seconds_bucket[30s])) by (le)) * 1000",
+          "legendFormat": "p50 (ms)"
+        },
+        {
+          "expr": "k6_http_req_duration_p95 * 1000 or histogram_quantile(0.95, sum(rate(k6_http_req_duration_seconds_bucket[30s])) by (le)) * 1000",
+          "legendFormat": "p95 (ms)"
+        },
+        {
+          "expr": "k6_http_req_duration_p99 * 1000 or histogram_quantile(0.99, sum(rate(k6_http_req_duration_seconds_bucket[30s])) by (le)) * 1000",
+          "legendFormat": "p99 (ms)"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "ms" } }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Taxa de Erro HTTP (%)",
+      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "100 * (sum(rate(k6_http_req_failed_total[15s])) / clamp_min(sum(rate(k6_http_reqs_total[15s])), 0.001))",
+          "legendFormat": "Error %"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 } }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "CPU por Container (api & database)",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name=~\".*(api|database).*\"}[30s])) * 100",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percent" } }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Memória RAM por Container (api & database)",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (name) (container_memory_working_set_bytes{name=~\".*(api|database).*\"})",
+          "legendFormat": "{{name}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "PostgreSQL — Conexões Ativas e Pool PostgREST",
+      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (state) (pg_stat_activity_count{datname=\"app\"})",
+          "legendFormat": "PG {{state}}"
+        },
+        {
+          "expr": "pgrst_db_pool_available",
+          "legendFormat": "PostgREST pool available"
+        },
+        {
+          "expr": "pgrst_db_pool_waiting",
+          "legendFormat": "PostgREST pool waiting"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "PostgreSQL — Locks e Cache Hit Ratio (%)",
+      "gridPos": { "x": 12, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (mode) (pg_locks_count{datname=\"app\"})",
+          "legendFormat": "Lock {{mode}}"
+        },
+        {
+          "expr": "100 * (sum(rate(pg_stat_database_blks_hit{datname=\"app\"}[1m])) / clamp_min(sum(rate(pg_stat_database_blks_hit{datname=\"app\"}[1m])) + sum(rate(pg_stat_database_blks_read{datname=\"app\"}[1m])), 1))",
+          "legendFormat": "Cache Hit %"
+        }
+      ]
+    }
+  ]
+}
