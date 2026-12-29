@@ -16,7 +16,7 @@ A ideia é **quebrar uma coisa por vez**, observar o sintoma no **Grafana (`http
   - **Diagnóstico:** Logs de queries ou `pg_stat_statements` mostrando milhares de `SELECT` idênticos por `id` na `shop_category`.
   - **Solução sênior:** `JOIN` único ou *batch loading* (`WHERE id = ANY($1::uuid[])`).
 
-- [ ] **1.2. Ausência de índice (`Seq Scan` em tabela grande)**
+- [x] **1.2. Ausência de índice (`Seq Scan` em tabela grande)**
   - **Módulo:** `shop` (`GET /shop/product?search=...`)
   - **Problema real:** Busca textual com `ILIKE '%termo%'` sem índice trigram varre todas as 100.000 linhas a cada requisição.
   - **Como reproduzir:** No DbGate, execute `DROP INDEX idx_shop_product_name_trgm;` e rode `VUS=50 DURATION=1m SCENARIO=load docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/shop.js`.
