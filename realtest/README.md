@@ -85,7 +85,7 @@ SCENARIO=soak docker compose --profile load run --rm k6
 Para enviar as métricas do k6 em tempo real para o **Prometheus/Grafana** (com o profile `obs` ativo):
 
 ```bash
-SCENARIO=load docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/k6.js
+SCENARIO=load docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/shop.js
 ```
 
 Você também pode sobrescrever `VUS`, `DURATION` e `BASE_URL`:

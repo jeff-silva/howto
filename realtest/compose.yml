@@ -100,7 +100,7 @@ services:
       VUS: ${VUS:-}
       DURATION: ${DURATION:-}
       K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
-    command: ["run", "/scripts/k6.js"]
+    command: ["run", "/scripts/shop.js"]
     depends_on: [api]
     cpus: "1.0"
     mem_limit: 256m
