@@ -69,8 +69,14 @@ export function setup() {
   const custRes = http.get(`${BASE_URL}/app/customer?limit=200`);
   const evtRes = http.get(`${BASE_URL}/ticket/event?limit=20`);
 
-  const customers = custRes.status === 200 ? custRes.json().map((c) => c.id) : [];
-  const events = evtRes.status === 200 ? evtRes.json().map((e) => e.id) : [];
+  const customers =
+    custRes.status === 200 && Array.isArray(custRes.json()?.data)
+      ? custRes.json().data.map((c) => c.id)
+      : [];
+  const events =
+    evtRes.status === 200 && Array.isArray(evtRes.json()?.data)
+      ? evtRes.json().data.map((e) => e.id)
+      : [];
 
   if (customers.length === 0 || events.length === 0) {
     throw new Error('Ticket seed missing. Run 04-ticket-schema.sql and 05-ticket-seed.sql');
@@ -91,7 +97,7 @@ export default function (data) {
     });
     check(res, {
       'seat map 200': (resp) => resp.status === 200,
-      'seat map array': (resp) => Array.isArray(resp.json()),
+      'seat map array': (resp) => Array.isArray(resp.json()?.data),
     });
   } else if (r < 0.65) {
     // 15%: Event stats aggregation
@@ -115,7 +121,10 @@ export default function (data) {
       `${BASE_URL}/ticket/seat?event_id=${eventId}&status=available&limit=30`,
       { tags: { endpoint: 'ticket_seat_available' } }
     );
-    const available = seatsRes.status === 200 ? seatsRes.json() : [];
+    const available =
+      seatsRes.status === 200 && Array.isArray(seatsRes.json()?.data)
+        ? seatsRes.json().data
+        : [];
     if (available.length > 0) {
       const seat1 = pick(available).id;
       const seat2 = available.length > 1 && Math.random() < 0.4 ? pick(available).id : null;

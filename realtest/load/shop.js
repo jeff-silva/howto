@@ -109,9 +109,18 @@ export function setup() {
   const catRes = http.get(`${BASE_URL}/shop/category?limit=50`);
   const custRes = http.get(`${BASE_URL}/shop/customer?limit=200`);
 
-  const products = prodRes.status === 200 ? prodRes.json().map((r) => r.id) : [];
-  const categories = catRes.status === 200 ? catRes.json().map((r) => r.id) : [];
-  const customers = custRes.status === 200 ? custRes.json().map((r) => r.id) : [];
+  const products =
+    prodRes.status === 200 && Array.isArray(prodRes.json()?.data)
+      ? prodRes.json().data.map((r) => r.id)
+      : [];
+  const categories =
+    catRes.status === 200 && Array.isArray(catRes.json()?.data)
+      ? catRes.json().data.map((r) => r.id)
+      : [];
+  const customers =
+    custRes.status === 200 && Array.isArray(custRes.json()?.data)
+      ? custRes.json().data.map((r) => r.id)
+      : [];
 
   if (products.length === 0 || customers.length === 0) {
     throw new Error(
@@ -127,14 +136,17 @@ export default function (data) {
 
   if (r < 0.40) {
     // 40%: Paginated product listing
-    const offset = Math.floor(Math.random() * 50) * 20;
+    const page = 1 + Math.floor(Math.random() * 50);
     const res = http.get(
-      `${BASE_URL}/shop/product?limit=20&offset=${offset}`,
+      `${BASE_URL}/shop/product?page=${page}&limit=20`,
       { tags: { endpoint: 'products_list' } }
     );
     check(res, {
       'list status 200': (resp) => resp.status === 200,
-      'list returns array': (resp) => Array.isArray(resp.json()),
+      'list returns paginated data': (resp) => {
+        const body = resp.json();
+        return Array.isArray(body?.data) && typeof body?.total === 'number' && typeof body?.pages === 'number';
+      },
     });
   } else if (r < 0.60) {
     // 20%: Name search (trigram index)
@@ -145,7 +157,7 @@ export default function (data) {
     );
     check(res, {
       'search status 200': (resp) => resp.status === 200,
-      'search returns array': (resp) => Array.isArray(resp.json()),
+      'search returns paginated data': (resp) => Array.isArray(resp.json()?.data),
     });
   } else if (r < 0.75) {
     // 15%: Product detail by real UUID
@@ -168,8 +180,8 @@ export default function (data) {
     check(res, {
       'embedded status 200': (resp) => resp.status === 200,
       'embedded has category': (resp) => {
-        const body = resp.json();
-        return Array.isArray(body) && body.length > 0 && body[0].category !== undefined;
+        const data = resp.json()?.data;
+        return Array.isArray(data) && data.length > 0 && data[0].category !== undefined;
       },
     });
   } else if (r < 0.97) {

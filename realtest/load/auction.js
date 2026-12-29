@@ -69,8 +69,14 @@ export function setup() {
   const custRes = http.get(`${BASE_URL}/app/customer?limit=200`);
   const itemRes = http.get(`${BASE_URL}/auction/item?limit=20`);
 
-  const customers = custRes.status === 200 ? custRes.json().map((c) => c.id) : [];
-  const items = itemRes.status === 200 ? itemRes.json().map((i) => i.id) : [];
+  const customers =
+    custRes.status === 200 && Array.isArray(custRes.json()?.data)
+      ? custRes.json().data.map((c) => c.id)
+      : [];
+  const items =
+    itemRes.status === 200 && Array.isArray(itemRes.json()?.data)
+      ? itemRes.json().data.map((i) => i.id)
+      : [];
 
   if (customers.length === 0 || items.length === 0) {
     throw new Error('Auction seed missing. Run 06-auction-schema.sql and 07-auction-seed.sql');

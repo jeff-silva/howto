@@ -1,16 +1,24 @@
 import { Elysia, t } from 'elysia';
-import { sql } from '../../../db';
+import { eq } from 'drizzle-orm';
+import { db } from '../../../db';
+import { shopProduct } from '../../../schema';
 
 export default (app: Elysia) =>
   app.get(
     '/',
     async ({ params, set }) => {
-      const rows = await sql`
-        select p.id, p.name, p.price, p.stock, p.category_id, p.created_at
-        from shop_product p
-        where p.id = ${params.id}
-        limit 1
-      `;
+      const rows = await db
+        .select({
+          id: shopProduct.id,
+          name: shopProduct.name,
+          price: shopProduct.price,
+          stock: shopProduct.stock,
+          category_id: shopProduct.categoryId,
+          created_at: shopProduct.createdAt,
+        })
+        .from(shopProduct)
+        .where(eq(shopProduct.id, params.id))
+        .limit(1);
 
       if (rows.length === 0) {
         set.status = 404;

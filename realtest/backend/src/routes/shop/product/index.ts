@@ -1,58 +1,44 @@
 import { Elysia, t } from 'elysia';
-import { sql } from '../../../db';
+import { count, desc, ilike } from 'drizzle-orm';
+import { db } from '../../../db';
+import { shopProduct } from '../../../schema';
+import { paginatedResponse, parsePagination } from '../../../pagination';
 
 export default (app: Elysia) =>
   app.get(
     '/',
     async ({ query }) => {
-      const limit = Math.min(Number(query.limit ?? 20), 500);
-      const offset = Math.max(Number(query.offset ?? 0), 0);
+      const { limit, offset, includes } = parsePagination(query);
       const search = query.search?.trim();
-      const includeCategory = query.include === 'category';
 
-      if (search) {
-        return sql`
-          select p.id, p.name, p.price, p.stock, p.created_at
-          from shop_product p
-          where p.name ilike ${'%' + search + '%'}
-          limit ${limit}
-          offset ${offset}
-        `;
-      }
+      const withRelations: { category?: true } = {};
+      if (includes.has('category')) withRelations.category = true;
 
-      if (includeCategory) {
-        return sql`
-          select
-            p.id,
-            p.name,
-            p.price,
-            p.stock,
-            json_build_object('id', c.id, 'name', c.name) as category
-          from shop_product p
-          left join shop_category c on c.id = p.category_id
-          order by p.created_at desc
-          limit ${limit}
-          offset ${offset}
-        `;
-      }
+      const whereClause = search ? ilike(shopProduct.name, `%${search}%`) : undefined;
 
-      return sql`
-        select id, name, price, stock, created_at
-        from shop_product
-        order by created_at desc
-        limit ${limit}
-        offset ${offset}
-      `;
+      const [data, countRows] = await Promise.all([
+        db.query.shopProduct.findMany({
+          where: whereClause,
+          with: Object.keys(withRelations).length > 0 ? withRelations : undefined,
+          orderBy: desc(shopProduct.createdAt),
+          limit,
+          offset,
+        }),
+        db.select({ count: count() }).from(shopProduct).where(whereClause),
+      ]);
+
+      return paginatedResponse(data, countRows[0]?.count ?? 0, limit);
     },
     {
       query: t.Object({
+        page: t.Optional(t.String()),
         limit: t.Optional(t.String()),
         offset: t.Optional(t.String()),
         search: t.Optional(t.String()),
         include: t.Optional(t.String()),
       }),
       detail: {
-        summary: 'List or search shop products',
+        summary: 'List or search shop products with pagination (?include=category)',
         tags: ['Shop'],
       },
     }

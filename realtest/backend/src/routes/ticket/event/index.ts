@@ -1,41 +1,43 @@
 import { Elysia, t } from 'elysia';
-import { sql } from '../../../db';
+import { asc, count, ilike } from 'drizzle-orm';
+import { db } from '../../../db';
+import { ticketEvent } from '../../../schema';
+import { paginatedResponse, parsePagination } from '../../../pagination';
 
 export default (app: Elysia) =>
   app.get(
     '/',
     async ({ query }) => {
-      const limit = Math.min(Number(query.limit ?? 20), 200);
-      const offset = Math.max(Number(query.offset ?? 0), 0);
+      const { limit, offset, includes } = parsePagination(query, 200);
       const search = query.search?.trim();
+      const whereClause = search ? ilike(ticketEvent.name, `%${search}%`) : undefined;
 
-      if (search) {
-        return sql`
-          select id, name, venue, starts_at, created_at
-          from ticket_event
-          where name ilike ${'%' + search + '%'}
-          order by starts_at asc
-          limit ${limit}
-          offset ${offset}
-        `;
-      }
+      const withRelations: { seats?: { limit: number } } = {};
+      if (includes.has('seats')) withRelations.seats = { limit: 20 };
 
-      return sql`
-        select id, name, venue, starts_at, created_at
-        from ticket_event
-        order by starts_at asc
-        limit ${limit}
-        offset ${offset}
-      `;
+      const [data, countRows] = await Promise.all([
+        db.query.ticketEvent.findMany({
+          where: whereClause,
+          with: Object.keys(withRelations).length > 0 ? withRelations : undefined,
+          orderBy: asc(ticketEvent.startsAt),
+          limit,
+          offset,
+        }),
+        db.select({ count: count() }).from(ticketEvent).where(whereClause),
+      ]);
+
+      return paginatedResponse(data, countRows[0]?.count ?? 0, limit);
     },
     {
       query: t.Object({
+        page: t.Optional(t.String()),
         limit: t.Optional(t.String()),
         offset: t.Optional(t.String()),
         search: t.Optional(t.String()),
+        include: t.Optional(t.String()),
       }),
       detail: {
-        summary: 'List or search ticket events',
+        summary: 'List or search ticket events with pagination (?include=seats)',
         tags: ['Ticket'],
       },
     }

@@ -12,7 +12,10 @@ export const PAYMENT_QUEUE_KEY = 'ticket:payment:queue';
 
 export async function invalidateEventSeatsCache(eventId: string) {
   try {
-    await redis.del(`ticket:seats:${eventId}`, `ticket:stats:${eventId}`);
+    await Promise.all([
+      redis.incr(`ticket:seats:ver:${eventId}`),
+      redis.del(`ticket:stats:${eventId}`),
+    ]);
   } catch {
     // Cache invalidation failure should not break writes
   }
