@@ -12,7 +12,8 @@
     "test:stress": "SCENARIO=stress docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/k6.js",
     "test:spike": "SCENARIO=spike docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/k6.js",
     "test:soak": "SCENARIO=soak docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/k6.js",
-    "test:ticket": "SCENARIO=smoke docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/ticket.js"
+    "test:ticket": "SCENARIO=smoke docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/ticket.js",
+    "test:auction": "SCENARIO=smoke docker compose --profile load run --rm k6 run -o experimental-prometheus-rw /scripts/auction.js"
   },
   "keywords": [],
   "author": "",

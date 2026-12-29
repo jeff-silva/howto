@@ -116,4 +116,34 @@ async function expirePendingReservations() {
   }
 }
 
-await Promise.all([processPaymentQueue(), expirePendingReservations()]);
+async function closeExpiredAuctions() {
+  while (running) {
+    try {
+      const closed = await sql`
+        update auction_item
+        set status = 'closed', version = version + 1
+        where id in (
+          select id
+          from auction_item
+          where status = 'open' and ends_at < now()
+          limit 100
+          for update skip locked
+        )
+        returning id
+      `;
+      for (const row of closed) {
+        await workerRedis.del(`auction:item:${row.id}`);
+      }
+    } catch (err) {
+      console.error('Worker auction close error:', err);
+    }
+
+    await Bun.sleep(5000);
+  }
+}
+
+await Promise.all([
+  processPaymentQueue(),
+  expirePendingReservations(),
+  closeExpiredAuctions(),
+]);
