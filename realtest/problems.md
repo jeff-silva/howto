@@ -24,7 +24,7 @@ A ideia é **quebrar uma coisa por vez**, observar o sintoma no **Grafana (`http
   - **Diagnóstico:** `EXPLAIN ANALYZE SELECT id, name, price FROM shop_product WHERE name ILIKE '%Keyboard%' LIMIT 20;` mostrará `Parallel Seq Scan on shop_product`.
   - **Solução sênior:** Recriar índice GIN com `pg_trgm` (`CREATE INDEX CONCURRENTLY idx_shop_product_name_trgm ON shop_product USING gin (name gin_trgm_ops);` — usando `CONCURRENTLY` em produção para não travar escritas!).
 
-- [ ] **1.3. Paginação profunda com `OFFSET` alto**
+- [x] **1.3. Paginação profunda com `OFFSET` alto**
   - **Módulo:** `shop` (`GET /shop/product?limit=20&offset=80000`)
   - **Problema real:** `OFFSET 80000` obriga o Postgres a ler e descartar 80.000 linhas antes de devolver 20. Quanto mais páginas o usuário avança, mais lenta a API fica.
   - **Como reproduzir:** Altere o `offset` no `load/shop.js` para sortear até `4000 * 20` (`offset=80000`).
