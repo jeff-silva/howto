@@ -32,7 +32,7 @@ A ideia é **quebrar uma coisa por vez**, observar o sintoma no **Grafana (`http
   - **Diagnóstico:** `EXPLAIN ANALYZE` mostra `Limit` com `rows=80020` descartados.
   - **Solução sênior:** **Keyset / Cursor Pagination** (`WHERE (created_at, id) < ($cursor_ts, $cursor_id) ORDER BY created_at DESC, id DESC LIMIT 20`), mantendo tempo constante $O(\log N)$ em qualquer página.
 
-- [ ] **1.4. Efeito Dominó (*Noisy Neighbor*) por relatório pesado**
+- [x] **1.4. Efeito Dominó (*Noisy Neighbor*) por relatório pesado**
   - **Módulo:** `shop` (`POST /shop/report/sales`) e `ticket` (`GET /ticket/event/:id/stats`)
   - **Problema real:** Uma rota de agregação pesada sem cache consome toda a CPU do banco e ocupa as conexões do pool, deixando rotas leves (`/shop/product/:id`) lentas.
   - **Como reproduzir:** Aumente o peso de `/shop/report/sales` no `shop.js` para `30%` com `CACHE_TTL_SEC=0` e rode `npm run test:stress`.
